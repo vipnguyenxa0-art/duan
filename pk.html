@@ -13,8 +13,14 @@
     <!-- Thư viện kết nối phòng trực tuyến P2P -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <style>
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      [hidden] { display: none !important; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
       body {
         font-family: "Inter", sans-serif;
         background-color: #f3f5f8;
@@ -24,54 +30,101 @@
 
       /* --- THANH TRẠNG THÁI TRÊN CÙNG --- */
       .sticky-header {
-        position: sticky; top: 0; z-index: 50;
+        position: sticky;
+        top: 0;
+        z-index: 50;
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(8px);
         border-bottom: 1px solid #e2e8f0;
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       }
       .sticky-inner {
-        max-width: 860px; margin: 0 auto; padding: 12px 20px;
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 12px; flex-wrap: wrap;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
       }
       .back-link {
-        text-decoration: none; font-size: 0.94rem; font-weight: 600;
-        color: #152b3c; padding: 6px 10px; border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: #152b3c;
+        padding: 6px 10px;
+        border-radius: 8px;
       }
-      .back-link:hover { background: #edf2f7; }
+      .back-link:hover {
+        background: #edf2f7;
+      }
       .header-stats {
-        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
       }
       .pill {
-        font-size: 0.85rem; font-weight: 700; padding: 5px 12px;
-        border-radius: 999px; font-variant-numeric: tabular-nums;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
       }
-      .pill-mode { background: #e1eef9; color: #1f5382; }
-      .pill-room { background: #152b3c; color: #e8b85b; letter-spacing: 1px; }
-      .pill-timer { background: #fef3c7; color: #92400e; }
+      .pill-mode {
+        background: #e1eef9;
+        color: #1f5382;
+      }
+      .pill-room {
+        background: #152b3c;
+        color: #e8b85b;
+        letter-spacing: 1px;
+      }
+      .pill-timer {
+        background: #fef3c7;
+        color: #92400e;
+      }
       .pill-timer.is-danger {
-        background: #fee2e2; color: #b91c1c;
+        background: #fee2e2;
+        color: #b91c1c;
         animation: pulse 0.8s infinite alternate;
       }
       @keyframes pulse {
-        from { transform: scale(1); }
-        to { transform: scale(1.05); }
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.05);
+        }
       }
 
-      .timer-track { width: 100%; height: 5px; background: #e2e8f0; }
+      .timer-track {
+        width: 100%;
+        height: 5px;
+        background: #e2e8f0;
+      }
       .timer-fill {
-        height: 100%; width: 100%; background: #1e8e5a;
-        transition: width 0.25s linear, background-color 0.25s ease;
+        height: 100%;
+        width: 100%;
+        background: #1e8e5a;
+        transition:
+          width 0.25s linear,
+          background-color 0.25s ease;
       }
 
       /* --- KHUNG CHÍNH --- */
       .page-container {
-        max-width: 860px; margin: 0 auto; padding: 32px 20px 80px;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
       }
       .card-box {
-        background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
-        padding: 32px; box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 32px;
+        box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
       }
 
       /* --- PHÒNG CHỜ (WAITING ROOM) --- */
@@ -131,7 +184,9 @@
         font-weight: 600;
         cursor: pointer;
       }
-      .copy-btn:hover { background: rgba(255, 255, 255, 0.24); }
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
       .lobby-hint {
         font-size: 0.9rem;
         color: #5b6b7c;
@@ -222,8 +277,14 @@
         padding: 3px 9px;
         border-radius: 999px;
       }
-      .role-host { background: #fef3c7; color: #92400e; }
-      .role-guest { background: #dcfce7; color: #166534; }
+      .role-host {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .role-guest {
+        background: #dcfce7;
+        color: #166534;
+      }
 
       .lobby-footer {
         display: flex;
@@ -244,23 +305,44 @@
 
       /* --- NÚT BẤM CHUNG --- */
       .primary-btn {
-        background: #152b3c; color: #ffffff; border: none; border-radius: 8px;
-        padding: 12px 24px; font-family: inherit; font-size: 0.96rem;
-        font-weight: 600; cursor: pointer; text-decoration: none;
-        display: inline-flex; align-items: center; justify-content: center;
+        background: #152b3c;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-family: inherit;
+        font-size: 0.96rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
-      .primary-btn:hover:not(:disabled) { background: #1f4059; }
+      .primary-btn:hover:not(:disabled) {
+        background: #1f4059;
+      }
       .primary-btn:disabled {
         background: #94a3b8;
         cursor: not-allowed;
       }
       .secondary-btn {
-        background: #edf2f7; color: #152b3c; border: 1px solid #cbd5e1;
-        border-radius: 8px; padding: 10px 18px; font-family: inherit;
-        font-size: 0.9rem; font-weight: 600; cursor: pointer;
-        text-decoration: none; display: inline-flex; align-items: center;
+        background: #edf2f7;
+        color: #152b3c;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
       }
-      .secondary-btn:hover { background: #e2e8f0; }
+      .secondary-btn:hover {
+        background: #e2e8f0;
+      }
 
       /* --- THANH ĐIỂM TRỰC TIẾP TRONG TRẬN ĐẤU --- */
       .live-scoreboard {
@@ -278,7 +360,10 @@
         flex-direction: column;
         gap: 4px;
       }
-      .score-chip.is-me { border-color: #1f5382; background: #f7fbff; }
+      .score-chip.is-me {
+        border-color: #1f5382;
+        background: #f7fbff;
+      }
       .score-chip-top {
         display: flex;
         justify-content: space-between;
@@ -293,57 +378,128 @@
         align-items: center;
         font-size: 0.8rem;
       }
-      .status-answered { color: #166534; font-weight: 600; }
-      .status-thinking { color: #92400e; }
+      .status-answered {
+        color: #166534;
+        font-weight: 600;
+      }
+      .status-thinking {
+        color: #92400e;
+      }
+      .status-timeout {
+        color: #b91c1c;
+        font-weight: 600;
+      }
 
       /* --- THẺ CÂU HỎI PK --- */
       .q-meta-top {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
       }
       .q-num {
-        background: #152b3c; color: #fff; font-size: 0.82rem;
-        font-weight: 700; padding: 4px 12px; border-radius: 6px;
+        background: #152b3c;
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 6px;
       }
       .q-tag {
-        background: #f8ebe4; color: #a83c2c; font-size: 0.82rem;
-        font-weight: 600; padding: 4px 12px; border-radius: 999px;
+        background: #f8ebe4;
+        color: #a83c2c;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
       }
       .q-question {
         font-family: "Merriweather", serif;
         font-size: clamp(1.15rem, 2.4vw, 1.42rem);
-        font-weight: 700; color: #162638; line-height: 1.48; margin-bottom: 24px;
+        font-weight: 700;
+        color: #162638;
+        line-height: 1.48;
+        margin-bottom: 24px;
       }
-      .q-options { display: flex; flex-direction: column; gap: 12px; }
+      .q-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
       .opt-btn {
-        width: 100%; display: flex; align-items: center; gap: 14px;
-        padding: 14px 16px; background: #ffffff;
-        border: 1.5px solid #dce3eb; border-radius: 10px;
-        font-family: inherit; font-size: 0.97rem; font-weight: 500;
-        color: #162638; text-align: left; cursor: pointer;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        background: #ffffff;
+        border: 1.5px solid #dce3eb;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.97rem;
+        font-weight: 500;
+        color: #162638;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
       }
       .opt-btn:hover:not(:disabled) {
-        border-color: #1f5382; background-color: #f7fbff;
+        border-color: #1f5382;
+        background-color: #f7fbff;
       }
-      .opt-btn:disabled { cursor: default; }
+      .opt-btn:disabled {
+        cursor: default;
+      }
       .opt-letter {
-        width: 30px; height: 30px; border-radius: 6px;
-        background: #edf1f5; color: #3b4d5e; font-size: 0.85rem;
-        font-weight: 700; display: inline-flex; align-items: center;
-        justify-content: center; flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background: #edf1f5;
+        color: #3b4d5e;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
-      .opt-btn.is-selected { border-color: #1f5382; background: #eef6ff; }
-      .opt-btn.is-selected .opt-letter { background: #1f5382; color: #fff; }
-      .opt-btn.is-correct { border-color: #1e8e5a; background: #eefaf4; }
-      .opt-btn.is-correct .opt-letter { background: #1e8e5a; color: #fff; }
-      .opt-btn.is-wrong { border-color: #c93b3b; background: #fdf2f2; }
-      .opt-btn.is-wrong .opt-letter { background: #c93b3b; color: #fff; }
+      .opt-btn.is-selected {
+        border-color: #1f5382;
+        background: #eef6ff;
+      }
+      .opt-btn.is-selected .opt-letter {
+        background: #1f5382;
+        color: #fff;
+      }
+      .opt-btn.is-correct {
+        border-color: #1e8e5a;
+        background: #eefaf4;
+      }
+      .opt-btn.is-correct .opt-letter {
+        background: #1e8e5a;
+        color: #fff;
+      }
+      .opt-btn.is-wrong {
+        border-color: #c93b3b;
+        background: #fdf2f2;
+      }
+      .opt-btn.is-wrong .opt-letter {
+        background: #c93b3b;
+        color: #fff;
+      }
 
       .feedback-banner {
-        margin-top: 20px; padding: 15px 18px; border-radius: 10px;
-        background: #f4f7fa; border-left: 4px solid #1f5382;
-        font-size: 0.94rem; color: #1e293b;
+        margin-top: 20px;
+        padding: 15px 18px;
+        border-radius: 10px;
+        background: #f4f7fa;
+        border-left: 4px solid #1f5382;
+        font-size: 0.94rem;
+        color: #1e293b;
       }
 
       /* --- BẢNG XẾP HẠNG CUỐI TRẬN --- */
@@ -385,9 +541,16 @@
       }
 
       @media (max-width: 640px) {
-        .players-grid { grid-template-columns: 1fr; }
-        .card-box { padding: 22px 16px; }
-        .room-id-code { font-size: 1.5rem; letter-spacing: 2px; }
+        .players-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-box {
+          padding: 22px 16px;
+        }
+        .room-id-code {
+          font-size: 1.5rem;
+          letter-spacing: 2px;
+        }
       }
     </style>
   </head>
@@ -424,211 +587,296 @@
           q: "Chủ tịch Hồ Chí Minh sinh ngày tháng năm nào?",
           opts: ["19/5/1890", "2/9/1890", "5/6/1890", "19/5/1892"],
           ans: 0,
-          exp: "Chủ tịch Hồ Chí Minh sinh ngày 19/5/1890 tại quê ngoại làng Hoàng Trù và lớn lên ở làng Sen, Nam Đàn, Nghệ An."
+          exp: "Chủ tịch Hồ Chí Minh sinh ngày 19/5/1890 tại quê ngoại làng Hoàng Trù và lớn lên ở làng Sen, Nam Đàn, Nghệ An.",
         },
         {
           tag: "1890 • Quê hương",
           q: "Tên khai sinh của Chủ tịch Hồ Chí Minh là gì?",
-          opts: ["Nguyễn Sinh Cung", "Nguyễn Tất Thành", "Nguyễn Ái Quốc", "Nguyễn Sinh Sắc"],
+          opts: [
+            "Nguyễn Sinh Cung",
+            "Nguyễn Tất Thành",
+            "Nguyễn Ái Quốc",
+            "Nguyễn Sinh Sắc",
+          ],
           ans: 0,
-          exp: "Tên khai sinh của Người là Nguyễn Sinh Cung; đến năm 1901 khi làm lễ vào học, thân phụ đặt tên cho Người là Nguyễn Tất Thành."
+          exp: "Tên khai sinh của Người là Nguyễn Sinh Cung; đến năm 1901 khi làm lễ vào học, thân phụ đặt tên cho Người là Nguyễn Tất Thành.",
         },
         {
           tag: "1890 • Nghệ An",
           q: "Quê nội của Chủ tịch Hồ Chí Minh ở đâu?",
-          opts: ["Làng Sen (Kim Liên, Nam Đàn, Nghệ An)", "Làng Vạn Phúc (Hà Đông, Hà Nội)", "Làng Đình Bảng (Từ Sơn, Bắc Ninh)", "Làng Bát Tràng (Gia Lâm, Hà Nội)"],
+          opts: [
+            "Làng Sen (Kim Liên, Nam Đàn, Nghệ An)",
+            "Làng Vạn Phúc (Hà Đông, Hà Nội)",
+            "Làng Đình Bảng (Từ Sơn, Bắc Ninh)",
+            "Làng Bát Tràng (Gia Lâm, Hà Nội)",
+          ],
           ans: 0,
-          exp: "Quê nội của Bác là làng Sen (làng Kim Liên), xã Kim Liên, huyện Nam Đàn, tỉnh Nghệ An."
+          exp: "Quê nội của Bác là làng Sen (làng Kim Liên), xã Kim Liên, huyện Nam Đàn, tỉnh Nghệ An.",
         },
         {
           tag: "1910 • Phan Thiết",
           q: "Trước khi ra đi tìm đường cứu nước, thầy giáo Nguyễn Tất Thành từng dạy học ở ngôi trường nào tại Phan Thiết?",
-          opts: ["Trường Dục Thanh", "Trường Quốc học Huế", "Trường Bưởi", "Trường Pháp - Việt Đông Ba"],
+          opts: [
+            "Trường Dục Thanh",
+            "Trường Quốc học Huế",
+            "Trường Bưởi",
+            "Trường Pháp - Việt Đông Ba",
+          ],
           ans: 0,
-          exp: "Từ tháng 9/1910 đến tháng 2/1911, Nguyễn Tất Thành dạy học tại trường Dục Thanh (Phan Thiết, Bình Thuận)."
+          exp: "Từ tháng 9/1910 đến tháng 2/1911, Nguyễn Tất Thành dạy học tại trường Dục Thanh (Phan Thiết, Bình Thuận).",
         },
         {
           tag: "1911 • Bến Nhà Rồng",
           q: "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng ra đi tìm đường cứu nước trên con tàu nào?",
-          opts: ["Amiral Latouche-Tréville", "Amiral Charner", "Paul Bert", "L'Espérance"],
+          opts: [
+            "Amiral Latouche-Tréville",
+            "Amiral Charner",
+            "Paul Bert",
+            "L'Espérance",
+          ],
           ans: 0,
-          exp: "Với tên gọi Văn Ba, Người làm phụ bếp trên tàu buôn Pháp Amiral Latouche-Tréville rời bến Nhà Rồng ngày 5/6/1911."
+          exp: "Với tên gọi Văn Ba, Người làm phụ bếp trên tàu buôn Pháp Amiral Latouche-Tréville rời bến Nhà Rồng ngày 5/6/1911.",
         },
         {
           tag: "1911 • Sài Gòn",
           q: "Tên gọi Nguyễn Tất Thành đăng ký khi làm phụ bếp trên tàu rời bến Nhà Rồng năm 1911 là gì?",
           opts: ["Văn Ba", "Lý Thụy", "Thầu Chín", "Già Thu"],
           ans: 0,
-          exp: "Trong sổ lương của tàu Amiral Latouche-Tréville, Người mang tên Văn Ba."
+          exp: "Trong sổ lương của tàu Amiral Latouche-Tréville, Người mang tên Văn Ba.",
         },
         {
           tag: "1919 • Véc-xây",
           q: "Tên gọi 'Nguyễn Ái Quốc' lần đầu tiên xuất hiện gắn với sự kiện lịch sử nào năm 1919?",
-          opts: ["Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Véc-xây", "Tham dự Đại hội Tua ở Pháp", "Sáng lập báo Người cùng khổ", "Thành lập Đảng Cộng sản Việt Nam"],
+          opts: [
+            "Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Véc-xây",
+            "Tham dự Đại hội Tua ở Pháp",
+            "Sáng lập báo Người cùng khổ",
+            "Thành lập Đảng Cộng sản Việt Nam",
+          ],
           ans: 0,
-          exp: "Ngày 18/6/1919, thay mặt nhóm Người Việt Nam yêu nước tại Pháp, Người gửi Bản yêu sách 8 điểm ký tên Nguyễn Ái Quốc."
+          exp: "Ngày 18/6/1919, thay mặt nhóm Người Việt Nam yêu nước tại Pháp, Người gửi Bản yêu sách 8 điểm ký tên Nguyễn Ái Quốc.",
         },
         {
           tag: "1920 • Paris",
           q: "Tháng 7/1920, Nguyễn Ái Quốc đọc Sơ thảo luận cương về vấn đề dân tộc và thuộc địa của Lênin trên tờ báo nào?",
-          opts: ["Báo Nhân Đạo (L'Humanité)", "Báo Người cùng khổ (Le Paria)", "Báo Thanh Niên", "Báo Đời sống công nhân"],
+          opts: [
+            "Báo Nhân Đạo (L'Humanité)",
+            "Báo Người cùng khổ (Le Paria)",
+            "Báo Thanh Niên",
+            "Báo Đời sống công nhân",
+          ],
           ans: 0,
-          exp: "Bản Sơ thảo luận cương của V.I. Lênin đăng trên báo Nhân Đạo các số ngày 16 và 17/7/1920."
+          exp: "Bản Sơ thảo luận cương của V.I. Lênin đăng trên báo Nhân Đạo các số ngày 16 và 17/7/1920.",
         },
         {
           tag: "1920 • Đại hội Tua",
           q: "Tại Đại hội lần thứ XVIII của Đảng Xã hội Pháp ở thành phố Tua (12/1920), Nguyễn Ái Quốc đã bỏ phiếu tán thành điều gì?",
-          opts: ["Gia nhập Quốc tế Cộng sản (Quốc tế III) và thành lập Đảng Cộng sản Pháp", "Ở lại Quốc tế II", "Thành lập Hội Liên hiệp thuộc địa", "Thành lập Mặt trận Việt Minh"],
+          opts: [
+            "Gia nhập Quốc tế Cộng sản (Quốc tế III) và thành lập Đảng Cộng sản Pháp",
+            "Ở lại Quốc tế II",
+            "Thành lập Hội Liên hiệp thuộc địa",
+            "Thành lập Mặt trận Việt Minh",
+          ],
           ans: 0,
-          exp: "Với lá phiếu tán thành Quốc tế III tại Đại hội Tua (12/1920), Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên."
+          exp: "Với lá phiếu tán thành Quốc tế III tại Đại hội Tua (12/1920), Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên.",
         },
         {
           tag: "1922 • Paris",
           q: "Tờ báo 'Người cùng khổ' (Le Paria) do Nguyễn Ái Quốc đồng sáng lập tại Paris ra số đầu tiên vào ngày nào?",
           opts: ["1/4/1922", "18/6/1919", "21/6/1925", "3/2/1930"],
           ans: 0,
-          exp: "Báo Le Paria ra số đầu tiên ngày 1/4/1922 tại Paris, do Nguyễn Ái Quốc làm chủ nhiệm kiêm chủ bút."
+          exp: "Báo Le Paria ra số đầu tiên ngày 1/4/1922 tại Paris, do Nguyễn Ái Quốc làm chủ nhiệm kiêm chủ bút.",
         },
         {
           tag: "1922 • Văn học",
           q: "Vở kịch châm biếm do Nguyễn Ái Quốc viết bằng tiếng Pháp năm 1922 nhân dịp vua Khải Định sang Pháp dự Đấu xảo thuộc địa có tên là gì?",
-          opts: ["Con rồng tre", "Lời than vãn của bà Trưng Trắc", "Vi hành", "Những trò lố hay là Va-ren và Phan Bội Châu"],
+          opts: [
+            "Con rồng tre",
+            "Lời than vãn của bà Trưng Trắc",
+            "Vi hành",
+            "Những trò lố hay là Va-ren và Phan Bội Châu",
+          ],
           ans: 0,
-          exp: "Vở kịch 'Con rồng tre' (Le Dragon de bambou) được công diễn tại Paris năm 1922 nhằm vạch trần bộ mặt bù nhìn của vua Khải Định."
+          exp: "Vở kịch 'Con rồng tre' (Le Dragon de bambou) được công diễn tại Paris năm 1922 nhằm vạch trần bộ mặt bù nhìn của vua Khải Định.",
         },
         {
           tag: "1925 • Paris",
           q: "Tác phẩm 'Bản án chế độ thực dân Pháp' của Nguyễn Ái Quốc được xuất bản lần đầu bằng tiếng Pháp tại Paris vào năm nào?",
           opts: ["1925", "1920", "1927", "1930"],
           ans: 0,
-          exp: "Tác phẩm 'Le Procès de la colonisation française' (Bản án chế độ thực dân Pháp) được xuất bản tại Paris năm 1925."
+          exp: "Tác phẩm 'Le Procès de la colonisation française' (Bản án chế độ thực dân Pháp) được xuất bản tại Paris năm 1925.",
         },
         {
           tag: "1925 • Quảng Châu",
           q: "Tháng 6/1925, Nguyễn Ái Quốc thành lập tổ chức cách mạng nào tại Quảng Châu (Trung Quốc)?",
-          opts: ["Hội Việt Nam Cách mạng Thanh niên", "Đông Dương Cộng sản Đảng", "Tâm tâm xã", "Hội Liên hiệp thuộc địa"],
+          opts: [
+            "Hội Việt Nam Cách mạng Thanh niên",
+            "Đông Dương Cộng sản Đảng",
+            "Tâm tâm xã",
+            "Hội Liên hiệp thuộc địa",
+          ],
           ans: 0,
-          exp: "Hội Việt Nam Cách mạng Thanh niên được thành lập tháng 6/1925 nhằm đào tạo cán bộ và truyền bá lý luận cách mạng về nước."
+          exp: "Hội Việt Nam Cách mạng Thanh niên được thành lập tháng 6/1925 nhằm đào tạo cán bộ và truyền bá lý luận cách mạng về nước.",
         },
         {
           tag: "1925 • Báo chí cách mạng",
           q: "Tờ báo nào do Nguyễn Ái Quốc sáng lập ra số đầu tiên ngày 21/6/1925 tại Quảng Châu?",
-          opts: ["Báo Thanh Niên", "Báo Việt Nam Độc Lập", "Báo Cứu Quốc", "Báo Nhân Dân"],
+          opts: [
+            "Báo Thanh Niên",
+            "Báo Việt Nam Độc Lập",
+            "Báo Cứu Quốc",
+            "Báo Nhân Dân",
+          ],
           ans: 0,
-          exp: "Báo Thanh Niên ra số đầu tiên ngày 21/6/1925, mở đầu cho nền báo chí cách mạng Việt Nam."
+          exp: "Báo Thanh Niên ra số đầu tiên ngày 21/6/1925, mở đầu cho nền báo chí cách mạng Việt Nam.",
         },
         {
           tag: "1927 • Lý luận",
           q: "Tác phẩm 'Đường Kách mệnh' tập hợp các bài giảng của Nguyễn Ái Quốc được xuất bản năm nào?",
           opts: ["1927", "1922", "1930", "1941"],
           ans: 0,
-          exp: "Tác phẩm Đường Kách mệnh được ấn hành năm 1927 tại Quảng Châu."
+          exp: "Tác phẩm Đường Kách mệnh được ấn hành năm 1927 tại Quảng Châu.",
         },
         {
           tag: "1928–1929 • Thái Lan",
           q: "Trong thời gian hoạt động cách mạng tại Xiêm (Thái Lan) giai đoạn 1928–1929, Nguyễn Ái Quốc sử dụng bí danh nào?",
           opts: ["Thầu Chín", "Lý Thụy", "Vương Sơn Nhi", "Hồ Quang"],
           ans: 0,
-          exp: "Từ tháng 7/1928 đến cuối năm 1929, Nguyễn Ái Quốc hoạt động tại vùng Đông Bắc Thái Lan với bí danh Thầu Chín."
+          exp: "Từ tháng 7/1928 đến cuối năm 1929, Nguyễn Ái Quốc hoạt động tại vùng Đông Bắc Thái Lan với bí danh Thầu Chín.",
         },
         {
           tag: "1930 • Hương Cảng",
           q: "Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam tại đâu?",
-          opts: ["Hương Cảng (Hồng Kông)", "Quảng Châu (Trung Quốc)", "Matxcơva (Liên Xô)", "Pác Bó (Cao Bằng)"],
+          opts: [
+            "Hương Cảng (Hồng Kông)",
+            "Quảng Châu (Trung Quốc)",
+            "Matxcơva (Liên Xô)",
+            "Pác Bó (Cao Bằng)",
+          ],
           ans: 0,
-          exp: "Hội nghị diễn ra đầu năm 1930 tại bán đảo Cửu Long, Hương Cảng (Hồng Kông)."
+          exp: "Hội nghị diễn ra đầu năm 1930 tại bán đảo Cửu Long, Hương Cảng (Hồng Kông).",
         },
         {
           tag: "1930 • Cương lĩnh",
           q: "Hai văn kiện chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo đầu năm 1930 là gì?",
-          opts: ["Chánh cương vắn tắt và Sách lược vắn tắt", "Luận cương chính trị và Điều lệ Đảng", "Đường Kách mệnh và Chương trình tóm tắt", "Tuyên ngôn Độc lập và Sách lược vắn tắt"],
+          opts: [
+            "Chánh cương vắn tắt và Sách lược vắn tắt",
+            "Luận cương chính trị và Điều lệ Đảng",
+            "Đường Kách mệnh và Chương trình tóm tắt",
+            "Tuyên ngôn Độc lập và Sách lược vắn tắt",
+          ],
           ans: 0,
-          exp: "Chánh cương vắn tắt và Sách lược vắn tắt hợp thành Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam."
+          exp: "Chánh cương vắn tắt và Sách lược vắn tắt hợp thành Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam.",
         },
         {
           tag: "1931 • Hồng Kông",
           q: "Tháng 6/1931, Nguyễn Ái Quốc bị nhà cầm quyền Anh bắt giam tại Hồng Kông dưới tên gọi nào?",
           opts: ["Tống Văn Sơ", "Lý Thụy", "Trần Vương", "Lâm Đức Thụ"],
           ans: 0,
-          exp: "Ngày 6/6/1931, Người bị cảnh sát Anh bắt tại Cửu Long (Hồng Kông) dưới tên Tống Văn Sơ."
+          exp: "Ngày 6/6/1931, Người bị cảnh sát Anh bắt tại Cửu Long (Hồng Kông) dưới tên Tống Văn Sơ.",
         },
         {
           tag: "1931–1933 • Hồng Kông",
           q: "Vị luật sư người Anh nào đã dũng cảm bào chữa và giúp Nguyễn Ái Quốc thoát khỏi nhà tù thực dân Anh ở Hồng Kông?",
-          opts: ["Francis Henry Loseby", "Paul Vaillant-Couturier", "Marcel Cachin", "Jean Longuet"],
+          opts: [
+            "Francis Henry Loseby",
+            "Paul Vaillant-Couturier",
+            "Marcel Cachin",
+            "Jean Longuet",
+          ],
           ans: 0,
-          exp: "Luật sư Francis Henry Loseby đã kiên trì đấu tranh pháp lý và bố trí để Nguyễn Ái Quốc rời Hồng Kông an toàn đầu năm 1933."
+          exp: "Luật sư Francis Henry Loseby đã kiên trì đấu tranh pháp lý và bố trí để Nguyễn Ái Quốc rời Hồng Kông an toàn đầu năm 1933.",
         },
         {
           tag: "1941 • Pác Bó",
           q: "Ngày 28/1/1941, Nguyễn Ái Quốc trở về Tổ quốc sau 30 năm bôn ba qua cột mốc biên giới số bao nhiêu?",
-          opts: ["Cột mốc 108 (Hà Quảng, Cao Bằng)", "Cột mốc 111 (Lạng Sơn)", "Cột mốc 102 (Lào Cai)", "Cột mốc 120 (Quảng Ninh)"],
+          opts: [
+            "Cột mốc 108 (Hà Quảng, Cao Bằng)",
+            "Cột mốc 111 (Lạng Sơn)",
+            "Cột mốc 102 (Lào Cai)",
+            "Cột mốc 120 (Quảng Ninh)",
+          ],
           ans: 0,
-          exp: "Ngày 28/1/1941, Người vượt qua cột mốc 108 biên giới Việt - Trung trở về Pác Bó, Cao Bằng."
+          exp: "Ngày 28/1/1941, Người vượt qua cột mốc 108 biên giới Việt - Trung trở về Pác Bó, Cao Bằng.",
         },
         {
           tag: "1941 • Cao Bằng",
           q: "Khi mới trở về Pác Bó (Cao Bằng) đầu năm 1941, Nguyễn Ái Quốc sống và làm việc tại hang nào?",
           opts: ["Hang Cốc Bó", "Hang Thẩm Khuyên", "Hang Dơi", "Hang Bó Bẩm"],
           ans: 0,
-          exp: "Khi mới về Pác Bó (Hà Quảng, Cao Bằng) đầu năm 1941, Người sống và làm việc tại hang Cốc Bó."
+          exp: "Khi mới về Pác Bó (Hà Quảng, Cao Bằng) đầu năm 1941, Người sống và làm việc tại hang Cốc Bó.",
         },
         {
           tag: "1941 • Pác Bó",
           q: "Khi trở về Tổ quốc đầu năm 1941, đồng bào và cán bộ địa phương gọi Nguyễn Ái Quốc bằng bí danh thân mật nào?",
           opts: ["Già Thu", "Thầu Chín", "Lý Thụy", "Tống Văn Sơ"],
           ans: 0,
-          exp: "Khi về Pác Bó đầu năm 1941, đồng bào và cán bộ địa phương thân mật gọi Người với bí danh Già Thu."
+          exp: "Khi về Pác Bó đầu năm 1941, đồng bào và cán bộ địa phương thân mật gọi Người với bí danh Già Thu.",
         },
         {
           tag: "1941 • Việt Minh",
           q: "Hội nghị Trung ương 8 (5/1941) do Nguyễn Ái Quốc chủ trì tại Pác Bó đã quyết định thành lập mặt trận nào?",
-          opts: ["Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)", "Mặt trận Dân chủ Đông Dương", "Mặt trận Liên Việt", "Hội Phản đế Đồng minh"],
+          opts: [
+            "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)",
+            "Mặt trận Dân chủ Đông Dương",
+            "Mặt trận Liên Việt",
+            "Hội Phản đế Đồng minh",
+          ],
           ans: 0,
-          exp: "Ngày 19/5/1941, Mặt trận Việt Minh chính thức ra đời nhằm đoàn kết toàn dân giải phóng dân tộc."
+          exp: "Ngày 19/5/1941, Mặt trận Việt Minh chính thức ra đời nhằm đoàn kết toàn dân giải phóng dân tộc.",
         },
         {
           tag: "1942 • Lịch sử nước ta",
           q: "Tác phẩm 'Lịch sử nước ta' viết theo thể thơ lục bát do Nguyễn Ái Quốc biên soạn năm 1942 kết thúc bằng câu dự báo mốc năm giành độc lập là năm nào?",
           opts: ["Năm 1945", "Năm 1944", "Năm 1946", "Năm 1950"],
           ans: 0,
-          exp: "Trong tác phẩm Lịch sử nước ta xuất bản đầu năm 1942, Người viết: '1945 Việt Nam độc lập' – dự báo chính xác thắng lợi Cách mạng Tháng Tám."
+          exp: "Trong tác phẩm Lịch sử nước ta xuất bản đầu năm 1942, Người viết: '1945 Việt Nam độc lập' – dự báo chính xác thắng lợi Cách mạng Tháng Tám.",
         },
         {
           tag: "1942 • Tên gọi Hồ Chí Minh",
           q: "Tên gọi 'Hồ Chí Minh' lần đầu tiên được Người sử dụng công khai vào tháng 8/1942 khi sang nước nào liên lạc với lực lượng Đồng minh?",
           opts: ["Trung Quốc", "Liên Xô", "Pháp", "Thái Lan"],
           ans: 0,
-          exp: "Tháng 8/1942, Người lấy tên Hồ Chí Minh sang Trung Quốc để liên lạc với lực lượng Đồng minh chống phát xít."
+          exp: "Tháng 8/1942, Người lấy tên Hồ Chí Minh sang Trung Quốc để liên lạc với lực lượng Đồng minh chống phát xít.",
         },
         {
           tag: "1942–1943 • Văn học",
           q: "Tập thơ chữ Hán 'Nhật ký trong tù' được Hồ Chí Minh sáng tác trong thời gian bị giam giữ ở Quảng Tây gồm bao nhiêu bài?",
           opts: ["133 bài", "108 bài", "120 bài", "145 bài"],
           ans: 0,
-          exp: "Tập thơ Nhật ký trong tù gồm 133 bài thơ chữ Hán sáng tác từ tháng 8/1942 đến tháng 9/1943."
+          exp: "Tập thơ Nhật ký trong tù gồm 133 bài thơ chữ Hán sáng tác từ tháng 8/1942 đến tháng 9/1943.",
         },
         {
           tag: "1944 • Quân đội",
           q: "Cuối năm 1944, Hồ Chí Minh ra Chỉ thị thành lập Đội Việt Nam Tuyên truyền Giải phóng quân và giao cho ai chỉ huy?",
-          opts: ["Võ Nguyên Giáp", "Phạm Văn Đồng", "Trường Chinh", "Hoàng Văn Thụ"],
+          opts: [
+            "Võ Nguyên Giáp",
+            "Phạm Văn Đồng",
+            "Trường Chinh",
+            "Hoàng Văn Thụ",
+          ],
           ans: 0,
-          exp: "Ngày 22/12/1944, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập dưới sự chỉ huy của đồng chí Võ Nguyên Giáp."
+          exp: "Ngày 22/12/1944, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập dưới sự chỉ huy của đồng chí Võ Nguyên Giáp.",
         },
         {
           tag: "1945 • Ba Đình",
           q: "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa tại đâu?",
-          opts: ["Quảng trường Ba Đình (Hà Nội)", "Nhà hát Lớn Hà Nội", "Đình Tân Trào (Tuyên Quang)", "Bến Nhà Rồng (Sài Gòn)"],
+          opts: [
+            "Quảng trường Ba Đình (Hà Nội)",
+            "Nhà hát Lớn Hà Nội",
+            "Đình Tân Trào (Tuyên Quang)",
+            "Bến Nhà Rồng (Sài Gòn)",
+          ],
           ans: 0,
-          exp: "Chiều 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập."
+          exp: "Chiều 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.",
         },
         {
           tag: "1946 • Toàn quốc kháng chiến",
           q: "Trong Lời kêu gọi toàn quốc kháng chiến (19/12/1946), Chủ tịch Hồ Chí Minh viết: 'Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu...'?",
           opts: ["làm nô lệ", "khuất phục", "lùi bước", "đầu hàng"],
           ans: 0,
-          exp: "Lời hiệu triệu đanh thép trong Lời kêu gọi toàn quốc kháng chiến đêm 19/12/1946 của Chủ tịch Hồ Chí Minh."
-        }
+          exp: "Lời hiệu triệu đanh thép trong Lời kêu gọi toàn quốc kháng chiến đêm 19/12/1946 của Chủ tịch Hồ Chí Minh.",
+        },
       ];
 
       // TRẠNG THÁI PHÒNG & TRẬN ĐẤU
@@ -637,7 +885,7 @@
       let roomId = "";
       let myId = "";
       let myName = "";
-      let players = [];
+      let players = []; // [{ id, name, isHost, score, correct, answerState: "thinking" | "answered" | "timeout" }]
       let hostConn = null;
       let guestConns = {};
 
@@ -648,6 +896,7 @@
       let roundAnswers = {};
       let timeLeft = QUESTION_SECONDS;
       let timerInterval = null;
+      let graceTimeout = null;
       let revealTimeout = null;
 
       const mainCardEl = document.getElementById("main-card");
@@ -675,7 +924,10 @@
           .slice(0, count)
           .map((item) => {
             const mixed = shuffle(
-              item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }))
+              item.opts.map((text, idx) => ({
+                text,
+                isCorrect: idx === item.ans,
+              })),
             );
             return {
               tag: item.tag,
@@ -722,7 +974,10 @@
       function initAsHost() {
         isHost = true;
         roomId = generateSixDigitId();
-        showLoading("Đang khởi tạo phòng chờ...", "Đang tạo mã phòng 6 số ngẫu nhiên...");
+        showLoading(
+          "Đang khởi tạo phòng chờ...",
+          "Đang tạo mã phòng 6 số ngẫu nhiên...",
+        );
 
         peer = new Peer(PEER_PREFIX + roomId);
 
@@ -736,7 +991,7 @@
               isHost: true,
               score: 0,
               correct: 0,
-              answered: false,
+              answerState: "thinking",
             },
           ];
           gameState = "lobby";
@@ -752,7 +1007,7 @@
           } else {
             showErrorScreen(
               "Không thể tạo phòng trực tuyến",
-              "Vui lòng kiểm tra kết nối mạng và thử tải lại trang."
+              "Vui lòng kiểm tra kết nối mạng và thử tải lại trang.",
             );
           }
         });
@@ -767,7 +1022,10 @@
       function initAsGuest(targetRoomId) {
         isHost = false;
         roomId = targetRoomId;
-        showLoading(`Đang vào phòng #${roomId}...`, "Đang kết nối tới chủ phòng, vui lòng đợi giây lát...");
+        showLoading(
+          `Đang vào phòng #${roomId}...`,
+          "Đang kết nối tới chủ phòng, vui lòng đợi giây lát...",
+        );
 
         peer = new Peer();
 
@@ -775,7 +1033,7 @@
           if (gameState === "init") {
             showErrorScreen(
               `Không tìm thấy phòng #${roomId}`,
-              "Mã phòng không tồn tại hoặc chủ phòng đã đóng phòng."
+              "Mã phòng không tồn tại hoặc chủ phòng đã đóng phòng.",
             );
           }
         }, 9000);
@@ -798,7 +1056,7 @@
             if (gameState !== "init") {
               showErrorScreen(
                 "Mất kết nối với phòng",
-                "Chủ phòng đã thoát hoặc đường truyền bị gián đoạn."
+                "Chủ phòng đã thoát hoặc đường truyền bị gián đoạn.",
               );
             }
           });
@@ -808,7 +1066,7 @@
           clearTimeout(connectTimeout);
           showErrorScreen(
             `Không thể vào phòng #${roomId}`,
-            "Vui lòng kiểm tra lại mã phòng 6 số từ chủ phòng."
+            "Vui lòng kiểm tra lại mã phòng 6 số từ chủ phòng.",
           );
         });
       }
@@ -851,7 +1109,7 @@
             isHost: false,
             score: 0,
             correct: 0,
-            answered: false,
+            answerState: "thinking",
           };
           players.push(guestPlayer);
 
@@ -878,12 +1136,17 @@
           if (gameState !== "playing" || data.qIndex !== currentQIndex) return;
           if (roundAnswers[conn.peer] !== undefined) return;
 
+          const ansIdx = Number.isInteger(data.answerIndex)
+            ? data.answerIndex
+            : -1;
           roundAnswers[conn.peer] = {
-            answerIndex: data.answerIndex,
-            timeLeft: data.timeLeft,
+            answerIndex: ansIdx,
+            timeLeft: Math.max(0, Number(data.timeLeft) || 0),
           };
           const p = players.find((item) => item.id === conn.peer);
-          if (p) p.answered = true;
+          if (p) {
+            p.answerState = ansIdx >= 0 ? "answered" : "timeout";
+          }
 
           broadcastToGuests({ type: "ROOM_UPDATE", players });
           renderLiveScoreboard();
@@ -1113,7 +1376,7 @@
         players.forEach((p) => {
           p.score = 0;
           p.correct = 0;
-          p.answered = false;
+          p.answerState = "thinking";
         });
 
         gameState = "playing";
@@ -1130,6 +1393,10 @@
           clearInterval(timerInterval);
           timerInterval = null;
         }
+        if (graceTimeout) {
+          clearTimeout(graceTimeout);
+          graceTimeout = null;
+        }
         if (revealTimeout) {
           clearTimeout(revealTimeout);
           revealTimeout = null;
@@ -1141,6 +1408,17 @@
         liveScoreboardEl.innerHTML = players
           .map((p) => {
             const isMe = p.id === myId;
+            let statusCss = "status-thinking";
+            let statusText = "⏳ Đang chọn";
+
+            if (p.answerState === "answered") {
+              statusCss = "status-answered";
+              statusText = "✓ Đã chọn";
+            } else if (p.answerState === "timeout") {
+              statusCss = "status-timeout";
+              statusText = "⏰ Hết giờ";
+            }
+
             return `
               <div class="score-chip ${isMe ? "is-me" : ""}">
                 <div class="score-chip-top">
@@ -1149,9 +1427,7 @@
                 </div>
                 <div class="score-chip-bottom">
                   <span style="color:#64748b;">Đúng ${p.correct}/${QUESTIONS_PER_MATCH}</span>
-                  <span class="${p.answered ? "status-answered" : "status-thinking"}">
-                    ${p.answered ? "✓ Đã chọn" : "⏳ Đang chọn"}
-                  </span>
+                  <span class="${statusCss}">${statusText}</span>
                 </div>
               </div>
             `;
@@ -1163,7 +1439,10 @@
         hudTimerEl.hidden = false;
         timerTrackEl.hidden = false;
         hudTimerEl.textContent = `⏱ ${timeLeft}s`;
-        hudTimerEl.classList.toggle("is-danger", timeLeft <= 5 && mySelectedAnswer === null);
+        hudTimerEl.classList.toggle(
+          "is-danger",
+          timeLeft <= 5 && mySelectedAnswer === null,
+        );
         timerFillEl.style.width = `${(timeLeft / QUESTION_SECONDS) * 100}%`;
         timerFillEl.style.backgroundColor =
           timeLeft > 8 ? "#1e8e5a" : timeLeft > 4 ? "#d97706" : "#c93b3b";
@@ -1173,7 +1452,7 @@
         stopTimers();
         mySelectedAnswer = null;
         roundAnswers = {};
-        players.forEach((p) => (p.answered = false));
+        players.forEach((p) => (p.answerState = "thinking"));
 
         renderLiveScoreboard();
 
@@ -1194,7 +1473,7 @@
                 <span class="opt-letter">${letters[idx]}</span>
                 <span>${opt}</span>
               </button>
-            `
+            `,
               )
               .join("")}
           </div>
@@ -1214,8 +1493,10 @@
             if (mySelectedAnswer === null) {
               selectPkOption(-1);
             }
-            if (isHost) {
-              hostRevealCurrentQuestion();
+            if (isHost && gameState === "playing") {
+              graceTimeout = setTimeout(() => {
+                hostRevealCurrentQuestion();
+              }, 600);
             }
           }
         }, 1000);
@@ -1228,31 +1509,45 @@
         const buttons = mainCardEl.querySelectorAll(".opt-btn");
         buttons.forEach((btn, bIdx) => {
           btn.disabled = true;
-          if (bIdx === idx) btn.classList.add("is-selected");
+          if (idx >= 0 && bIdx === idx) btn.classList.add("is-selected");
         });
 
         const feedbackArea = document.getElementById("pk-feedback-area");
-        if (feedbackArea && idx >= 0) {
-          feedbackArea.innerHTML = `
-            <div class="feedback-banner">
-              Đã ghi nhận đáp án của bạn! Đang chờ các người chơi khác trong phòng hoàn tất...
-            </div>
-          `;
+        if (feedbackArea) {
+          if (idx >= 0) {
+            feedbackArea.innerHTML = `
+              <div class="feedback-banner">
+                Đã ghi nhận đáp án của bạn! Đang chờ các người chơi khác trong phòng hoàn tất...
+              </div>
+            `;
+          } else {
+            feedbackArea.innerHTML = `
+              <div class="feedback-banner" style="border-left-color: #c93b3b;">
+                Hết thời gian! Bạn chưa chọn đáp án nào.
+              </div>
+            `;
+          }
         }
 
         if (isHost) {
-          roundAnswers[myId] = { answerIndex: idx, timeLeft };
+          roundAnswers[myId] = {
+            answerIndex: idx,
+            timeLeft: Math.max(0, timeLeft),
+          };
           const me = players.find((p) => p.id === myId);
-          if (me) me.answered = true;
+          if (me) me.answerState = idx >= 0 ? "answered" : "timeout";
           broadcastToGuests({ type: "ROOM_UPDATE", players });
           renderLiveScoreboard();
           checkAllPlayersAnswered();
         } else if (hostConn && hostConn.open) {
+          const me = players.find((p) => p.id === myId);
+          if (me) me.answerState = idx >= 0 ? "answered" : "timeout";
+          renderLiveScoreboard();
           hostConn.send({
             type: "SUBMIT_ANSWER",
             qIndex: currentQIndex,
             answerIndex: idx,
-            timeLeft,
+            timeLeft: Math.max(0, timeLeft),
           });
         }
       }
@@ -1274,10 +1569,19 @@
 
         players.forEach((p) => {
           const sub = roundAnswers[p.id];
-          if (sub && sub.answerIndex === item.ans) {
-            const speedBonus = Math.max(0, sub.timeLeft) * 3;
-            p.score += 100 + speedBonus;
-            p.correct += 1;
+          if (!sub) {
+            p.answerState = "timeout";
+          } else {
+            p.answerState = sub.answerIndex >= 0 ? "answered" : "timeout";
+            if (
+              Number.isInteger(sub.answerIndex) &&
+              sub.answerIndex >= 0 &&
+              sub.answerIndex === item.ans
+            ) {
+              const speedBonus = Math.max(0, sub.timeLeft) * 3;
+              p.score += 100 + speedBonus;
+              p.correct += 1;
+            }
           }
         });
 
@@ -1293,7 +1597,7 @@
         revealTimeout = setTimeout(() => {
           if (currentQIndex < QUESTIONS_PER_MATCH - 1) {
             currentQIndex += 1;
-            players.forEach((p) => (p.answered = false));
+            players.forEach((p) => (p.answerState = "thinking"));
             gameState = "playing";
             broadcastToGuests({
               type: "NEXT_QUESTION",
@@ -1314,6 +1618,9 @@
 
       function renderRevealState(correctIndex, explain) {
         stopTimers();
+        if (mySelectedAnswer === null) {
+          mySelectedAnswer = -1;
+        }
         renderLiveScoreboard();
 
         const buttons = mainCardEl.querySelectorAll(".opt-btn");
@@ -1322,17 +1629,24 @@
           btn.classList.remove("is-selected");
           if (idx === correctIndex) {
             btn.classList.add("is-correct");
-          } else if (idx === mySelectedAnswer) {
+          } else if (mySelectedAnswer >= 0 && idx === mySelectedAnswer) {
             btn.classList.add("is-wrong");
           }
         });
 
-        const isCorrect = mySelectedAnswer === correctIndex;
+        const isTimedOut = mySelectedAnswer < 0;
+        const isCorrect = !isTimedOut && mySelectedAnswer === correctIndex;
+        const statusHeading = isTimedOut
+          ? "Hết thời gian! Bạn chưa chọn đáp án."
+          : isCorrect
+            ? "Chính xác!"
+            : "Chưa chính xác.";
+
         const feedbackArea = document.getElementById("pk-feedback-area");
         if (feedbackArea) {
           feedbackArea.innerHTML = `
             <div class="feedback-banner" style="border-left-color: ${isCorrect ? "#1e8e5a" : "#c93b3b"};">
-              <strong>${isCorrect ? "Chính xác!" : "Chưa chính xác."}</strong> ${explain}
+              <strong>${statusHeading}</strong> ${explain}
               <div style="margin-top:6px;font-size:0.84rem;color:#64748b;">
                 ${currentQIndex < QUESTIONS_PER_MATCH - 1 ? "Đang chuyển sang câu tiếp theo..." : "Đang tổng kết bảng xếp hạng..."}
               </div>
