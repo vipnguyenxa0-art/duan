@@ -3,861 +3,766 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>chính thức</title>
+    <title>Hành trình 30 năm tìm đường cứu nước</title>
+    <!-- Nhúng font chữ từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f5f8;
+        color: #162638;
+        line-height: 1.5;
+      }
+      /* --- PHẦN HERO (NỀN XANH ĐẬM) --- */
+      .hero-section {
+        background-color: #152b3c;
+        color: #ffffff;
+        padding: 60px 24px 50px;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .hero-title {
+        font-family: "Merriweather", serif;
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        font-weight: 900;
+        line-height: 1.22;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+      }
+      .hero-subtitle {
+        color: #a9b8c6;
+        font-size: 1.05rem;
+        max-width: 580px;
+        line-height: 1.6;
+        margin-bottom: 40px;
+      }
+      /* --- ĐỒ HỌA TIMELINE SVG --- */
+      .timeline-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scrollbar-color: rgba(232, 184, 91, 0.5) rgba(255, 255, 255, 0.08);
+        scrollbar-width: thin;
+      }
+      .timeline-wrapper::-webkit-scrollbar {
+        height: 6px;
+      }
+      .timeline-wrapper::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+      }
+      .timeline-wrapper::-webkit-scrollbar-thumb {
+        background: rgba(232, 184, 91, 0.55);
+        border-radius: 999px;
+      }
+      .timeline-svg {
+        width: 100%;
+        min-width: 780px;
+        height: auto;
+        display: block;
+      }
+      .year-label {
+        font-family: "Merriweather", serif;
+        fill: #e8b85b;
+        font-size: 15px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+      .place-label {
+        font-family: "Inter", sans-serif;
+        fill: #d0dae3;
+        font-size: 14px;
+        font-weight: 500;
+        text-anchor: middle;
+      }
+      .timeline-hint {
+        display: none;
+        margin-top: 8px;
+        font-size: 0.82rem;
+        color: #93a7b9;
+      }
+      /* --- PHẦN CHỌN CHẾ ĐỘ CHƠI --- */
+      .modes-section {
+        padding: 45px 24px 80px;
+      }
+      .section-heading {
+        font-family: "Merriweather", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #152b3c;
+        margin-bottom: 24px;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      .mode-card {
+        width: 100%;
+        font-family: inherit;
+        text-align: left;
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px 20px;
+        cursor: pointer;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        display: flex;
+        flex-direction: column;
+      }
+      .mode-card:hover {
+        transform: translateY(-4px);
+        border-color: #152b3c;
+        box-shadow: 0 10px 20px rgba(21, 43, 60, 0.08);
+      }
+      .mode-card:focus-visible {
+        outline: 3px solid #e8b85b;
+        outline-offset: 2px;
+        border-color: #152b3c;
+      }
+      .card-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #152b3c;
+        margin-bottom: 12px;
+      }
+      .card-desc {
+        font-size: 0.9rem;
+        color: #5b6b7c;
+        line-height: 1.55;
+      }
+      /* --- GIAO DIỆN MÀN HÌNH CÂU HỎI --- */
+      .quiz-section {
+        min-height: 100vh;
+        padding: 36px 20px 80px;
+      }
+      .quiz-container {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .quiz-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .quiz-back-btn {
+        background: none;
+        border: none;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #4f6272;
+        cursor: pointer;
+        padding: 6px 4px;
+        transition: color 0.2s ease;
+      }
+      .quiz-back-btn:hover {
+        color: #152b3c;
+      }
+      .quiz-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .quiz-mode-badge {
+        background-color: #e1eef9;
+        color: #1f5382;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 4px 14px;
+        border-radius: 999px;
+      }
+      .quiz-counter {
+        font-size: 0.92rem;
+        color: #5b6b7c;
+        font-weight: 500;
+      }
+      .quiz-score {
+        font-size: 0.95rem;
+        color: #1f5382;
+        font-weight: 700;
+      }
+      .quiz-progress-track {
+        width: 100%;
+        height: 5px;
+        background-color: #dce2e8;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+      .quiz-progress-fill {
+        height: 100%;
+        width: 0%;
+        background-color: #1f5382;
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+      .quiz-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 36px 36px 32px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      }
+      .quiz-tag {
+        display: inline-block;
+        background-color: #f8ebe4;
+        color: #a83c2c;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+      .quiz-question {
+        font-family: "Merriweather", serif;
+        font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        font-weight: 700;
+        color: #162638;
+        line-height: 1.45;
+        margin-bottom: 28px;
+      }
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .option-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        background-color: #ffffff;
+        border: 1.5px solid #dce3eb;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.98rem;
+        font-weight: 500;
+        color: #162638;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+      }
+      .option-btn:hover:not(:disabled) {
+        border-color: #1f5382;
+        background-color: #f7fbff;
+      }
+      .option-btn:disabled {
+        cursor: default;
+      }
+      .option-letter {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background-color: #edf1f5;
+        color: #3b4d5e;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .option-btn.is-correct {
+        border-color: #1e8e5a;
+        background-color: #eefaf4;
+      }
+      .option-btn.is-correct .option-letter {
+        background-color: #1e8e5a;
+        color: #ffffff;
+      }
+      .option-btn.is-wrong {
+        border-color: #c93b3b;
+        background-color: #fdf2f2;
+      }
+      .option-btn.is-wrong .option-letter {
+        background-color: #c93b3b;
+        color: #ffffff;
+      }
+      .quiz-feedback {
+        margin-top: 22px;
+        padding: 16px 18px;
+        border-radius: 10px;
+        background-color: #f4f7fa;
+        border-left: 4px solid #1f5382;
+        font-size: 0.93rem;
+        color: #2b3e50;
+        line-height: 1.55;
+      }
+      .quiz-actions {
+        margin-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+      }
+      .quiz-primary-btn {
+        background-color: #152b3c;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-family: inherit;
+        font-size: 0.94rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .quiz-primary-btn:hover {
+        background-color: #1f4059;
+      }
+      .quiz-result {
+        text-align: center;
+        padding: 12px 0;
+      }
+      .quiz-result-score {
+        font-family: "Merriweather", serif;
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: #1f5382;
+        margin: 12px 0 8px;
+      }
+      .quiz-result-desc {
+        color: #5b6b7c;
+        margin-bottom: 24px;
+      }
+      /* Responsive cho Tablet & Điện thoại */
+      @media (max-width: 900px) {
+        .cards-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 780px) {
+        .timeline-hint {
+          display: block;
+        }
+      }
+      @media (max-width: 520px) {
+        .hero-section {
+          padding: 44px 18px 36px;
+        }
+        .modes-section {
+          padding: 36px 18px 64px;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .quiz-card {
+          padding: 24px 18px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <!doctype html>
-    <html lang="vi">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Hành trình 30 năm tìm đường cứu nước</title>
-        <!-- Nhúng font chữ từ Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap"
-          rel="stylesheet"
-        />
-
-        <style>
-          * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-          }
-
-          [hidden] {
-            display: none !important;
-          }
-
-          body {
-            font-family: "Inter", sans-serif;
-            background-color: #f3f5f8;
-            color: #162638;
-            line-height: 1.5;
-          }
-
-          /* --- PHẦN HERO (NỀN XANH ĐẬM) --- */
-          .hero-section {
-            background-color: #152b3c;
-            color: #ffffff;
-            padding: 60px 24px 50px;
-          }
-
-          .container {
-            max-width: 1000px;
-            margin: 0 auto;
-          }
-
-          .hero-title {
-            font-family: "Merriweather", serif;
-            font-size: clamp(2.2rem, 5vw, 3.6rem);
-            font-weight: 900;
-            line-height: 1.22;
-            margin-bottom: 20px;
-            letter-spacing: -0.5px;
-          }
-
-          .hero-subtitle {
-            color: #a9b8c6;
-            font-size: 1.05rem;
-            max-width: 580px;
-            line-height: 1.6;
-            margin-bottom: 40px;
-          }
-
-          /* --- ĐỒ HỌA TIMELINE SVG --- */
-          .timeline-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            scrollbar-color: rgba(232, 184, 91, 0.5) rgba(255, 255, 255, 0.08);
-            scrollbar-width: thin;
-          }
-
-          .timeline-wrapper::-webkit-scrollbar {
-            height: 6px;
-          }
-
-          .timeline-wrapper::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 999px;
-          }
-
-          .timeline-wrapper::-webkit-scrollbar-thumb {
-            background: rgba(232, 184, 91, 0.55);
-            border-radius: 999px;
-          }
-
-          .timeline-svg {
-            width: 100%;
-            min-width: 780px;
-            height: auto;
-            display: block;
-          }
-
-          .year-label {
-            font-family: "Merriweather", serif;
-            fill: #e8b85b;
-            font-size: 15px;
-            font-weight: 700;
-            text-anchor: middle;
-          }
-
-          .place-label {
-            font-family: "Inter", sans-serif;
-            fill: #d0dae3;
-            font-size: 14px;
-            font-weight: 500;
-            text-anchor: middle;
-          }
-
-          .timeline-hint {
-            display: none;
-            margin-top: 8px;
-            font-size: 0.82rem;
-            color: #93a7b9;
-          }
-
-          /* --- PHẦN CHỌN CHẾ ĐỘ CHƠI --- */
-          .modes-section {
-            padding: 45px 24px 80px;
-          }
-
-          .section-heading {
-            font-family: "Merriweather", serif;
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: #152b3c;
-            margin-bottom: 24px;
-          }
-
-          .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-          }
-
-          .mode-card {
-            width: 100%;
-            font-family: inherit;
-            text-align: left;
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 24px 20px;
-            cursor: pointer;
-            transition:
-              transform 0.25s ease,
-              border-color 0.25s ease,
-              box-shadow 0.25s ease;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-            display: flex;
-            flex-direction: column;
-          }
-
-          .mode-card:hover {
-            transform: translateY(-4px);
-            border-color: #152b3c;
-            box-shadow: 0 10px 20px rgba(21, 43, 60, 0.08);
-          }
-
-          .mode-card:focus-visible {
-            outline: 3px solid #e8b85b;
-            outline-offset: 2px;
-            border-color: #152b3c;
-          }
-
-          .card-title {
-            font-family: "Merriweather", serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #152b3c;
-            margin-bottom: 12px;
-          }
-
-          .card-desc {
-            font-size: 0.9rem;
-            color: #5b6b7c;
-            line-height: 1.55;
-          }
-
-          /* --- GIAO DIỆN MÀN HÌNH CÂU HỎI --- */
-          .quiz-section {
-            min-height: 100vh;
-            padding: 36px 20px 80px;
-          }
-
-          .quiz-container {
-            max-width: 780px;
-            margin: 0 auto;
-          }
-
-          .quiz-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-          }
-
-          .quiz-back-btn {
-            background: none;
-            border: none;
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: #4f6272;
-            cursor: pointer;
-            padding: 6px 4px;
-            transition: color 0.2s ease;
-          }
-
-          .quiz-back-btn:hover {
-            color: #152b3c;
-          }
-
-          .quiz-meta {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-          }
-
-          .quiz-mode-badge {
-            background-color: #e1eef9;
-            color: #1f5382;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 4px 14px;
-            border-radius: 999px;
-          }
-
-          .quiz-counter {
-            font-size: 0.92rem;
-            color: #5b6b7c;
-            font-weight: 500;
-          }
-
-          .quiz-score {
-            font-size: 0.95rem;
-            color: #1f5382;
-            font-weight: 700;
-          }
-
-          .quiz-progress-track {
-            width: 100%;
-            height: 5px;
-            background-color: #dce2e8;
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 24px;
-          }
-
-          .quiz-progress-fill {
-            height: 100%;
-            width: 0%;
-            background-color: #1f5382;
-            border-radius: 999px;
-            transition: width 0.3s ease;
-          }
-
-          .quiz-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 36px 36px 32px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-          }
-
-          .quiz-tag {
-            display: inline-block;
-            background-color: #f8ebe4;
-            color: #a83c2c;
-            font-size: 0.82rem;
-            font-weight: 600;
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 18px;
-          }
-
-          .quiz-question {
-            font-family: "Merriweather", serif;
-            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-            font-weight: 700;
-            color: #162638;
-            line-height: 1.45;
-            margin-bottom: 28px;
-          }
-
-          .quiz-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-          }
-
-          .option-btn {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 16px;
-            background-color: #ffffff;
-            border: 1.5px solid #dce3eb;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.98rem;
-            font-weight: 500;
-            color: #162638;
-            text-align: left;
-            cursor: pointer;
-            transition:
-              border-color 0.2s ease,
-              background-color 0.2s ease;
-          }
-
-          .option-btn:hover:not(:disabled) {
-            border-color: #1f5382;
-            background-color: #f7fbff;
-          }
-
-          .option-btn:disabled {
-            cursor: default;
-          }
-
-          .option-letter {
-            width: 30px;
-            height: 30px;
-            border-radius: 6px;
-            background-color: #edf1f5;
-            color: #3b4d5e;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-          }
-
-          .option-btn.is-correct {
-            border-color: #1e8e5a;
-            background-color: #eefaf4;
-          }
-
-          .option-btn.is-correct .option-letter {
-            background-color: #1e8e5a;
-            color: #ffffff;
-          }
-
-          .option-btn.is-wrong {
-            border-color: #c93b3b;
-            background-color: #fdf2f2;
-          }
-
-          .option-btn.is-wrong .option-letter {
-            background-color: #c93b3b;
-            color: #ffffff;
-          }
-
-          .quiz-feedback {
-            margin-top: 22px;
-            padding: 16px 18px;
-            border-radius: 10px;
-            background-color: #f4f7fa;
-            border-left: 4px solid #1f5382;
-            font-size: 0.93rem;
-            color: #2b3e50;
-            line-height: 1.55;
-          }
-
-          .quiz-actions {
-            margin-top: 20px;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 12px;
-          }
-
-          .quiz-primary-btn {
-            background-color: #152b3c;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 11px 22px;
-            font-family: inherit;
-            font-size: 0.94rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-          }
-
-          .quiz-primary-btn:hover {
-            background-color: #1f4059;
-          }
-
-          .quiz-result {
-            text-align: center;
-            padding: 12px 0;
-          }
-
-          .quiz-result-score {
-            font-family: "Merriweather", serif;
-            font-size: 2.2rem;
-            font-weight: 900;
-            color: #1f5382;
-            margin: 12px 0 8px;
-          }
-
-          .quiz-result-desc {
-            color: #5b6b7c;
-            margin-bottom: 24px;
-          }
-
-          /* Responsive cho Tablet & Điện thoại */
-          @media (max-width: 900px) {
-            .cards-grid {
-              grid-template-columns: repeat(2, 1fr);
-            }
-          }
-
-          @media (max-width: 780px) {
-            .timeline-hint {
-              display: block;
-            }
-          }
-
-          @media (max-width: 520px) {
-            .hero-section {
-              padding: 44px 18px 36px;
-            }
-
-            .modes-section {
-              padding: 36px 18px 64px;
-            }
-
-            .cards-grid {
-              grid-template-columns: 1fr;
-            }
-
-            .quiz-card {
-              padding: 24px 18px;
-            }
-          }
-        </style>
-      </head>
-      <body>
-        <!-- Phần Banner & Hành trình -->
-        <header class="hero-section">
-          <div class="container">
-            <h1 class="hero-title">
-              Hành trình 30<br />
-              năm tìm đường<br />
-              cứu nước
-            </h1>
-            <p class="hero-subtitle">
-              Từ bến Nhà Rồng năm 1911 đến cột mốc 108 Pác Bó năm 1941. Trả lời
-              câu hỏi, đi theo từng chặng đường của Nguyễn Ái Quốc.
-            </p>
-
-            <!-- Bản đồ đường cong các cột mốc -->
-            <div class="timeline-wrapper">
-              <svg
-                class="timeline-svg"
-                viewBox="0 0 980 155"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="Bản đồ các mốc thời gian hành trình 30 năm tìm đường cứu nước từ Nhà Rồng 1911 đến Pác Bó 1941"
-              >
-                <!-- Đường nét đứt uốn lượn -->
-                <path
-                  d="M 45 95 C 100 55, 155 45, 200 50 C 245 55, 290 105, 345 105 C 400 105, 445 55, 490 48 C 545 40, 610 42, 665 68 C 720 94, 830 102, 935 60"
-                  stroke="#E8B85B"
-                  stroke-width="2.5"
-                  stroke-dasharray="6 8"
-                  stroke-linecap="round"
-                />
-
-                <!-- Mốc 1: 1911 - Nhà Rồng -->
-                <g>
-                  <text x="45" y="68" class="year-label">1911</text>
-                  <circle
-                    cx="45"
-                    cy="95"
-                    r="8.5"
-                    fill="#C93B3B"
-                    stroke="#FFFFFF"
-                    stroke-width="2.5"
-                  />
-                  <text x="45" y="128" class="place-label">Nhà Rồng</text>
-                </g>
-
-                <!-- Mốc 2: 1919 - Véc-xây -->
-                <g>
-                  <text x="200" y="26" class="year-label">1919</text>
-                  <circle
-                    cx="200"
-                    cy="50"
-                    r="8.5"
-                    fill="#C93B3B"
-                    stroke="#FFFFFF"
-                    stroke-width="2.5"
-                  />
-                  <text x="200" y="82" class="place-label">Véc-xây</text>
-                </g>
-
-                <!-- Mốc 3: 1920 - Tours -->
-                <g>
-                  <text x="345" y="80" class="year-label">1920</text>
-                  <circle
-                    cx="345"
-                    cy="105"
-                    r="8.5"
-                    fill="#C93B3B"
-                    stroke="#FFFFFF"
-                    stroke-width="2.5"
-                  />
-                  <text x="345" y="136" class="place-label">Tours</text>
-                </g>
-
-                <!-- Mốc 4: 1925 - Quảng Châu -->
-                <g>
-                  <text x="490" y="24" class="year-label">1925</text>
-                  <circle
-                    cx="490"
-                    cy="48"
-                    r="8.5"
-                    fill="#C93B3B"
-                    stroke="#FFFFFF"
-                    stroke-width="2.5"
-                  />
-                  <text x="490" y="80" class="place-label">Quảng Châu</text>
-                </g>
-
-                <!-- Mốc 5: 1930 - Hương Cảng -->
-                <g>
-                  <text x="665" y="42" class="year-label">1930</text>
-                  <circle
-                    cx="665"
-                    cy="68"
-                    r="8.5"
-                    fill="#C93B3B"
-                    stroke="#FFFFFF"
-                    stroke-width="2.5"
-                  />
-                  <text x="665" y="112" class="place-label">Hương Cảng</text>
-                </g>
-
-                <!-- Mốc 6: 1941 - Pác Bó -->
-                <g>
-                  <text x="935" y="34" class="year-label">1941</text>
-                  <circle
-                    cx="935"
-                    cy="60"
-                    r="8.5"
-                    fill="#C93B3B"
-                    stroke="#FFFFFF"
-                    stroke-width="2.5"
-                  />
-                  <text x="935" y="96" class="place-label">Pác Bó</text>
-                </g>
-              </svg>
-            </div>
-            <p class="timeline-hint">
-              Vuốt ngang để xem toàn bộ các chặng đường →
-            </p>
+    <!-- Phần Banner & Hành trình -->
+    <header class="hero-section">
+      <div class="container">
+        <h1 class="hero-title">
+          Hành trình 30<br />
+          năm tìm đường<br />
+          cứu nước
+        </h1>
+        <p class="hero-subtitle">
+          Từ bến Nhà Rồng năm 1911 đến cột mốc 108 Pác Bó năm 1941. Trả lời câu
+          hỏi, đi theo từng chặng đường của Nguyễn Ái Quốc.
+        </p>
+        <!-- Bản đồ đường cong các cột mốc -->
+        <div class="timeline-wrapper">
+          <svg
+            class="timeline-svg"
+            viewBox="0 0 980 155"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Bản đồ các mốc thời gian hành trình 30 năm tìm đường cứu nước từ Nhà Rồng 1911 đến Pác Bó 1941"
+          >
+            <!-- Đường nét đứt uốn lượn -->
+            <path
+              d="M 45 95 C 100 55, 155 45, 200 50 C 245 55, 290 105, 345 105 C 400 105, 445 55, 490 48 C 545 40, 610 42, 665 68 C 720 94, 830 102, 935 60"
+              stroke="#E8B85B"
+              stroke-width="2.5"
+              stroke-dasharray="6 8"
+              stroke-linecap="round"
+            />
+            <!-- Mốc 1: 1911 - Nhà Rồng -->
+            <g>
+              <text x="45" y="68" class="year-label">1911</text>
+              <circle
+                cx="45"
+                cy="95"
+                r="8.5"
+                fill="#C93B3B"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+              />
+              <text x="45" y="128" class="place-label">Nhà Rồng</text>
+            </g>
+            <!-- Mốc 2: 1919 - Véc-xây -->
+            <g>
+              <text x="200" y="26" class="year-label">1919</text>
+              <circle
+                cx="200"
+                cy="50"
+                r="8.5"
+                fill="#C93B3B"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+              />
+              <text x="200" y="82" class="place-label">Véc-xây</text>
+            </g>
+            <!-- Mốc 3: 1920 - Tours -->
+            <g>
+              <text x="345" y="80" class="year-label">1920</text>
+              <circle
+                cx="345"
+                cy="105"
+                r="8.5"
+                fill="#C93B3B"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+              />
+              <text x="345" y="136" class="place-label">Tours</text>
+            </g>
+            <!-- Mốc 4: 1925 - Quảng Châu -->
+            <g>
+              <text x="490" y="24" class="year-label">1925</text>
+              <circle
+                cx="490"
+                cy="48"
+                r="8.5"
+                fill="#C93B3B"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+              />
+              <text x="490" y="80" class="place-label">Quảng Châu</text>
+            </g>
+            <!-- Mốc 5: 1930 - Hương Cảng -->
+            <g>
+              <text x="665" y="42" class="year-label">1930</text>
+              <circle
+                cx="665"
+                cy="68"
+                r="8.5"
+                fill="#C93B3B"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+              />
+              <text x="665" y="112" class="place-label">Hương Cảng</text>
+            </g>
+            <!-- Mốc 6: 1941 - Pác Bó -->
+            <g>
+              <text x="935" y="34" class="year-label">1941</text>
+              <circle
+                cx="935"
+                cy="60"
+                r="8.5"
+                fill="#C93B3B"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+              />
+              <text x="935" y="96" class="place-label">Pác Bó</text>
+            </g>
+          </svg>
+        </div>
+        <p class="timeline-hint">Vuốt ngang để xem toàn bộ các chặng đường →</p>
+      </div>
+    </header>
+
+    <!-- Phần Chọn chế độ chơi -->
+    <main class="modes-section">
+      <div class="container">
+        <h2 class="section-heading">Chọn chế độ chơi</h2>
+        <div class="cards-grid">
+          <!-- Thẻ 1 -->
+          <button type="button" class="mode-card" onclick="selectMode('coban')">
+            <span class="card-title">Cơ bản</span>
+            <span class="card-desc">
+              10 câu, không giới hạn thời gian. Có giải thích sau mỗi câu để vừa
+              chơi vừa học.
+            </span>
+          </button>
+          <!-- Thẻ 2 -->
+          <button type="button" class="mode-card" onclick="selectMode('pk')">
+            <span class="card-title">PK</span>
+            <span class="card-desc">
+              Hai người chơi trên cùng một thiết bị, thay phiên trả lời. Mỗi
+              người 5 câu.
+            </span>
+          </button>
+          <!-- Thẻ 3 -->
+          <button
+            type="button"
+            class="mode-card"
+            onclick="selectMode('thuthach')"
+          >
+            <span class="card-title">Thử thách</span>
+            <span class="card-desc">
+              15 giây mỗi câu, 3 mạng. Trả lời đúng liên tiếp để nhận thêm điểm.
+            </span>
+          </button>
+          <!-- Thẻ 4: Chuyển sang trang 100cau.html -->
+          <button
+            type="button"
+            class="mode-card"
+            onclick="selectMode('100cau')"
+          >
+            <span class="card-title">100 câu hỏi</span>
+            <span class="card-desc">
+              Chặng đường dài nhất: 100 câu liên tục, không mất mạng, không giới
+              hạn thời gian. Hoàn thành để xem kết quả cuối cùng.
+            </span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Màn hình chơi câu hỏi (mặc định ẩn) -->
+    <section id="quiz-screen" class="quiz-section" hidden>
+      <div class="quiz-container">
+        <div class="quiz-topbar">
+          <button type="button" class="quiz-back-btn" onclick="goHome()">
+            ← Trang chủ
+          </button>
+          <div class="quiz-meta">
+            <span id="quiz-mode-badge" class="quiz-mode-badge">Cơ bản</span>
+            <span id="quiz-counter" class="quiz-counter">Câu 1/10</span>
+            <span id="quiz-score" class="quiz-score">0 điểm</span>
           </div>
-        </header>
+        </div>
+        <div class="quiz-progress-track">
+          <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+        </div>
+        <div id="quiz-card" class="quiz-card"></div>
+      </div>
+    </section>
 
-        <!-- Phần Chọn chế độ chơi -->
-        <main class="modes-section">
-          <div class="container">
-            <h2 class="section-heading">Chọn chế độ chơi</h2>
+    <script>
+      const MODE_LABELS = {
+        coban: "Cơ bản",
+        pk: "PK (2 người chơi)",
+        thuthach: "Thử thách",
+        "100cau": "100 câu hỏi",
+      };
 
-            <div class="cards-grid">
-              <!-- Thẻ 1 -->
-              <button
-                type="button"
-                class="mode-card"
-                onclick="selectMode('coban')"
-              >
-                <span class="card-title">Cơ bản</span>
-                <span class="card-desc">
-                  10 câu, không giới hạn thời gian. Có giải thích sau mỗi câu để
-                  vừa chơi vừa học.
-                </span>
-              </button>
+      const BASIC_QUESTIONS = [
+        {
+          tag: "1911 • Sài Gòn",
+          question:
+            "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng trên con tàu nào?",
+          options: [
+            "Amiral Latouche-Tréville",
+            "Amiral Charner",
+            "Paul Bert",
+            "L'Espérance",
+          ],
+          correct: 0,
+          explain:
+            "Ngày 5/6/1911, với tên gọi Văn Ba, Nguyễn Tất Thành làm phụ bếp trên tàu Amiral Latouche-Tréville rời bến Nhà Rồng ra đi tìm đường cứu nước.",
+        },
+        {
+          tag: "1919 • Véc-xây",
+          question:
+            "Tại Hội nghị Véc-xây năm 1919, Nguyễn Ái Quốc đã gửi bản văn kiện nào?",
+          options: [
+            "Đường Kách mệnh",
+            "Bản yêu sách của nhân dân An Nam",
+            "Bản án chế độ thực dân Pháp",
+            "Chánh cương vắn tắt",
+          ],
+          correct: 1,
+          explain:
+            "Ngày 18/6/1919, Nguyễn Ái Quốc gửi Bản yêu sách của nhân dân An Nam gồm 8 điểm đòi quyền tự do, dân chủ và bình đẳng cho dân tộc Việt Nam.",
+        },
+        {
+          tag: "1920 • Paris",
+          question:
+            "Tháng 7/1920, Nguyễn Ái Quốc đọc văn kiện nào của V.I. Lênin và tìm ra con đường cứu nước?",
+          options: [
+            "Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa",
+            "Làm gì?",
+            "Nhà nước và cách mạng",
+            "Chủ nghĩa đế quốc, giai đoạn tột cùng của chủ nghĩa tư bản",
+          ],
+          correct: 0,
+          explain:
+            "Bản Sơ thảo đăng trên báo Nhân Đạo (7/1920) đã giúp Người khẳng định con đường cứu nước là cách mạng vô sản.",
+        },
+        {
+          tag: "1920 • Tours",
+          question:
+            "Tại Đại hội Tua (12/1920), Nguyễn Ái Quốc đã đưa ra quyết định lịch sử nào?",
+          options: [
+            "Thành lập Hội Liên hiệp thuộc địa",
+            "Tán thành gia nhập Quốc tế Cộng sản và tham gia sáng lập Đảng Cộng sản Pháp",
+            "Trở về Quảng Châu mở lớp huấn luyện",
+            "Xuất bản tờ báo Thanh Niên",
+          ],
+          correct: 1,
+          explain:
+            "Sự kiện này đánh dấu bước ngoặt Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên.",
+        },
+        {
+          tag: "1922 • Paris",
+          question:
+            "Tờ báo nào do Nguyễn Ái Quốc đồng sáng lập năm 1922 để lên án chủ nghĩa thực dân?",
+          options: [
+            "Báo Thanh Niên",
+            "Báo Người cùng khổ (Le Paria)",
+            "Báo Việt Nam Độc Lập",
+            "Báo Cứu Quốc",
+          ],
+          correct: 1,
+          explain:
+            "Báo Người cùng khổ (Le Paria) ra số đầu tiên ngày 1/4/1922 tại Paris, do Nguyễn Ái Quốc làm chủ nhiệm kiêm chủ bút.",
+        },
+        {
+          tag: "1925 • Quảng Châu",
+          question:
+            "Tháng 6/1925, Nguyễn Ái Quốc thành lập tổ chức cách mạng nào tại Quảng Châu?",
+          options: [
+            "Đông Dương Cộng sản Đảng",
+            "Việt Nam Quốc dân Đảng",
+            "Hội Việt Nam Cách mạng Thanh niên",
+            "Mặt trận Việt Minh",
+          ],
+          correct: 2,
+          explain:
+            "Hội Việt Nam Cách mạng Thanh niên là tổ chức tiền thân chuẩn bị trực tiếp cho sự ra đời của Đảng Cộng sản Việt Nam.",
+        },
+        {
+          tag: "1927 • Quảng Châu",
+          question:
+            "Tác phẩm tập hợp các bài giảng của Nguyễn Ái Quốc cho cán bộ cách mạng tại Quảng Châu là gì?",
+          options: [
+            "Đường Kách mệnh",
+            "Bản án chế độ thực dân Pháp",
+            "Nhật ký trong tù",
+            "Lịch sử nước ta",
+          ],
+          correct: 0,
+          explain:
+            "Tác phẩm Đường Kách mệnh xuất bản năm 1927, trang bị lý luận cách mạng giải phóng dân tộc cho thế hệ cán bộ đầu tiên.",
+        },
+        {
+          tag: "1930 • Hương Cảng",
+          question:
+            "Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam ở đâu?",
+          options: [
+            "Ma Cao (Trung Quốc)",
+            "Cửu Long, Hương Cảng (Hồng Kông)",
+            "Matxcơva (Liên Xô)",
+            "Pác Bó (Cao Bằng)",
+          ],
+          correct: 1,
+          explain:
+            "Hội nghị diễn ra đầu năm 1930 tại bán đảo Cửu Long (Hương Cảng), thống nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam.",
+        },
+        {
+          tag: "1941 • Pác Bó",
+          question:
+            "Ngày 28/1/1941, Nguyễn Ái Quốc trở về Tổ quốc sau 30 năm bôn ba qua cột mốc nào?",
+          options: [
+            "Cột mốc 108 (Hà Quảng, Cao Bằng)",
+            "Cột mốc 111 (Lạng Sơn)",
+            "Cửa khẩu Móng Cái (Quảng Ninh)",
+            "Cửa khẩu Lào Cai",
+          ],
+          correct: 0,
+          explain:
+            "Ngày 28/1/1941 (mùng 2 Tết Tân Tỵ), Người vượt qua cột mốc 108 về Pác Bó, trực tiếp lãnh đạo cách mạng Việt Nam.",
+        },
+        {
+          tag: "1941 • Pác Bó",
+          question:
+            "Hội nghị Trung ương 8 (5/1941) do Nguyễn Ái Quốc chủ trì tại Pác Bó đã quyết định thành lập mặt trận nào?",
+          options: [
+            "Mặt trận Dân chủ Đông Dương",
+            "Mặt trận Liên Việt",
+            "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)",
+            "Hội Phản đế Đồng minh",
+          ],
+          correct: 2,
+          explain:
+            "Ngày 19/5/1941, Mặt trận Việt Minh ra đời nhằm đoàn kết toàn dân thực hiện nhiệm vụ hàng đầu là giải phóng dân tộc.",
+        },
+      ];
 
-              <!-- Thẻ 2 -->
-              <button
-                type="button"
-                class="mode-card"
-                onclick="selectMode('pk')"
-              >
-                <span class="card-title">PK</span>
-                <span class="card-desc">
-                  Hai người chơi trên cùng một thiết bị, thay phiên trả lời. Mỗi
-                  người 5 câu.
-                </span>
-              </button>
+      let currentMode = "coban";
+      let currentQuestions = [];
+      let currentIndex = 0;
+      let score = 0;
+      let correctCount = 0;
 
-              <!-- Thẻ 3 -->
-              <button
-                type="button"
-                class="mode-card"
-                onclick="selectMode('thuthach')"
-              >
-                <span class="card-title">Thử thách</span>
-                <span class="card-desc">
-                  15 giây mỗi câu, 3 mạng. Trả lời đúng liên tiếp để nhận thêm
-                  điểm.
-                </span>
-              </button>
+      const heroEl = document.querySelector(".hero-section");
+      const modesEl = document.querySelector(".modes-section");
+      const quizScreenEl = document.getElementById("quiz-screen");
+      const modeBadgeEl = document.getElementById("quiz-mode-badge");
+      const counterEl = document.getElementById("quiz-counter");
+      const scoreEl = document.getElementById("quiz-score");
+      const progressFillEl = document.getElementById("quiz-progress-fill");
+      const quizCardEl = document.getElementById("quiz-card");
 
-              <!-- Thẻ 4 -->
-              <button
-                type="button"
-                class="mode-card"
-                onclick="selectMode('100cau')"
-              >
-                <span class="card-title">100 câu hỏi</span>
-                <span class="card-desc">
-                  Chặng đường dài nhất: 100 câu liên tục, không mất mạng, không
-                  giới hạn thời gian. Hoàn thành để xem kết quả cuối cùng.
-                </span>
-              </button>
-            </div>
-          </div>
-        </main>
+      function selectMode(mode) {
+        if (mode === "100cau") {
+          window.location.href = "100cau.html";
+          return;
+        }
 
-        <!-- Màn hình chơi câu hỏi (mặc định ẩn) -->
-        <section id="quiz-screen" class="quiz-section" hidden>
-          <div class="quiz-container">
-            <div class="quiz-topbar">
-              <button type="button" class="quiz-back-btn" onclick="goHome()">
-                ← Trang chủ
-              </button>
-              <div class="quiz-meta">
-                <span id="quiz-mode-badge" class="quiz-mode-badge">Cơ bản</span>
-                <span id="quiz-counter" class="quiz-counter">Câu 1/10</span>
-                <span id="quiz-score" class="quiz-score">0 điểm</span>
-              </div>
-            </div>
+        currentMode = mode;
+        currentIndex = 0;
+        score = 0;
+        correctCount = 0;
+        currentQuestions = BASIC_QUESTIONS;
 
-            <div class="quiz-progress-track">
-              <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
-            </div>
+        heroEl.hidden = true;
+        modesEl.hidden = true;
+        quizScreenEl.hidden = false;
+        modeBadgeEl.textContent = MODE_LABELS[mode] || mode;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderQuestion();
+      }
 
-            <div id="quiz-card" class="quiz-card"></div>
-          </div>
-        </section>
+      function goHome() {
+        quizScreenEl.hidden = true;
+        heroEl.hidden = false;
+        modesEl.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
-        <script>
-          const MODE_LABELS = {
-            coban: "Cơ bản",
-            pk: "PK (2 người chơi)",
-            thuthach: "Thử thách",
-            "100cau": "100 câu hỏi",
-          };
-
-          const BASIC_QUESTIONS = [
-            {
-              tag: "1911 • Sài Gòn",
-              question:
-                "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng trên con tàu nào?",
-              options: [
-                "Amiral Latouche-Tréville",
-                "Amiral Charner",
-                "Paul Bert",
-                "L'Espérance",
-              ],
-              correct: 0,
-              explain:
-                "Ngày 5/6/1911, với tên gọi Văn Ba, Nguyễn Tất Thành làm phụ bếp trên tàu Amiral Latouche-Tréville rời bến Nhà Rồng ra đi tìm đường cứu nước.",
-            },
-            {
-              tag: "1919 • Véc-xây",
-              question:
-                "Tại Hội nghị Véc-xây năm 1919, Nguyễn Ái Quốc đã gửi bản văn kiện nào?",
-              options: [
-                "Đường Kách mệnh",
-                "Bản yêu sách của nhân dân An Nam",
-                "Bản án chế độ thực dân Pháp",
-                "Chánh cương vắn tắt",
-              ],
-              correct: 1,
-              explain:
-                "Ngày 18/6/1919, Nguyễn Ái Quốc gửi Bản yêu sách của nhân dân An Nam gồm 8 điểm đòi quyền tự do, dân chủ và bình đẳng cho dân tộc Việt Nam.",
-            },
-            {
-              tag: "1920 • Paris",
-              question:
-                "Tháng 7/1920, Nguyễn Ái Quốc đọc văn kiện nào của V.I. Lênin và tìm ra con đường cứu nước?",
-              options: [
-                "Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa",
-                "Làm gì?",
-                "Nhà nước và cách mạng",
-                "Chủ nghĩa đế quốc, giai đoạn tột cùng của chủ nghĩa tư bản",
-              ],
-              correct: 0,
-              explain:
-                "Bản Sơ thảo đăng trên báo Nhân Đạo (7/1920) đã giúp Người khẳng định con đường cứu nước là cách mạng vô sản.",
-            },
-            {
-              tag: "1920 • Tours",
-              question:
-                "Tại Đại hội Tua (12/1920), Nguyễn Ái Quốc đã đưa ra quyết định lịch sử nào?",
-              options: [
-                "Thành lập Hội Liên hiệp thuộc địa",
-                "Tán thành gia nhập Quốc tế Cộng sản và tham gia sáng lập Đảng Cộng sản Pháp",
-                "Trở về Quảng Châu mở lớp huấn luyện",
-                "Xuất bản tờ báo Thanh Niên",
-              ],
-              correct: 1,
-              explain:
-                "Sự kiện này đánh dấu bước ngoặt Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên.",
-            },
-            {
-              tag: "1922 • Paris",
-              question:
-                "Tờ báo nào do Nguyễn Ái Quốc đồng sáng lập năm 1922 để lên án chủ nghĩa thực dân?",
-              options: [
-                "Báo Thanh Niên",
-                "Báo Người cùng khổ (Le Paria)",
-                "Báo Việt Nam Độc Lập",
-                "Báo Cứu Quốc",
-              ],
-              correct: 1,
-              explain:
-                "Báo Người cùng khổ (Le Paria) ra số đầu tiên ngày 1/4/1922 tại Paris, do Nguyễn Ái Quốc làm chủ nhiệm kiêm chủ bút.",
-            },
-            {
-              tag: "1925 • Quảng Châu",
-              question:
-                "Tháng 6/1925, Nguyễn Ái Quốc thành lập tổ chức cách mạng nào tại Quảng Châu?",
-              options: [
-                "Đông Dương Cộng sản Đảng",
-                "Việt Nam Quốc dân Đảng",
-                "Hội Việt Nam Cách mạng Thanh niên",
-                "Mặt trận Việt Minh",
-              ],
-              correct: 2,
-              explain:
-                "Hội Việt Nam Cách mạng Thanh niên là tổ chức tiền thân chuẩn bị trực tiếp cho sự ra đời của Đảng Cộng sản Việt Nam.",
-            },
-            {
-              tag: "1927 • Quảng Châu",
-              question:
-                "Tác phẩm tập hợp các bài giảng của Nguyễn Ái Quốc cho cán bộ cách mạng tại Quảng Châu là gì?",
-              options: [
-                "Đường Kách mệnh",
-                "Bản án chế độ thực dân Pháp",
-                "Nhật ký trong tù",
-                "Lịch sử nước ta",
-              ],
-              correct: 0,
-              explain:
-                "Tác phẩm Đường Kách mệnh xuất bản năm 1927, trang bị lý luận cách mạng giải phóng dân tộc cho thế hệ cán bộ đầu tiên.",
-            },
-            {
-              tag: "1930 • Hương Cảng",
-              question:
-                "Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam ở đâu?",
-              options: [
-                "Ma Cao (Trung Quốc)",
-                "Cửu Long, Hương Cảng (Hồng Kông)",
-                "Matxcơva (Liên Xô)",
-                "Pác Bó (Cao Bằng)",
-              ],
-              correct: 1,
-              explain:
-                "Hội nghị diễn ra đầu năm 1930 tại bán đảo Cửu Long (Hương Cảng), thống nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam.",
-            },
-            {
-              tag: "1941 • Pác Bó",
-              question:
-                "Ngày 28/1/1941, Nguyễn Ái Quốc trở về Tổ quốc sau 30 năm bôn ba qua cột mốc nào?",
-              options: [
-                "Cột mốc 108 (Hà Quảng, Cao Bằng)",
-                "Cột mốc 111 (Lạng Sơn)",
-                "Cửa khẩu Móng Cái (Quảng Ninh)",
-                "Cửa khẩu Lào Cai",
-              ],
-              correct: 0,
-              explain:
-                "Ngày 28/1/1941 (mùng 2 Tết Tân Tỵ), Người vượt qua cột mốc 108 về Pác Bó, trực tiếp lãnh đạo cách mạng Việt Nam.",
-            },
-            {
-              tag: "1941 • Pác Bó",
-              question:
-                "Hội nghị Trung ương 8 (5/1941) do Nguyễn Ái Quốc chủ trì tại Pác Bó đã quyết định thành lập mặt trận nào?",
-              options: [
-                "Mặt trận Dân chủ Đông Dương",
-                "Mặt trận Liên Việt",
-                "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)",
-                "Hội Phản đế Đồng minh",
-              ],
-              correct: 2,
-              explain:
-                "Ngày 19/5/1941, Mặt trận Việt Minh ra đời nhằm đoàn kết toàn dân thực hiện nhiệm vụ hàng đầu là giải phóng dân tộc.",
-            },
-          ];
-
-          let currentMode = "coban";
-          let currentQuestions = [];
-          let currentIndex = 0;
-          let score = 0;
-          let correctCount = 0;
-
-          const heroEl = document.querySelector(".hero-section");
-          const modesEl = document.querySelector(".modes-section");
-          const quizScreenEl = document.getElementById("quiz-screen");
-          const modeBadgeEl = document.getElementById("quiz-mode-badge");
-          const counterEl = document.getElementById("quiz-counter");
-          const scoreEl = document.getElementById("quiz-score");
-          const progressFillEl = document.getElementById("quiz-progress-fill");
-          const quizCardEl = document.getElementById("quiz-card");
-
-          function selectMode(mode) {
-            currentMode = mode;
-            currentIndex = 0;
-            score = 0;
-            correctCount = 0;
-
-            if (mode === "coban") {
-              currentQuestions = BASIC_QUESTIONS;
-            } else {
-              // Có thể mở rộng bộ câu hỏi và luật riêng cho PK / Thử thách / 100 câu tại đây
-              currentQuestions = BASIC_QUESTIONS;
-            }
-
-            heroEl.hidden = true;
-            modesEl.hidden = true;
-            quizScreenEl.hidden = false;
-
-            modeBadgeEl.textContent = MODE_LABELS[mode] || mode;
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            renderQuestion();
-          }
-
-          function goHome() {
-            quizScreenEl.hidden = true;
-            heroEl.hidden = false;
-            modesEl.hidden = false;
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }
-
-          function renderQuestion() {
-            const total = currentQuestions.length;
-            const item = currentQuestions[currentIndex];
-            const letters = ["A", "B", "C", "D"];
-
-            counterEl.textContent = `Câu ${currentIndex + 1}/${total}`;
-            scoreEl.textContent = `${score} điểm`;
-            progressFillEl.style.width = `${((currentIndex + 1) / total) * 100}%`;
-
-            quizCardEl.innerHTML = `
+      function renderQuestion() {
+        const total = currentQuestions.length;
+        const item = currentQuestions[currentIndex];
+        const letters = ["A", "B", "C", "D"];
+        counterEl.textContent = `Câu ${currentIndex + 1}/${total}`;
+        scoreEl.textContent = `${score} điểm`;
+        progressFillEl.style.width = `${((currentIndex + 1) / total) * 100}%`;
+        quizCardEl.innerHTML = `
           <span class="quiz-tag">${item.tag}</span>
           <h2 class="quiz-question">${item.question}</h2>
           <div class="quiz-options">
@@ -874,30 +779,27 @@
           </div>
           <div id="quiz-feedback-area"></div>
         `;
+      }
+
+      function handleAnswer(selectedIndex) {
+        const item = currentQuestions[currentIndex];
+        const buttons = quizCardEl.querySelectorAll(".option-btn");
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === item.correct) {
+            btn.classList.add("is-correct");
+          } else if (idx === selectedIndex) {
+            btn.classList.add("is-wrong");
           }
-
-          function handleAnswer(selectedIndex) {
-            const item = currentQuestions[currentIndex];
-            const buttons = quizCardEl.querySelectorAll(".option-btn");
-
-            buttons.forEach((btn, idx) => {
-              btn.disabled = true;
-              if (idx === item.correct) {
-                btn.classList.add("is-correct");
-              } else if (idx === selectedIndex) {
-                btn.classList.add("is-wrong");
-              }
-            });
-
-            if (selectedIndex === item.correct) {
-              score += 10;
-              correctCount += 1;
-              scoreEl.textContent = `${score} điểm`;
-            }
-
-            const isLast = currentIndex === currentQuestions.length - 1;
-            const feedbackArea = document.getElementById("quiz-feedback-area");
-            feedbackArea.innerHTML = `
+        });
+        if (selectedIndex === item.correct) {
+          score += 10;
+          correctCount += 1;
+          scoreEl.textContent = `${score} điểm`;
+        }
+        const isLast = currentIndex === currentQuestions.length - 1;
+        const feedbackArea = document.getElementById("quiz-feedback-area");
+        feedbackArea.innerHTML = `
           <div class="quiz-feedback">
             <strong>${selectedIndex === item.correct ? "Chính xác!" : "Chưa chính xác."}</strong>
             ${item.explain}
@@ -910,16 +812,16 @@
             </button>
           </div>
         `;
-          }
+      }
 
-          function nextQuestion() {
-            currentIndex += 1;
-            renderQuestion();
-          }
+      function nextQuestion() {
+        currentIndex += 1;
+        renderQuestion();
+      }
 
-          function renderResult() {
-            const total = currentQuestions.length;
-            quizCardEl.innerHTML = `
+      function renderResult() {
+        const total = currentQuestions.length;
+        quizCardEl.innerHTML = `
           <div class="quiz-result">
             <span class="quiz-tag">Hoàn thành chặng đường</span>
             <h2 class="quiz-question">Kết quả chế độ ${MODE_LABELS[currentMode]}</h2>
@@ -937,9 +839,7 @@
             </div>
           </div>
         `;
-          }
-        </script>
-      </body>
-    </html>
+      }
+    </script>
   </body>
 </html>
