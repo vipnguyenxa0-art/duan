@@ -28,7 +28,6 @@
         color: #162638;
         line-height: 1.55;
       }
-
       .sticky-header {
         position: sticky;
         top: 0;
@@ -39,18 +38,18 @@
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       }
       .sticky-inner {
-        max-width: 880px;
+        max-width: 920px;
         margin: 0 auto;
         padding: 12px 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
         flex-wrap: wrap;
       }
       .back-link {
         text-decoration: none;
-        font-size: 0.94rem;
+        font-size: 0.92rem;
         font-weight: 600;
         color: #152b3c;
         padding: 6px 10px;
@@ -62,13 +61,21 @@
       .header-status {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
+      }
+      .player-pill {
+        background: #152b3c;
+        color: #e8b85b;
+        font-size: 0.83rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
       }
       .mode-pill {
         background: #e1eef9;
         color: #1f5382;
-        font-size: 0.84rem;
+        font-size: 0.83rem;
         font-weight: 700;
         padding: 5px 12px;
         border-radius: 999px;
@@ -76,25 +83,39 @@
       .timer-pill {
         background: #fef3c7;
         color: #92400e;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         font-weight: 700;
         padding: 5px 12px;
         border-radius: 999px;
         font-variant-numeric: tabular-nums;
       }
       .answered-counter {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         font-weight: 600;
         color: #4a5d6e;
+      }
+      .rank-header-btn {
+        background: #fffbeb;
+        color: #92400e;
+        border: 1.5px solid #e8b85b;
+        border-radius: 8px;
+        padding: 7px 13px;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .rank-header-btn:hover {
+        background: #fef3c7;
       }
       .submit-top-btn {
         background: #152b3c;
         color: #fff;
         border: none;
         border-radius: 8px;
-        padding: 9px 18px;
+        padding: 8px 16px;
         font-family: inherit;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         font-weight: 600;
         cursor: pointer;
       }
@@ -112,7 +133,6 @@
         background: #1f5382;
         transition: width 0.25s ease;
       }
-
       .page-container {
         max-width: 880px;
         margin: 0 auto;
@@ -145,7 +165,120 @@
         font-size: 0.95rem;
         max-width: 680px;
       }
-
+      /* --- BẢNG XẾP HẠNG THỜI GIAN THỰC --- */
+      .leaderboard-board {
+        background: #ffffff;
+        border: 1.5px solid #e8b85b;
+        border-radius: 14px;
+        padding: 24px 26px;
+        margin-bottom: 24px;
+        box-shadow: 0 6px 24px rgba(21, 43, 60, 0.08);
+      }
+      .lb-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #e6ecf2;
+        margin-bottom: 16px;
+      }
+      .lb-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.22rem;
+        font-weight: 900;
+        color: #152b3c;
+        margin-bottom: 4px;
+      }
+      .lb-subtitle {
+        font-size: 0.85rem;
+        color: #5b6b7c;
+      }
+      .lb-live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: #eefaf4;
+        color: #166534;
+        border: 1px solid #86efac;
+      }
+      .lb-live-badge.is-local {
+        background: #fffbeb;
+        color: #92400e;
+        border-color: #fde68a;
+      }
+      .lb-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #16a34a;
+        animation: pulseDot 1.4s infinite;
+      }
+      .lb-live-badge.is-local .lb-dot {
+        background: #d97706;
+        animation: none;
+      }
+      @keyframes pulseDot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(1.35);
+        }
+      }
+      .lb-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+      .lb-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      .lb-table th {
+        background: #152b3c;
+        color: #ffffff;
+        text-align: left;
+        padding: 10px 14px;
+        font-weight: 600;
+      }
+      .lb-table th:first-child {
+        border-top-left-radius: 8px;
+      }
+      .lb-table th:last-child {
+        border-top-right-radius: 8px;
+      }
+      .lb-table td {
+        padding: 11px 14px;
+        border-bottom: 1px solid #edf2f7;
+      }
+      .lb-row-me {
+        background: #fffbeb;
+        font-weight: 700;
+      }
+      .lb-score-cell {
+        color: #1e8e5a;
+        font-weight: 700;
+      }
+      .lb-time-cell {
+        font-variant-numeric: tabular-nums;
+        color: #152b3c;
+        font-weight: 600;
+      }
+      .lb-close-row {
+        margin-top: 14px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      /* --- BẢNG TỔNG KẾT 100 CÂU --- */
       .result-board {
         background: #fff;
         border: 1px solid #dce3eb;
@@ -236,7 +369,6 @@
         font-size: 0.84rem;
         color: #64748b;
       }
-
       .matrix-100 {
         display: grid;
         grid-template-columns: repeat(10, 1fr);
@@ -288,7 +420,6 @@
       .secondary-btn:hover {
         background: #e2e8f0;
       }
-
       .questions-list {
         display: flex;
         flex-direction: column;
@@ -434,7 +565,6 @@
         font-size: 0.9rem;
         color: #2b3e50;
       }
-
       .bottom-submit-box {
         margin-top: 32px;
         background: #fff;
@@ -462,7 +592,6 @@
       .submit-big-btn:hover {
         background: #1f4059;
       }
-
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -498,7 +627,6 @@
         justify-content: flex-end;
         gap: 10px;
       }
-
       @media (max-width: 640px) {
         .matrix-100 {
           grid-template-columns: repeat(5, 1fr);
@@ -518,11 +646,19 @@
       <div class="sticky-inner">
         <a href="index.html" class="back-link">← Trang chủ</a>
         <div class="header-status">
+          <span id="player-name-pill" class="player-pill">👤 --</span>
           <span class="mode-pill">100 câu hỏi</span>
           <span id="timer-display" class="timer-pill">⏱ 00:00</span>
           <span id="answered-counter" class="answered-counter"
             >Đã chọn: 0/100</span
           >
+          <button
+            type="button"
+            class="rank-header-btn"
+            onclick="toggleLeaderboardBoard()"
+          >
+            🏆 Bảng xếp hạng
+          </button>
           <button
             type="button"
             id="top-action-btn"
@@ -549,9 +685,36 @@
         <p class="intro-desc">
           Thứ tự 100 câu hỏi và các đáp án A, B, C, D được đảo ngẫu nhiên mỗi
           lượt làm bài. Nhấn
-          <strong>Nộp bài</strong> để dừng đồng hồ và xem bảng tổng kết 100 ô
-          xanh/đỏ.
+          <strong>Nộp bài</strong> để dừng đồng hồ, ghi danh lên
+          <strong>Bảng xếp hạng</strong> và xem bảng tổng kết 100 ô xanh/đỏ.
         </p>
+      </section>
+
+      <!-- Bảng xếp hạng thời gian thực -->
+      <section id="leaderboard-board" class="leaderboard-board" hidden>
+        <div class="lb-header">
+          <div>
+            <h2 class="lb-title">🏆 Bảng xếp hạng Chặng đường 100 câu</h2>
+            <p class="lb-subtitle">
+              Xếp hạng ưu tiên: <strong>Số câu đúng nhiều nhất</strong> →
+              <strong>Thời gian hoàn thành ngắn nhất</strong>
+            </p>
+          </div>
+          <span id="lb-sync-badge" class="lb-live-badge">
+            <span class="lb-dot"></span>
+            <span id="lb-sync-label">Đang đồng bộ thời gian thực</span>
+          </span>
+        </div>
+        <div id="leaderboard-content" class="lb-table-wrap"></div>
+        <div class="lb-close-row">
+          <button
+            type="button"
+            class="secondary-btn"
+            onclick="toggleLeaderboardBoard(false)"
+          >
+            Thu gọn bảng xếp hạng
+          </button>
+        </div>
       </section>
 
       <section id="result-board" class="result-board" hidden>
@@ -573,7 +736,6 @@
             </div>
           </div>
         </div>
-
         <div class="legend-row">
           <div class="legend-items">
             <span class="legend-item">
@@ -587,9 +749,7 @@
           </div>
           <span class="grid-hint">Bấm vào ô số để xem giải thích chi tiết</span>
         </div>
-
         <div id="matrix-100" class="matrix-100"></div>
-
         <div class="result-actions">
           <button type="button" class="submit-top-btn" onclick="resetQuiz()">
             Làm lại (đảo đề mới)
@@ -638,11 +798,21 @@
     </div>
 
     <script src="questions100.js"></script>
+    <script src="player-sync.js"></script>
     <script>
+      // Bắt buộc đã điền tên ở trang chủ trước khi vào làm bài
+      const currentPlayerName = window.PlayerSync?.getCurrentPlayer() || "";
+      if (!currentPlayerName) {
+        window.location.replace("index.html");
+      }
+      document.getElementById("player-name-pill").textContent =
+        `👤 ${currentPlayerName}`;
+
       let QUESTIONS_100 = [];
       let userAnswers = [];
       let isSubmitted = false;
       let elapsedSeconds = 0;
+      let quizStartPerf = performance.now();
       let timerInterval = null;
 
       const letters = ["A", "B", "C", "D"];
@@ -654,8 +824,77 @@
       const bottomSubmitBoxEl = document.getElementById("bottom-submit-box");
       const topActionBtnEl = document.getElementById("top-action-btn");
       const resultBoardEl = document.getElementById("result-board");
+      const leaderboardBoardEl = document.getElementById("leaderboard-board");
+      const leaderboardContentEl = document.getElementById(
+        "leaderboard-content",
+      );
       const matrix100El = document.getElementById("matrix-100");
       const confirmModalEl = document.getElementById("confirm-modal");
+
+      // Hiển thị trạng thái đồng bộ đám mây / cục bộ
+      const syncBadgeEl = document.getElementById("lb-sync-badge");
+      const syncLabelEl = document.getElementById("lb-sync-label");
+      if (window.PlayerSync && !window.PlayerSync.isCloudEnabled()) {
+        syncBadgeEl.classList.add("is-local");
+        syncLabelEl.textContent = "Đang đồng bộ trên trình duyệt này";
+      }
+
+      function renderLeaderboardRows(list) {
+        if (!list || !list.length) {
+          leaderboardContentEl.innerHTML =
+            "<p style='color:#64748b; padding: 8px 0;'>Chưa có thí sinh nào nộp bài. Hãy hoàn thành 100 câu để đứng Top 1!</p>";
+          return;
+        }
+        const medals = ["🥇", "🥈", "🥉"];
+        leaderboardContentEl.innerHTML = `
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th style="width: 78px;">Hạng</th>
+                <th>Tên thí sinh</th>
+                <th>Số câu đúng</th>
+                <th>Thời gian</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list
+                .map((row, idx) => {
+                  const isMe =
+                    row.name.trim().toLowerCase() ===
+                    currentPlayerName.trim().toLowerCase();
+                  return `
+                    <tr class="${isMe ? "lb-row-me" : ""}">
+                      <td><strong>${medals[idx] || `#${idx + 1}`}</strong></td>
+                      <td>${row.name} ${isMe ? "<span style='color:#a83c2c;'>(Bạn)</span>" : ""}</td>
+                      <td class="lb-score-cell">${row.correct}/${row.total || 100} câu</td>
+                      <td class="lb-time-cell">${window.PlayerSync.formatDuration(row.durationMs)}</td>
+                    </tr>
+                  `;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // Đăng ký nhận cập nhật Bảng xếp hạng theo thời gian thực
+      if (window.PlayerSync) {
+        window.PlayerSync.subscribeLeaderboard(renderLeaderboardRows);
+      }
+
+      function toggleLeaderboardBoard(forceState) {
+        const shouldShow =
+          typeof forceState === "boolean"
+            ? forceState
+            : leaderboardBoardEl.hidden;
+        leaderboardBoardEl.hidden = !shouldShow;
+        if (shouldShow) {
+          leaderboardBoardEl.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        }
+      }
 
       function shuffleArray(arr) {
         const copy = [...arr];
@@ -698,11 +937,14 @@
       function startTimer() {
         stopTimer();
         elapsedSeconds = 0;
+        quizStartPerf = performance.now();
         timerDisplayEl.textContent = `⏱ ${formatTime(elapsedSeconds)}`;
         timerInterval = setInterval(() => {
-          elapsedSeconds += 1;
+          elapsedSeconds = Math.floor(
+            (performance.now() - quizStartPerf) / 1000,
+          );
           timerDisplayEl.textContent = `⏱ ${formatTime(elapsedSeconds)}`;
-        }, 1000);
+        }, 250);
       }
 
       function stopTimer() {
@@ -786,8 +1028,9 @@
         confirmModalEl.hidden = true;
       }
 
-      function finalizeSubmit() {
+      async function finalizeSubmit() {
         closeModal();
+        const exactDurationMs = Math.max(1, performance.now() - quizStartPerf);
         stopTimer();
         isSubmitted = true;
         let correctTotal = 0;
@@ -798,14 +1041,12 @@
           const picked = userAnswers[qIdx];
           const isCorrect = picked === item.ans;
           if (isCorrect) correctTotal += 1;
-
           const cardEl = document.getElementById(`q-card-${qIdx + 1}`);
           const statusEl = document.getElementById(`q-status-${qIdx}`);
           const explainEl = document.getElementById(`q-explain-${qIdx}`);
           const buttons = document
             .getElementById(`q-options-${qIdx}`)
             .querySelectorAll(".opt-btn");
-
           cardEl.classList.add(isCorrect ? "card-correct" : "card-wrong");
           statusEl.hidden = false;
           statusEl.className = `q-status-badge ${isCorrect ? "status-correct" : "status-wrong"}`;
@@ -814,7 +1055,6 @@
             : picked === null
               ? "Chưa trả lời"
               : "Sai";
-
           buttons.forEach((btn, idx) => {
             btn.disabled = true;
             btn.classList.remove("is-selected");
@@ -822,7 +1062,6 @@
             else if (idx === picked && picked !== item.ans)
               btn.classList.add("is-wrong");
           });
-
           explainEl.hidden = false;
 
           const cellBtn = document.createElement("button");
@@ -838,7 +1077,8 @@
 
         const wrongTotal = total - correctTotal;
         const percent = total ? Math.round((correctTotal / total) * 100) : 0;
-        const finalTime = formatTime(elapsedSeconds);
+        const finalTime = window.PlayerSync.formatDuration(exactDurationMs);
+
         document.getElementById("result-score-big").textContent =
           `${correctTotal}/${total}`;
         document.getElementById("result-score-note").textContent =
@@ -851,10 +1091,23 @@
           `Câu sai / chưa làm (${wrongTotal})`;
 
         resultBoardEl.hidden = false;
+        leaderboardBoardEl.hidden = false;
         bottomSubmitBoxEl.hidden = true;
         topActionBtnEl.textContent = "Làm lại";
         answeredCounterEl.textContent = `Kết quả: ${correctTotal}/${total}`;
         topProgressFillEl.style.width = "100%";
+
+        // Lưu & đồng bộ thành tích lên Bảng xếp hạng thời gian thực
+        if (window.PlayerSync) {
+          const updatedBoard = await window.PlayerSync.saveScore100({
+            name: currentPlayerName,
+            correct: correctTotal,
+            total,
+            durationMs: exactDurationMs,
+          });
+          renderLeaderboardRows(updatedBoard);
+        }
+
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -873,170 +1126,6 @@
 
       resetQuiz();
     </script>
-    <!-- === BẮT ĐẦU ĐOẠN MÃ NHẠC NỀN === -->
-    <style>
-      .audio-fab {
-        position: fixed;
-        left: 20px;
-        bottom: 20px;
-        z-index: 90;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        background-color: #ffffff;
-        color: #152b3c;
-        border: 1.5px solid #152b3c;
-        border-radius: 999px;
-        padding: 10px 16px;
-        font-family: inherit;
-        font-size: 0.86rem;
-        font-weight: 600;
-        cursor: pointer;
-        box-shadow: 0 6px 18px rgba(21, 43, 60, 0.14);
-        transition:
-          transform 0.2s ease,
-          background-color 0.2s ease,
-          color 0.2s ease;
-      }
-      .audio-fab:hover {
-        transform: translateY(-2px);
-        background-color: #f1f5f9;
-      }
-      .audio-fab.is-muted {
-        border-color: #94a3b8;
-        color: #64748b;
-      }
-      @media (max-width: 520px) {
-        .audio-fab {
-          left: 12px;
-          bottom: 14px;
-          padding: 9px 13px;
-          font-size: 0.8rem;
-        }
-      }
-    </style>
-
-    <audio id="bg-music" src="nhac-nen.mp3" loop preload="auto"></audio>
-
-    <button
-      type="button"
-      id="audio-toggle-btn"
-      class="audio-fab"
-      onclick="toggleBgMusic()"
-      aria-label="Bật hoặc tắt nhạc nền"
-    >
-      <span id="audio-toggle-icon">🔊</span>
-      <span id="audio-toggle-label">Nhạc nền</span>
-    </button>
-
-    <script>
-      (function () {
-        const AUDIO_PREF_KEY = "hanh_trinh_30_nam_audio_enabled_v1";
-        const AUDIO_TIME_KEY = "hanh_trinh_30_nam_audio_time_v1";
-
-        const bgMusicEl = document.getElementById("bg-music");
-        const audioToggleBtn = document.getElementById("audio-toggle-btn");
-        const audioToggleIcon = document.getElementById("audio-toggle-icon");
-        const audioToggleLabel = document.getElementById("audio-toggle-label");
-
-        let isAudioEnabled = true;
-        try {
-          const saved = localStorage.getItem(AUDIO_PREF_KEY);
-          if (saved !== null) isAudioEnabled = saved === "true";
-        } catch (e) {}
-
-        if (bgMusicEl) {
-          bgMusicEl.volume = 0.25;
-          const savedTime = parseFloat(
-            sessionStorage.getItem(AUDIO_TIME_KEY) || "0",
-          );
-          if (!Number.isNaN(savedTime) && savedTime > 0) {
-            const restoreTime = () => {
-              if (bgMusicEl.duration && savedTime < bgMusicEl.duration) {
-                bgMusicEl.currentTime = savedTime;
-              }
-            };
-            if (bgMusicEl.readyState >= 1) {
-              restoreTime();
-            } else {
-              bgMusicEl.addEventListener("loadedmetadata", restoreTime, {
-                once: true,
-              });
-            }
-          }
-        }
-
-        function persistAudioTimestamp() {
-          if (bgMusicEl && !bgMusicEl.paused) {
-            try {
-              sessionStorage.setItem(
-                AUDIO_TIME_KEY,
-                String(bgMusicEl.currentTime),
-              );
-            } catch (e) {}
-          }
-        }
-        window.addEventListener("pagehide", persistAudioTimestamp);
-        window.addEventListener("beforeunload", persistAudioTimestamp);
-
-        function updateAudioButtonUI() {
-          if (!audioToggleBtn) return;
-          if (isAudioEnabled) {
-            audioToggleBtn.classList.remove("is-muted");
-            if (audioToggleIcon) audioToggleIcon.textContent = "🔊";
-            if (audioToggleLabel) audioToggleLabel.textContent = "Nhạc nền";
-          } else {
-            audioToggleBtn.classList.add("is-muted");
-            if (audioToggleIcon) audioToggleIcon.textContent = "🔇";
-            if (audioToggleLabel) audioToggleLabel.textContent = "Đã tắt nhạc";
-          }
-        }
-
-        const UNLOCK_EVENTS = ["click", "touchend", "keydown"];
-        function removeUnlockListeners() {
-          UNLOCK_EVENTS.forEach((evt) => {
-            document.removeEventListener(evt, tryStartBgMusic, true);
-          });
-        }
-
-        function tryStartBgMusic() {
-          if (!isAudioEnabled || !bgMusicEl) return;
-          if (!bgMusicEl.paused) {
-            removeUnlockListeners();
-            return;
-          }
-          const playPromise = bgMusicEl.play();
-          if (playPromise !== undefined) {
-            playPromise
-              .then(() => {
-                removeUnlockListeners();
-              })
-              .catch(() => {});
-          }
-        }
-
-        window.toggleBgMusic = function () {
-          isAudioEnabled = !isAudioEnabled;
-          try {
-            localStorage.setItem(AUDIO_PREF_KEY, String(isAudioEnabled));
-          } catch (e) {}
-          updateAudioButtonUI();
-          if (isAudioEnabled) {
-            tryStartBgMusic();
-          } else if (bgMusicEl) {
-            bgMusicEl.pause();
-          }
-        };
-
-        UNLOCK_EVENTS.forEach((evt) => {
-          document.addEventListener(evt, tryStartBgMusic, true);
-        });
-        updateAudioButtonUI();
-        tryStartBgMusic();
-      })();
-    </script>
-    <!-- === KẾT THÚC ĐOẠN MÃ NHẠC NỀN === -->
-  <script src="music.js"></script>
+    <script src="music.js"></script>
   </body>
-</html></body>
 </html>
