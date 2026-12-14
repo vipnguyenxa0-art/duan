@@ -2354,213 +2354,304 @@
       });
     </script>
     <!-- === KHUNG BẮT BUỘC NHẬP TÊN NGƯỜI CHƠI === -->
-<style>
-  .player-gate-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(5px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .player-gate-modal {
-    width: 100%;
-    max-width: 430px;
-    background: #ffffff;
-    border: 2px solid #e8b85b;
-    border-radius: 16px;
-    padding: 28px 24px;
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
-    text-align: center;
-  }
-  .player-gate-badge {
-    display: inline-block;
-    background: #f8ebe4;
-    color: #a83c2c;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-  .player-gate-title {
-    font-family: "Merriweather", serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #152b3c;
-    margin-bottom: 8px;
-  }
-  .player-gate-desc {
-    font-size: 0.9rem;
-    color: #5b6b7c;
-    margin-bottom: 18px;
-  }
-  .player-gate-input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #152b3c;
-    margin-bottom: 10px;
-    text-align: center;
-  }
-  .player-gate-input:focus {
-    outline: none;
-    border-color: #152b3c;
-  }
-  .player-gate-error {
-    font-size: 0.84rem;
-    color: #c93b3b;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  .player-gate-btn {
-    width: 100%;
-    padding: 12px 18px;
-    background: #152b3c;
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 0.96rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  .player-gate-btn:hover {
-    background: #1f4059;
-  }
-  .active-player-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(232, 184, 91, 0.6);
-    color: #ffffff;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    margin-bottom: 18px;
-  }
-  .switch-player-btn {
-    background: #e8b85b;
-    color: #152b3c;
-    border: none;
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-family: inherit;
-    font-size: 0.76rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-</style>
+    <style>
+      .player-gate-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .player-gate-modal {
+        width: 100%;
+        max-width: 430px;
+        background: #ffffff;
+        border: 2px solid #e8b85b;
+        border-radius: 16px;
+        padding: 28px 24px;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
+        text-align: center;
+      }
+      .player-gate-badge {
+        display: inline-block;
+        background: #f8ebe4;
+        color: #a83c2c;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      .player-gate-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #152b3c;
+        margin-bottom: 8px;
+      }
+      .player-gate-desc {
+        font-size: 0.9rem;
+        color: #5b6b7c;
+        margin-bottom: 18px;
+      }
+      .player-gate-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #152b3c;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      .player-gate-input:focus {
+        outline: none;
+        border-color: #152b3c;
+      }
+      .player-gate-error {
+        font-size: 0.84rem;
+        color: #c93b3b;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .player-gate-btn {
+        width: 100%;
+        padding: 12px 18px;
+        background: #152b3c;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .player-gate-btn:hover {
+        background: #1f4059;
+      }
+      .active-player-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(232, 184, 91, 0.6);
+        color: #ffffff;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        margin-bottom: 18px;
+      }
+      .switch-player-btn {
+        background: #e8b85b;
+        color: #152b3c;
+        border: none;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
 
-<div id="player-gate-backdrop" class="player-gate-backdrop" hidden>
-  <div class="player-gate-modal" role="dialog" aria-modal="true">
-    <span class="player-gate-badge">Định danh thí sinh</span>
-    <h2 class="player-gate-title">Nhập tên để bắt đầu hành trình</h2>
-    <p class="player-gate-desc">
-      Mỗi người tham gia sử dụng một tên duy nhất (không trùng lặp) để ghi nhận
-      thành tích trên Bảng xếp hạng.
-    </p>
-    <input
-      type="text"
-      id="player-gate-input"
-      class="player-gate-input"
-      maxlength="40"
-      placeholder="Ví dụ: Nguyễn Văn An - 12A1"
-      onkeydown="if (event.key === 'Enter') submitPlayerGate();"
-    />
-    <div id="player-gate-error" class="player-gate-error" hidden></div>
-    <button
-      type="button"
-      id="player-gate-btn"
-      class="player-gate-btn"
-      onclick="submitPlayerGate()"
-    >
-      Xác nhận & Vào trang →
-    </button>
-  </div>
-</div>
+    <div id="player-gate-backdrop" class="player-gate-backdrop" hidden>
+      <div class="player-gate-modal" role="dialog" aria-modal="true">
+        <span class="player-gate-badge">Định danh thí sinh</span>
+        <h2 class="player-gate-title">Nhập tên để bắt đầu hành trình</h2>
+        <p class="player-gate-desc">
+          Mỗi người tham gia sử dụng một tên duy nhất (không trùng lặp) để ghi
+          nhận thành tích trên Bảng xếp hạng.
+        </p>
+        <input
+          type="text"
+          id="player-gate-input"
+          class="player-gate-input"
+          maxlength="40"
+          placeholder="Ví dụ: Nguyễn Văn An - 12A1"
+          onkeydown="if (event.key === 'Enter') submitPlayerGate();"
+        />
+        <div id="player-gate-error" class="player-gate-error" hidden></div>
+        <button
+          type="button"
+          id="player-gate-btn"
+          class="player-gate-btn"
+          onclick="submitPlayerGate()"
+        >
+          Xác nhận & Vào trang →
+        </button>
+      </div>
+    </div>
 
-<script src="player-sync.js"></script>
-<script>
-  function renderActivePlayerChip() {
-    const current = window.PlayerSync?.getCurrentPlayer();
-    const heroContainer = document.querySelector(".hero-section .container");
-    if (!heroContainer) return;
+    <script src="player-sync.js"></script>
+    <script>
+      function renderActivePlayerChip() {
+        const current = window.PlayerSync?.getCurrentPlayer();
+        const heroContainer = document.querySelector(
+          ".hero-section .container",
+        );
+        if (!heroContainer) return;
 
-    let chip = document.getElementById("active-player-chip");
-    if (!current) {
-      if (chip) chip.remove();
-      return;
-    }
-    if (!chip) {
-      chip = document.createElement("div");
-      chip.id = "active-player-chip";
-      chip.className = "active-player-chip";
-      heroContainer.insertBefore(chip, heroContainer.firstChild);
-    }
-    chip.innerHTML = `
+        let chip = document.getElementById("active-player-chip");
+        if (!current) {
+          if (chip) chip.remove();
+          return;
+        }
+        if (!chip) {
+          chip = document.createElement("div");
+          chip.id = "active-player-chip";
+          chip.className = "active-player-chip";
+          heroContainer.insertBefore(chip, heroContainer.firstChild);
+        }
+        chip.innerHTML = `
       <span>👤 Người chơi: <strong style="color:#e8b85b;">${current}</strong></span>
       <button type="button" class="switch-player-btn" onclick="switchPlayer()">Đổi người</button>
     `;
-  }
+      }
 
-  function openPlayerGate() {
-    const backdrop = document.getElementById("player-gate-backdrop");
-    const input = document.getElementById("player-gate-input");
-    const err = document.getElementById("player-gate-error");
-    if (err) err.hidden = true;
-    if (backdrop) backdrop.hidden = false;
-    setTimeout(() => input?.focus(), 60);
-  }
+      function openPlayerGate() {
+        const backdrop = document.getElementById("player-gate-backdrop");
+        const input = document.getElementById("player-gate-input");
+        const err = document.getElementById("player-gate-error");
+        if (err) err.hidden = true;
+        if (backdrop) backdrop.hidden = false;
+        setTimeout(() => input?.focus(), 60);
+      }
 
-  function switchPlayer() {
-    window.PlayerSync.setCurrentPlayer("");
-    renderActivePlayerChip();
-    openPlayerGate();
-  }
+      function switchPlayer() {
+        window.PlayerSync.setCurrentPlayer("");
+        renderActivePlayerChip();
+        openPlayerGate();
+      }
 
-  async function submitPlayerGate() {
-    const input = document.getElementById("player-gate-input");
-    const err = document.getElementById("player-gate-error");
-    const btn = document.getElementById("player-gate-btn");
-    if (!input) return;
+      async function submitPlayerGate() {
+        const input = document.getElementById("player-gate-input");
+        const err = document.getElementById("player-gate-error");
+        const btn = document.getElementById("player-gate-btn");
+        if (!input) return;
 
-    btn.disabled = true;
-    btn.textContent = "Đang kiểm tra tên...";
-    const result = await window.PlayerSync.registerUniquePlayer(input.value);
-    btn.disabled = false;
-    btn.textContent = "Xác nhận & Vào trang →";
+        btn.disabled = true;
+        btn.textContent = "Đang kiểm tra tên...";
+        const result = await window.PlayerSync.registerUniquePlayer(
+          input.value,
+        );
+        btn.disabled = false;
+        btn.textContent = "Xác nhận & Vào trang →";
 
-    if (!result.ok) {
-      err.textContent = result.error;
-      err.hidden = false;
-      input.focus();
-      return;
-    }
+        if (!result.ok) {
+          err.textContent = result.error;
+          err.hidden = false;
+          input.focus();
+          return;
+        }
 
-    err.hidden = true;
-    input.value = "";
-    document.getElementById("player-gate-backdrop").hidden = true;
-    renderActivePlayerChip();
-  }
+        err.hidden = true;
+        input.value = "";
+        document.getElementById("player-gate-backdrop").hidden = true;
+        renderActivePlayerChip();
+      }
 
-  (function initPlayerGate() {
-    const current = window.PlayerSync.getCurrentPlayer();
-    if (!current) {
-      openPlayerGate();
-    } else {
-      renderActivePlayerChip();
-    }
-  })();
-</script>
+      (function initPlayerGate() {
+        const current = window.PlayerSync.getCurrentPlayer();
+        if (!current) {
+          openPlayerGate();
+        } else {
+          renderActivePlayerChip();
+        }
+      })();
+    </script>
+    <!-- === ẢNH CHÂN DUNG BÊN PHẢI HERO BANNER (LẬT SANG TRÁI) === -->
+    <style>
+      .hero-top-split {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+      .hero-top-left {
+        flex: 1;
+        min-width: 0;
+      }
+      .hero-portrait-wrap {
+        flex-shrink: 0;
+        width: 195px;
+        height: 235px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #ffffff;
+        border: 2.5px solid rgba(232, 184, 91, 0.8);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+      }
+      .hero-portrait-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        /* Lật ngang bức ảnh để hướng mặt sang bên trái */
+        transform: scaleX(-1);
+      }
+      @media (max-width: 768px) {
+        .hero-top-split {
+          flex-direction: column-reverse;
+          align-items: flex-start;
+          gap: 18px;
+        }
+        .hero-portrait-wrap {
+          width: 135px;
+          height: 162px;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        const heroContainer = document.querySelector(
+          ".hero-section .container",
+        );
+        if (!heroContainer || document.querySelector(".hero-top-split")) return;
+
+        const titleEl = heroContainer.querySelector("h1");
+        if (!titleEl) return;
+
+        const chipEl = document.getElementById("active-player-chip");
+        const descEl =
+          titleEl.nextElementSibling &&
+          titleEl.nextElementSibling.tagName === "P"
+            ? titleEl.nextElementSibling
+            : null;
+
+        const splitWrap = document.createElement("div");
+        splitWrap.className = "hero-top-split";
+
+        const leftCol = document.createElement("div");
+        leftCol.className = "hero-top-left";
+
+        heroContainer.insertBefore(splitWrap, chipEl || titleEl);
+        if (chipEl) leftCol.appendChild(chipEl);
+        leftCol.appendChild(titleEl);
+        if (descEl) leftCol.appendChild(descEl);
+
+        const rightCol = document.createElement("div");
+        rightCol.className = "hero-portrait-wrap";
+        rightCol.innerHTML = `
+      <img
+        src="img1/bac-ho.jpg"
+        onerror="this.onerror=null; this.src='bac-ho.jpg';"
+        alt="Chủ tịch Hồ Chí Minh"
+        class="hero-portrait-img"
+      />
+    `;
+
+        splitWrap.appendChild(leftCol);
+        splitWrap.appendChild(rightCol);
+      })();
+    </script>
   </body>
 </html>
