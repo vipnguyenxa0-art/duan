@@ -25,6 +25,7 @@
         color: #162638;
         line-height: 1.5;
       }
+
       /* --- PHẦN HERO (NỀN XANH ĐẬM) --- */
       .hero-section {
         background-color: #152b3c;
@@ -50,6 +51,7 @@
         line-height: 1.6;
         margin-bottom: 40px;
       }
+
       /* --- ĐỒ HỌA TIMELINE SVG --- */
       .timeline-wrapper {
         width: 100%;
@@ -95,16 +97,42 @@
         font-size: 0.82rem;
         color: #93a7b9;
       }
+
       /* --- PHẦN CHỌN CHẾ ĐỘ CHƠI --- */
       .modes-section {
         padding: 45px 24px 80px;
+      }
+      .section-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
       }
       .section-heading {
         font-family: "Merriweather", serif;
         font-size: 1.45rem;
         font-weight: 700;
         color: #152b3c;
-        margin-bottom: 24px;
+      }
+      .home-passport-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        border: 1.5px solid #e8b85b;
+        color: #152b3c;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        transition: background-color 0.2s ease;
+      }
+      .home-passport-pill:hover {
+        background: #fffbeb;
       }
       .cards-grid {
         display: grid;
@@ -138,17 +166,41 @@
         outline-offset: 2px;
         border-color: #152b3c;
       }
+      .card-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
       .card-title {
         font-family: "Merriweather", serif;
         font-size: 1.1rem;
         font-weight: 700;
         color: #152b3c;
-        margin-bottom: 12px;
+      }
+      .card-badge-mini {
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: #eef6ff;
+        color: #1f5382;
+        padding: 3px 8px;
+        border-radius: 999px;
       }
       .card-desc {
         font-size: 0.9rem;
         color: #5b6b7c;
         line-height: 1.55;
+      }
+      .card-stamp-bar {
+        margin-top: auto;
+        padding-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #a83c2c;
       }
 
       /* --- Ô NHẬP ID PHÒNG TRONG THẺ PK --- */
@@ -210,13 +262,13 @@
         font-weight: 500;
       }
 
-      /* --- GIAO DIỆN MÀN HÌNH CÂU HỎI CƠ BẢN --- */
+      /* --- GIAO DIỆN MÀN HÌNH CÂU HỎI CƠ BẢN NÂNG CẤP --- */
       .quiz-section {
         min-height: 100vh;
-        padding: 36px 20px 80px;
+        padding: 28px 20px 80px;
       }
       .quiz-container {
-        max-width: 780px;
+        max-width: 820px;
         margin: 0 auto;
       }
       .quiz-topbar {
@@ -225,84 +277,211 @@
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
       }
       .quiz-back-btn {
         background: none;
         border: none;
         font-family: inherit;
         font-size: 0.95rem;
-        font-weight: 500;
+        font-weight: 600;
         color: #4f6272;
         cursor: pointer;
-        padding: 6px 4px;
-        transition: color 0.2s ease;
+        padding: 6px 8px;
+        border-radius: 8px;
+        transition:
+          color 0.2s ease,
+          background-color 0.2s ease;
       }
       .quiz-back-btn:hover {
         color: #152b3c;
+        background-color: #e2e8f0;
       }
       .quiz-meta {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 10px;
+        flex-wrap: wrap;
       }
       .quiz-mode-badge {
         background-color: #e1eef9;
         color: #1f5382;
-        font-size: 0.85rem;
-        font-weight: 600;
-        padding: 4px 14px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        padding: 4px 12px;
         border-radius: 999px;
       }
       .quiz-counter {
-        font-size: 0.92rem;
+        font-size: 0.9rem;
         color: #5b6b7c;
-        font-weight: 500;
+        font-weight: 600;
       }
       .quiz-score {
-        font-size: 0.95rem;
-        color: #1f5382;
+        font-size: 0.92rem;
+        background: #152b3c;
+        color: #e8b85b;
+        padding: 4px 12px;
+        border-radius: 999px;
         font-weight: 700;
       }
-      .quiz-progress-track {
-        width: 100%;
-        height: 5px;
-        background-color: #dce2e8;
-        border-radius: 999px;
+
+      /* --- THANH BẢN ĐỒ LỘ TRÌNH 6 TRẠM THU NHỎ --- */
+      .route-map-bar {
+        background: #152b3c;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 20px;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(21, 43, 60, 0.12);
+      }
+      .route-map-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        color: #a9b8c6;
+        margin-bottom: 12px;
+      }
+      .route-map-header strong {
+        color: #e8b85b;
+      }
+      .route-stops-track {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        position: relative;
+      }
+      .route-stop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+      .route-stop:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 55%;
+        width: 90%;
+        height: 2px;
+        border-top: 2px dashed rgba(232, 184, 91, 0.35);
+        z-index: -1;
+      }
+      .route-stop.is-stamped:not(:last-child)::after {
+        border-top: 2px solid #e8b85b;
+      }
+      .stop-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #223f56;
+        border: 2px solid #536f85;
+        color: #cbd5e1;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 5px;
+        transition: all 0.25s ease;
+      }
+      .route-stop.is-active .stop-dot {
+        background: #e8b85b;
+        border-color: #ffffff;
+        color: #152b3c;
+        transform: scale(1.14);
+        box-shadow: 0 0 0 4px rgba(232, 184, 91, 0.25);
+      }
+      .route-stop.is-stamped .stop-dot {
+        background: #c93b3b;
+        border-color: #ffffff;
+        color: #ffffff;
+      }
+      .stop-year {
+        font-family: "Merriweather", serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #e8b85b;
+      }
+      .stop-name {
+        font-size: 0.7rem;
+        color: #cbd5e1;
+        white-space: nowrap;
         overflow: hidden;
-        margin-bottom: 24px;
+        text-overflow: ellipsis;
+        max-width: 100%;
       }
-      .quiz-progress-fill {
-        height: 100%;
-        width: 0%;
-        background-color: #1f5382;
-        border-radius: 999px;
-        transition: width 0.3s ease;
+      .route-stop.is-active .stop-name {
+        color: #ffffff;
+        font-weight: 700;
       }
+
+      /* --- THẺ CÂU HỎI & NÚT GỢI Ý TƯ LIỆU --- */
       .quiz-card {
         background-color: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 14px;
-        padding: 36px 36px 32px;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        padding: 32px 34px 30px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      }
+      .quiz-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
       }
       .quiz-tag {
         display: inline-block;
         background-color: #f8ebe4;
         color: #a83c2c;
         font-size: 0.82rem;
-        font-weight: 600;
+        font-weight: 700;
         padding: 5px 14px;
         border-radius: 999px;
+      }
+      .hint-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fffbeb;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .hint-toggle-btn:hover:not(:disabled) {
+        background: #fef3c7;
+      }
+      .hint-toggle-btn:disabled {
+        opacity: 0.65;
+        cursor: default;
+      }
+      .hint-box {
+        background: #fffbeb;
+        border: 1px dashed #f59e0b;
+        border-radius: 10px;
+        padding: 12px 15px;
         margin-bottom: 18px;
+        font-size: 0.88rem;
+        color: #78350f;
+        line-height: 1.5;
       }
       .quiz-question {
         font-family: "Merriweather", serif;
-        font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        font-size: clamp(1.16rem, 2.4vw, 1.44rem);
         font-weight: 700;
         color: #162638;
-        line-height: 1.45;
-        margin-bottom: 28px;
+        line-height: 1.48;
+        margin-bottom: 24px;
       }
       .quiz-options {
         display: flex;
@@ -319,7 +498,7 @@
         border: 1.5px solid #dce3eb;
         border-radius: 10px;
         font-family: inherit;
-        font-size: 0.98rem;
+        font-size: 0.97rem;
         font-weight: 500;
         color: #162638;
         text-align: left;
@@ -342,7 +521,7 @@
         background-color: #edf1f5;
         color: #3b4d5e;
         font-size: 0.85rem;
-        font-weight: 600;
+        font-weight: 700;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -364,8 +543,9 @@
         background-color: #c93b3b;
         color: #ffffff;
       }
+
       .quiz-feedback {
-        margin-top: 22px;
+        margin-top: 20px;
         padding: 16px 18px;
         border-radius: 10px;
         background-color: #f4f7fa;
@@ -374,12 +554,24 @@
         color: #2b3e50;
         line-height: 1.55;
       }
+      .stamp-unlocked-notice {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed #cbd5e1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #a83c2c;
+        font-weight: 700;
+        font-size: 0.86rem;
+      }
       .quiz-actions {
         margin-top: 20px;
         display: flex;
         justify-content: flex-end;
         align-items: center;
         gap: 12px;
+        flex-wrap: wrap;
       }
       .quiz-primary-btn {
         background-color: #152b3c;
@@ -396,21 +588,122 @@
       .quiz-primary-btn:hover {
         background-color: #1f4059;
       }
+      .quiz-secondary-btn {
+        background-color: #f8ebe4;
+        color: #a83c2c;
+        border: 1px solid #e6c6bc;
+        border-radius: 8px;
+        padding: 11px 20px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .quiz-secondary-btn:hover {
+        background-color: #f2dcd5;
+      }
+
+      /* --- SỔ THÔNG HÀNH & BỘ SƯU TẬP 6 CON DẤU --- */
       .quiz-result {
         text-align: center;
-        padding: 12px 0;
+        padding: 6px 0;
+      }
+      .rank-title-badge {
+        display: inline-block;
+        background: #fffbeb;
+        border: 1.5px solid #e8b85b;
+        color: #92400e;
+        font-family: "Merriweather", serif;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 6px 18px;
+        border-radius: 999px;
+        margin: 10px 0 6px;
       }
       .quiz-result-score {
         font-family: "Merriweather", serif;
         font-size: 2.2rem;
         font-weight: 900;
         color: #1f5382;
-        margin: 12px 0 8px;
+        margin: 8px 0 6px;
       }
       .quiz-result-desc {
         color: #5b6b7c;
+        margin-bottom: 22px;
+      }
+      .passport-box {
+        background: #fcfaf5;
+        border: 1.5px solid #e2d9c8;
+        border-radius: 12px;
+        padding: 18px;
+        text-align: left;
         margin-bottom: 24px;
       }
+      .passport-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed #d6cbb8;
+        margin-bottom: 14px;
+      }
+      .passport-title {
+        font-family: "Merriweather", serif;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #152b3c;
+      }
+      .passport-count {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #a83c2c;
+      }
+      .stamps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .stamp-card {
+        border-radius: 10px;
+        padding: 11px 10px;
+        border: 1.5px dashed #cbd5e1;
+        background: #f8fafc;
+        opacity: 0.65;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .stamp-card.is-unlocked {
+        opacity: 1;
+        background: #fff8f6;
+        border: 1.5px solid #c93b3b;
+        box-shadow: 0 2px 6px rgba(201, 59, 59, 0.08);
+      }
+      .stamp-year-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #64748b;
+      }
+      .stamp-card.is-unlocked .stamp-year-row {
+        color: #c93b3b;
+      }
+      .stamp-seal-name {
+        font-family: "Merriweather", serif;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #162638;
+      }
+      .stamp-place {
+        font-size: 0.75rem;
+        color: #5b6b7c;
+      }
+
       @media (max-width: 900px) {
         .cards-grid {
           grid-template-columns: repeat(2, 1fr);
@@ -419,6 +712,14 @@
       @media (max-width: 780px) {
         .timeline-hint {
           display: block;
+        }
+      }
+      @media (max-width: 620px) {
+        .stamps-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stop-name {
+          font-size: 0.64rem;
         }
       }
       @media (max-width: 520px) {
@@ -432,7 +733,7 @@
           grid-template-columns: 1fr;
         }
         .quiz-card {
-          padding: 24px 18px;
+          padding: 22px 16px;
         }
       }
     </style>
@@ -547,18 +848,39 @@
     <!-- Phần Chọn chế độ chơi -->
     <main class="modes-section">
       <div class="container">
-        <h2 class="section-heading">Chọn chế độ chơi</h2>
+        <div class="section-header-row">
+          <h2 class="section-heading">Chọn chế độ chơi</h2>
+          <button
+            type="button"
+            class="home-passport-pill"
+            onclick="openPassportModal()"
+            title="Xem bộ sưu tập con dấu lịch sử của bạn"
+          >
+            <span>🔖 Sổ thông hành:</span>
+            <strong id="home-stamp-counter" style="color: #a83c2c"
+              >0/6 con dấu</strong
+            >
+          </button>
+        </div>
+
         <div class="cards-grid">
-          <!-- Thẻ 1 -->
+          <!-- Thẻ 1: Cơ bản nâng cấp -->
           <button type="button" class="mode-card" onclick="selectMode('coban')">
-            <span class="card-title">Cơ bản</span>
+            <div class="card-title-row">
+              <span class="card-title">Cơ bản</span>
+              <span class="card-badge-mini">Khám phá</span>
+            </div>
             <span class="card-desc">
-              10 câu, không giới hạn thời gian. Có giải thích sau mỗi câu để vừa
-              chơi vừa học.
+              10 câu theo dòng thời gian 1911–1941, có gợi ý tư liệu lịch sử và
+              đóng dấu thông hành qua 6 trạm.
             </span>
+            <div class="card-stamp-bar">
+              <span id="card-stamp-status">Chinh phục 6 chặng lịch sử</span>
+              <span>Bắt đầu →</span>
+            </div>
           </button>
 
-          <!-- Thẻ 2: PK (Nhấp để tạo phòng chờ + Ô nhập ID 6 số để vào phòng) -->
+          <!-- Thẻ 2: PK -->
           <div
             role="button"
             tabindex="0"
@@ -570,9 +892,16 @@
               }
             "
           >
-            <span class="card-title">PK</span>
+            <div class="card-title-row">
+              <span class="card-title">PK</span>
+              <span
+                class="card-badge-mini"
+                style="background: #f8ebe4; color: #a83c2c"
+                >Trực tuyến</span
+              >
+            </div>
             <span class="card-desc" style="margin-bottom: 14px">
-              Nhấp để tạo phòng chờ (tối đa 4 người, 20 câu ngẫu nhiên) hoặc
+              Nhấp để tạo phòng chờ (tối đa 60 người, 20 câu ngẫu nhiên) hoặc
               nhập ID bên dưới để tham gia.
             </span>
             <div class="pk-join-box" onclick="event.stopPropagation()">
@@ -605,25 +934,29 @@
             </div>
           </div>
 
-          <!-- Thẻ 3 -->
+          <!-- Thẻ 3: Thử thách -->
           <button
             type="button"
             class="mode-card"
             onclick="selectMode('thuthach')"
           >
-            <span class="card-title">Thử thách</span>
+            <div class="card-title-row">
+              <span class="card-title">Thử thách</span>
+            </div>
             <span class="card-desc">
               15 giây mỗi câu, 3 mạng. Trả lời đúng liên tiếp để nhận thêm điểm.
             </span>
           </button>
 
-          <!-- Thẻ 4 -->
+          <!-- Thẻ 4: 100 câu hỏi -->
           <button
             type="button"
             class="mode-card"
             onclick="selectMode('100cau')"
           >
-            <span class="card-title">100 câu hỏi</span>
+            <div class="card-title-row">
+              <span class="card-title">100 câu hỏi</span>
+            </div>
             <span class="card-desc">
               Chặng đường dài nhất: 100 câu liên tục, không mất mạng, không giới
               hạn thời gian. Hoàn thành để xem kết quả cuối cùng.
@@ -641,30 +974,74 @@
             ← Trang chủ
           </button>
           <div class="quiz-meta">
-            <span id="quiz-mode-badge" class="quiz-mode-badge">Cơ bản</span>
+            <span id="quiz-mode-badge" class="quiz-mode-badge"
+              >Hành trình Cơ bản</span
+            >
             <span id="quiz-counter" class="quiz-counter">Câu 1/10</span>
             <span id="quiz-score" class="quiz-score">0 điểm</span>
           </div>
         </div>
-        <div class="quiz-progress-track">
-          <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
-        </div>
+
+        <!-- Bản đồ 6 trạm dừng chân thu nhỏ -->
+        <div id="route-map-bar" class="route-map-bar"></div>
+
+        <!-- Khung câu hỏi chính -->
         <div id="quiz-card" class="quiz-card"></div>
       </div>
     </section>
 
     <script>
-      const MODE_LABELS = {
-        coban: "Cơ bản",
-        pk: "PK",
-        thuthach: "Thử thách",
-        "100cau": "100 câu hỏi",
-      };
-      const BASIC_QUESTIONS = [
+      const STAMPS_STORAGE_KEY = "hanh_trinh_30_nam_stamps_v1";
+
+      // 6 TRẠM DỪNG CHÂN TƯƠNG ỨNG VỚI TIMELINE TRANG CHỦ
+      const MILESTONE_STOPS = [
         {
-          tag: "1911 • Sài Gòn",
+          id: "1911",
+          year: "1911",
+          place: "Nhà Rồng",
+          sealName: "Khởi hành Bến Nhà Rồng",
+        },
+        {
+          id: "1919",
+          year: "1919",
+          place: "Véc-xây",
+          sealName: "Tiếng nói An Nam",
+        },
+        {
+          id: "1920",
+          year: "1920",
+          place: "Tours",
+          sealName: "Ánh sáng Luận cương",
+        },
+        {
+          id: "1925",
+          year: "1925",
+          place: "Quảng Châu",
+          sealName: "Ngọn lửa Thanh Niên",
+        },
+        {
+          id: "1930",
+          year: "1930",
+          place: "Hương Cảng",
+          sealName: "Hợp nhất Ba miền",
+        },
+        {
+          id: "1941",
+          year: "1941",
+          place: "Pác Bó",
+          sealName: "Cột mốc Trở về",
+        },
+      ];
+
+      // NGÂN HÀNG 24 CÂU HỎI PHÂN BỔ ĐỀU QUA 6 TRẠM (MỖI LƯỢT BỐC 10 CÂU THEO TRÌNH TỰ THỜI GIAN)
+      const QUESTION_BANK = [
+        // TRẠM 0: 1911 - NHÀ RỒNG
+        {
+          stopIndex: 0,
+          year: 1911,
+          tag: "Trạm 1 • 1911 • Sài Gòn",
           question:
-            "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng trên con tàu nào?",
+            "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng ra đi tìm đường cứu nước trên con tàu nào?",
           options: [
             "Amiral Latouche-Tréville",
             "Amiral Charner",
@@ -672,149 +1049,484 @@
             "L'Espérance",
           ],
           correct: 0,
+          hint: "Đây là con tàu buôn của hãng Vận tải Hợp nhất Pháp (Chargeurs Réunis) chạy tuyến Hải Phòng – Sài Gòn – Mác-xây.",
           explain:
             "Ngày 5/6/1911, với tên gọi Văn Ba, Nguyễn Tất Thành làm phụ bếp trên tàu Amiral Latouche-Tréville rời bến Nhà Rồng ra đi tìm đường cứu nước.",
         },
         {
-          tag: "1919 • Véc-xây",
+          stopIndex: 0,
+          year: 1911,
+          tag: "Trạm 1 • 1911 • Bến Nhà Rồng",
           question:
-            "Tại Hội nghị Véc-xây năm 1919, Nguyễn Ái Quốc đã gửi bản văn kiện nào?",
+            "Khi đăng ký làm phụ bếp trên con tàu rời bến Nhà Rồng năm 1911, Nguyễn Tất Thành lấy tên gọi là gì?",
+          options: ["Văn Ba", "Lý Thụy", "Thầu Chín", "Già Thu"],
+          correct: 0,
+          hint: "Tên gọi gồm hai chữ giản dị của người thanh niên miền Trung khi xuống tàu làm phụ bếp.",
+          explain:
+            "Trong sổ lương của tàu Amiral Latouche-Tréville, Người mang tên Văn Ba, đảm nhận công việc phụ bếp đầy vất vả.",
+        },
+        {
+          stopIndex: 0,
+          year: 1910,
+          tag: "Trạm 1 • 1910–1911 • Phan Thiết",
+          question:
+            "Trước khi vào Sài Gòn để ra đi tìm đường cứu nước, thầy giáo Nguyễn Tất Thành từng dạy học ở ngôi trường nào?",
           options: [
-            "Đường Kách mệnh",
+            "Trường Dục Thanh",
+            "Trường Quốc học Huế",
+            "Trường Bưởi",
+            "Trường Pháp - Việt Đông Ba",
+          ],
+          correct: 0,
+          hint: "Ngôi trường do các sĩ phu yêu nước sáng lập tại Phan Thiết (Bình Thuận) để hưởng ứng phong trào Duy Tân.",
+          explain:
+            "Từ tháng 9/1910 đến tháng 2/1911, Nguyễn Tất Thành dạy học tại trường Dục Thanh (Phan Thiết) trước khi vào Sài Gòn.",
+        },
+        {
+          stopIndex: 0,
+          year: 1911,
+          tag: "Trạm 1 • 1911 • Chí hướng cứu nước",
+          question:
+            "Khác với các bậc tiền bối như Phan Bội Châu hay Phan Châu Trinh, Nguyễn Tất Thành quyết định đi về hướng nào để tìm đường cứu nước?",
+          options: [
+            "Đi sang phương Tây (nước Pháp) để xem xét tận nơi",
+            "Sang Nhật Bản cầu viện",
+            "Sang Trung Quốc xây dựng căn cứ",
+            "Lên vùng núi phía Bắc khởi nghĩa",
+          ],
+          correct: 0,
+          hint: "Người muốn tìm hiểu xem đằng sau những mỹ từ 'Tự do – Bình đẳng – Bác ái' ẩn giấu điều gì.",
+          explain:
+            "Nguyễn Tất Thành quyết định sang phương Tây, đến tận nước Pháp để tìm hiểu thực chất xã hội tư bản và con đường giải phóng dân tộc.",
+        },
+
+        // TRẠM 1: 1919 - VÉC-XÂY
+        {
+          stopIndex: 1,
+          year: 1919,
+          tag: "Trạm 2 • 1919 • Véc-xây",
+          question:
+            "Tại Hội nghị Véc-xây năm 1919, Nguyễn Ái Quốc đã gửi bản văn kiện nào tới các nước Đồng minh?",
+          options: [
             "Bản yêu sách của nhân dân An Nam",
+            "Đường Kách mệnh",
             "Bản án chế độ thực dân Pháp",
             "Chánh cương vắn tắt",
           ],
-          correct: 1,
+          correct: 0,
+          hint: "Văn kiện gồm 8 điểm đòi quyền tự do báo chí, tự do lập hội và bình đẳng pháp lý cho người bản xứ.",
           explain:
-            "Ngày 18/6/1919, Nguyễn Ái Quốc gửi Bản yêu sách của nhân dân An Nam gồm 8 điểm đòi quyền tự do, dân chủ và bình đẳng cho dân tộc Việt Nam.",
+            "Ngày 18/6/1919, thay mặt nhóm Người Việt Nam yêu nước tại Pháp, Người gửi Bản yêu sách của nhân dân An Nam ký tên Nguyễn Ái Quốc.",
         },
         {
-          tag: "1920 • Paris",
+          stopIndex: 1,
+          year: 1919,
+          tag: "Trạm 2 • 1919 • Paris",
           question:
-            "Tháng 7/1920, Nguyễn Ái Quốc đọc văn kiện nào của V.I. Lênin và tìm ra con đường cứu nước?",
+            "Tên gọi 'Nguyễn Ái Quốc' lần đầu tiên xuất hiện công khai gắn với sự kiện lịch sử nào?",
           options: [
-            "Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa",
-            "Làm gì?",
-            "Nhà nước và cách mạng",
-            "Chủ nghĩa đế quốc, giai đoạn tột cùng của chủ nghĩa tư bản",
+            "Ký tên dưới Bản yêu sách gửi Hội nghị Véc-xây (6/1919)",
+            "Tham dự Đại hội Tua của Đảng Xã hội Pháp",
+            "Sáng lập tờ báo Người cùng khổ",
+            "Chủ trì Hội nghị thành lập Đảng",
           ],
           correct: 0,
+          hint: "Sự kiện diễn ra vào mùa hè năm 1919 tại Pháp ngay sau Chiến tranh thế giới thứ nhất.",
           explain:
-            "Bản Sơ thảo đăng trên báo Nhân Đạo (7/1920) đã giúp Người khẳng định con đường cứu nước là cách mạng vô sản.",
+            "Tháng 6/1919, tên gọi Nguyễn Ái Quốc lần đầu vang lên trên chính trường quốc tế qua Bản yêu sách 8 điểm gửi Hội nghị Véc-xây.",
         },
         {
-          tag: "1920 • Tours",
+          stopIndex: 1,
+          year: 1919,
+          tag: "Trạm 2 • 1919 • Bài học lịch sử",
           question:
-            "Tại Đại hội Tua (12/1920), Nguyễn Ái Quốc đã đưa ra quyết định lịch sử nào?",
+            "Việc các nước đế quốc phớt lờ Bản yêu sách 8 điểm tại Hội nghị Véc-xây đã giúp Nguyễn Ái Quốc rút ra chân lý gì?",
           options: [
-            "Thành lập Hội Liên hiệp thuộc địa",
-            "Tán thành gia nhập Quốc tế Cộng sản và tham gia sáng lập Đảng Cộng sản Pháp",
-            "Trở về Quảng Châu mở lớp huấn luyện",
-            "Xuất bản tờ báo Thanh Niên",
+            "Muốn được giải phóng, các dân tộc chỉ có thể trông cậy vào lực lượng của chính mình",
+            "Cần tiếp tục gửi kiến nghị lên Quốc hội Pháp",
+            "Nên dựa vào sự giúp đỡ của Tổng thống Mỹ Wilson",
+            "Chờ đợi sự cải cách từ Toàn quyền Đông Dương",
           ],
-          correct: 1,
+          correct: 0,
+          hint: "Người nhận ra lời tuyên bố về quyền tự quyết của các nước đế quốc chỉ là trò lừa bịp.",
           explain:
-            "Sự kiện này đánh dấu bước ngoặt Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên.",
+            "Từ thực tiễn Hội nghị Véc-xây, Nguyễn Ái Quốc khẳng định: muốn được giải phóng, các dân tộc chỉ có thể trông cậy vào sức mình.",
+        },
+
+        // TRẠM 2: 1920 - TOURS
+        {
+          stopIndex: 2,
+          year: 1920,
+          tag: "Trạm 3 • 7/1920 • Paris",
+          question:
+            "Tháng 7/1920, Nguyễn Ái Quốc đọc Sơ thảo luận cương về vấn đề dân tộc và thuộc địa của Lênin trên tờ báo nào?",
+          options: [
+            "Báo Nhân Đạo (L'Humanité)",
+            "Báo Người cùng khổ (Le Paria)",
+            "Báo Thanh Niên",
+            "Báo Đời sống công nhân",
+          ],
+          correct: 0,
+          hint: "Đây là cơ quan ngôn luận của Đảng Xã hội Pháp, đăng văn kiện này vào hai ngày 16 và 17/7/1920.",
+          explain:
+            "Đọc Luận cương của Lênin trên báo Nhân Đạo, Nguyễn Ái Quốc vui mừng đến phát khóc vì đã tìm thấy con đường cứu nước đúng đắn.",
         },
         {
-          tag: "1922 • Paris",
+          stopIndex: 2,
+          year: 1920,
+          tag: "Trạm 3 • 12/1920 • Đại hội Tours",
           question:
-            "Tờ báo nào do Nguyễn Ái Quốc đồng sáng lập năm 1922 để lên án chủ nghĩa thực dân?",
+            "Tại Đại hội lần thứ XVIII của Đảng Xã hội Pháp ở thành phố Tours (12/1920), Nguyễn Ái Quốc đã đưa ra quyết định lịch sử nào?",
           options: [
-            "Báo Thanh Niên",
+            "Bỏ phiếu tán thành gia nhập Quốc tế III và tham gia sáng lập Đảng Cộng sản Pháp",
+            "Ở lại Quốc tế II để tiếp tục đấu tranh nghị trường",
+            "Thành lập Hội Việt Nam Cách mạng Thanh niên",
+            "Trở về nước ngay để phát động khởi nghĩa",
+          ],
+          correct: 0,
+          hint: "Lá phiếu lịch sử này đưa Người trở thành người cộng sản Việt Nam đầu tiên.",
+          explain:
+            "Tại Đại hội Tours (12/1920), Nguyễn Ái Quốc bỏ phiếu tán thành Quốc tế Cộng sản của Lênin, đánh dấu bước ngoặt từ chủ nghĩa yêu nước đến chủ nghĩa Mác – Lênin.",
+        },
+        {
+          stopIndex: 2,
+          year: 1922,
+          tag: "Trạm 3 • 1922 • Paris",
+          question:
+            "Tờ báo nào do Nguyễn Ái Quốc đồng sáng lập năm 1922 tại Paris để thức tỉnh các dân tộc thuộc địa?",
+          options: [
             "Báo Người cùng khổ (Le Paria)",
+            "Báo Thanh Niên",
             "Báo Việt Nam Độc Lập",
             "Báo Cứu Quốc",
           ],
-          correct: 1,
+          correct: 0,
+          hint: "Tên tiếng Pháp của tờ báo này là 'Le Paria', ra số đầu tiên ngày 1/4/1922.",
           explain:
             "Báo Người cùng khổ (Le Paria) ra số đầu tiên ngày 1/4/1922 tại Paris, do Nguyễn Ái Quốc làm chủ nhiệm kiêm chủ bút.",
         },
         {
-          tag: "1925 • Quảng Châu",
+          stopIndex: 2,
+          year: 1922,
+          tag: "Trạm 3 • 1922 • Văn học chiến đấu",
           question:
-            "Tháng 6/1925, Nguyễn Ái Quốc thành lập tổ chức cách mạng nào tại Quảng Châu?",
+            "Vở kịch châm biếm do Nguyễn Ái Quốc viết bằng tiếng Pháp năm 1922 nhân dịp vua Khải Định sang Pháp có tên là gì?",
           options: [
-            "Đông Dương Cộng sản Đảng",
-            "Việt Nam Quốc dân Đảng",
-            "Hội Việt Nam Cách mạng Thanh niên",
-            "Mặt trận Việt Minh",
-          ],
-          correct: 2,
-          explain:
-            "Hội Việt Nam Cách mạng Thanh niên là tổ chức tiền thân chuẩn bị trực tiếp cho sự ra đời của Đảng Cộng sản Việt Nam.",
-        },
-        {
-          tag: "1927 • Quảng Châu",
-          question:
-            "Tác phẩm tập hợp các bài giảng của Nguyễn Ái Quốc cho cán bộ cách mạng tại Quảng Châu là gì?",
-          options: [
-            "Đường Kách mệnh",
-            "Bản án chế độ thực dân Pháp",
-            "Nhật ký trong tù",
-            "Lịch sử nước ta",
+            "Con rồng tre",
+            "Vi hành",
+            "Lời than vãn của bà Trưng Trắc",
+            "Những trò lố hay là Va-ren và Phan Bội Châu",
           ],
           correct: 0,
+          hint: "Tựa đề vở kịch ví triều đình phong kiến bù nhìn như một hình nộm bằng tre.",
           explain:
-            "Tác phẩm Đường Kách mệnh xuất bản năm 1927, trang bị lý luận cách mạng giải phóng dân tộc cho thế hệ cán bộ đầu tiên.",
+            "Vở kịch 'Con rồng tre' (Le Dragon de bambou) được công diễn tại Paris năm 1922 nhằm vạch trần bộ mặt tay sai của vua Khải Định.",
+        },
+
+        // TRẠM 3: 1925 - QUẢNG CHÂU
+        {
+          stopIndex: 3,
+          year: 1925,
+          tag: "Trạm 4 • 6/1925 • Quảng Châu",
+          question:
+            "Tháng 6/1925, Nguyễn Ái Quốc thành lập tổ chức cách mạng nào tại Quảng Châu (Trung Quốc)?",
+          options: [
+            "Hội Việt Nam Cách mạng Thanh niên",
+            "Đông Dương Cộng sản Đảng",
+            "Tâm tâm xã",
+            "Mặt trận Việt Minh",
+          ],
+          correct: 0,
+          hint: "Tổ chức tiền thân có hạt nhân là Cộng sản đoàn, chuyên đào tạo cán bộ đưa về nước hoạt động.",
+          explain:
+            "Hội Việt Nam Cách mạng Thanh niên ra đời tháng 6/1925 nhằm truyền bá lý luận cách mạng giải phóng dân tộc và chuẩn bị điều kiện lập Đảng.",
         },
         {
-          tag: "1930 • Hương Cảng",
+          stopIndex: 3,
+          year: 1925,
+          tag: "Trạm 4 • 21/6/1925 • Báo chí cách mạng",
           question:
-            "Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam ở đâu?",
+            "Tờ báo nào do Nguyễn Ái Quốc sáng lập ra số đầu tiên ngày 21/6/1925 tại Quảng Châu?",
           options: [
-            "Ma Cao (Trung Quốc)",
+            "Báo Thanh Niên",
+            "Báo Nhân Dân",
+            "Báo Việt Nam Độc Lập",
+            "Báo Cứu Quốc",
+          ],
+          correct: 0,
+          hint: "Ngày ra số đầu tiên của tờ báo này sau đó được chọn làm Ngày Báo chí Cách mạng Việt Nam.",
+          explain:
+            "Báo Thanh Niên ra số đầu tiên ngày 21/6/1925 là cơ quan ngôn luận của Hội Việt Nam Cách mạng Thanh niên, mở đầu nền báo chí cách mạng Việt Nam.",
+        },
+        {
+          stopIndex: 3,
+          year: 1925,
+          tag: "Trạm 4 • 1925 • Tác phẩm kinh điển",
+          question:
+            "Tác phẩm lớn nào của Nguyễn Ái Quốc vạch trần tội ác thực dân được xuất bản lần đầu bằng tiếng Pháp tại Paris năm 1925?",
+          options: [
+            "Bản án chế độ thực dân Pháp",
+            "Đường Kách mệnh",
+            "Nhật ký trong tù",
+            "Sửa đổi lối làm việc",
+          ],
+          correct: 0,
+          hint: "Tên tiếng Pháp của tác phẩm là 'Le Procès de la colonisation française'.",
+          explain:
+            "Tác phẩm 'Bản án chế độ thực dân Pháp' xuất bản năm 1925 tại Paris đã tố cáo đanh thép chế độ cai trị tàn bạo ở các thuộc địa.",
+        },
+        {
+          stopIndex: 3,
+          year: 1927,
+          tag: "Trạm 4 • 1927 • Lý luận cách mạng",
+          question:
+            "Tác phẩm tập hợp các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện cán bộ ở Quảng Châu xuất bản năm 1927 có tên là gì?",
+          options: [
+            "Đường Kách mệnh",
+            "Chánh cương vắn tắt",
+            "Lịch sử nước ta",
+            "Tuyên ngôn Độc lập",
+          ],
+          correct: 0,
+          hint: "Ngay trang đầu cuốn sách nêu rõ tư cách một người cách mệnh.",
+          explain:
+            "Tác phẩm 'Đường Kách mệnh' (1927) trang bị lý luận giải phóng dân tộc cho thế hệ cán bộ cách mạng Việt Nam đầu tiên.",
+        },
+
+        // TRẠM 4: 1930 - HƯƠNG CẢNG
+        {
+          stopIndex: 4,
+          year: 1930,
+          tag: "Trạm 5 • Đầu năm 1930 • Hương Cảng",
+          question:
+            "Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất các tổ chức cộng sản thành lập Đảng Cộng sản Việt Nam tại đâu?",
+          options: [
             "Cửu Long, Hương Cảng (Hồng Kông)",
+            "Quảng Châu (Trung Quốc)",
             "Matxcơva (Liên Xô)",
             "Pác Bó (Cao Bằng)",
           ],
-          correct: 1,
+          correct: 0,
+          hint: "Hội nghị diễn ra bí mật tại một khu nhà của công nhân ở bán đảo Cửu Long.",
           explain:
-            "Hội nghị diễn ra đầu năm 1930 tại bán đảo Cửu Long (Hương Cảng), thống nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam.",
+            "Từ ngày 6/1 đến 7/2/1930, tại Cửu Long (Hương Cảng), Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất 3 tổ chức cộng sản thành Đảng Cộng sản Việt Nam.",
         },
         {
-          tag: "1941 • Pác Bó",
+          stopIndex: 4,
+          year: 1930,
+          tag: "Trạm 5 • 1930 • Cương lĩnh đầu tiên",
           question:
-            "Ngày 28/1/1941, Nguyễn Ái Quốc trở về Tổ quốc sau 30 năm bôn ba qua cột mốc nào?",
+            "Hai văn kiện chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo và được thông qua tại Hội nghị hợp nhất đầu năm 1930 là gì?",
+          options: [
+            "Chánh cương vắn tắt và Sách lược vắn tắt",
+            "Luận cương chính trị và Điều lệ Đảng",
+            "Đường Kách mệnh và Chương trình tóm tắt",
+            "Tuyên ngôn Độc lập và Sách lược vắn tắt",
+          ],
+          correct: 0,
+          hint: "Hai văn kiện ngắn gọn này hợp thành Cương lĩnh chính trị đầu tiên của Đảng.",
+          explain:
+            "Chánh cương vắn tắt và Sách lược vắn tắt xác định đường lối chiến lược: làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.",
+        },
+        {
+          stopIndex: 4,
+          year: 1931,
+          tag: "Trạm 5 • 1931–1933 • Hồng Kông",
+          question:
+            "Tháng 6/1931, Nguyễn Ái Quốc bị cảnh sát Anh bắt giam tại Hồng Kông dưới tên gọi nào?",
+          options: ["Tống Văn Sơ", "Văn Ba", "Thầu Chín", "Hồ Quang"],
+          correct: 0,
+          hint: "Cái tên họ Tống này gắn liền với vụ án nổi tiếng được luật sư người Anh Loseby bào chữa.",
+          explain:
+            "Ngày 6/6/1931, Nguyễn Ái Quốc bị bắt tại Hồng Kông dưới tên Tống Văn Sơ và được luật sư Francis Henry Loseby kiên trì bảo vệ thoát khỏi án dẫn độ.",
+        },
+        {
+          stopIndex: 4,
+          year: 1928,
+          tag: "Trạm 5 • 1928–1929 • Đông Bắc Thái Lan",
+          question:
+            "Trước khi về Hương Cảng hợp nhất Đảng, Nguyễn Ái Quốc hoạt động gây dựng cơ sở Việt kiều tại Xiêm (Thái Lan) với bí danh nào?",
+          options: ["Thầu Chín", "Lý Thụy", "Già Thu", "Vương Sơn Nhi"],
+          correct: 0,
+          hint: "Bà con Việt kiều tại Udon Thani và Nakhon Phanom vẫn gọi Bác bằng cái tên thân thương này.",
+          explain:
+            "Từ tháng 7/1928 đến cuối năm 1929, Nguyễn Ái Quốc hoạt động tại Thái Lan với bí danh Thầu Chín.",
+        },
+
+        // TRẠM 5: 1941 - PÁC BÓ
+        {
+          stopIndex: 5,
+          year: 1941,
+          tag: "Trạm 6 • 28/1/1941 • Cao Bằng",
+          question:
+            "Ngày 28/1/1941, Nguyễn Ái Quốc trở về Tổ quốc sau 30 năm bôn ba qua cột mốc biên giới số bao nhiêu?",
           options: [
             "Cột mốc 108 (Hà Quảng, Cao Bằng)",
             "Cột mốc 111 (Lạng Sơn)",
-            "Cửa khẩu Móng Cái (Quảng Ninh)",
-            "Cửa khẩu Lào Cai",
+            "Cột mốc 102 (Lào Cai)",
+            "Cột mốc 120 (Quảng Ninh)",
           ],
           correct: 0,
+          hint: "Cột mốc nằm trên dãy núi biên giới Việt – Trung thuộc xã Trường Hà, huyện Hà Quảng, tỉnh Cao Bằng.",
           explain:
-            "Ngày 28/1/1941 (mùng 2 Tết Tân Tỵ), Người vượt qua cột mốc 108 về Pác Bó, trực tiếp lãnh đạo cách mạng Việt Nam.",
+            "Ngày 28/1/1941 (mùng 2 Tết Tân Tỵ), Nguyễn Ái Quốc vượt qua cột mốc 108 trở về Pác Bó, trực tiếp lãnh đạo cách mạng Việt Nam.",
         },
         {
-          tag: "1941 • Pác Bó",
+          stopIndex: 5,
+          year: 1941,
+          tag: "Trạm 6 • 1941 • Pác Bó",
+          question:
+            "Khi mới trở về Pác Bó (Cao Bằng) đầu năm 1941, Nguyễn Ái Quốc sống và làm việc tại hang đá nào?",
+          options: [
+            "Hang Cốc Bó",
+            "Hang Thẩm Khuyên",
+            "Hang Dơi",
+            "Hang Bó Bẩm",
+          ],
+          correct: 0,
+          hint: "Theo tiếng Tày – Nùng, tên hang này có nghĩa là 'đầu nguồn'.",
+          explain:
+            "Tại hang Cốc Bó bên dòng suối Lênin và núi Các Mác, Người làm việc trên chiếc bàn đá chông chênh để vạch đường lối giải phóng dân tộc.",
+        },
+        {
+          stopIndex: 5,
+          year: 1941,
+          tag: "Trạm 6 • 5/1941 • Hội nghị Trung ương 8",
           question:
             "Hội nghị Trung ương 8 (5/1941) do Nguyễn Ái Quốc chủ trì tại Pác Bó đã quyết định thành lập mặt trận nào?",
           options: [
+            "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)",
             "Mặt trận Dân chủ Đông Dương",
             "Mặt trận Liên Việt",
-            "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)",
             "Hội Phản đế Đồng minh",
           ],
-          correct: 2,
+          correct: 0,
+          hint: "Mặt trận có các đoàn thể mang tên 'Cứu quốc' và lá cờ đỏ sao vàng năm cánh.",
           explain:
-            "Ngày 19/5/1941, Mặt trận Việt Minh ra đời nhằm đoàn kết toàn dân thực hiện nhiệm vụ hàng đầu là giải phóng dân tộc.",
+            "Ngày 19/5/1941, Mặt trận Việt Minh chính thức ra đời nhằm đoàn kết mọi tầng lớp nhân dân thực hiện nhiệm vụ hàng đầu là giải phóng dân tộc.",
+        },
+        {
+          stopIndex: 5,
+          year: 1941,
+          tag: "Trạm 6 • 1941 • Bí danh tại quê nhà",
+          question:
+            "Khi mới trở về Pác Bó hoạt động bí mật đầu năm 1941, đồng bào và cán bộ địa phương gọi Nguyễn Ái Quốc bằng bí danh thân mật nào?",
+          options: ["Già Thu", "Văn Ba", "Tống Văn Sơ", "Thầu Chín"],
+          correct: 0,
+          hint: "Bí danh gồm hai tiếng, gắn với hình ảnh người cán bộ lớn tuổi giản dị trong bộ quần áo chàm.",
+          explain:
+            "Khi trở về Pác Bó đầu năm 1941, đồng bào và cán bộ địa phương thân mật gọi Người với bí danh Già Thu.",
         },
       ];
-      let currentMode = "coban";
+
+      // BIẾN TRẠNG THÁI CHẾ ĐỘ CƠ BẢN
+      let unlockedStamps = loadUnlockedStamps();
       let currentQuestions = [];
       let currentIndex = 0;
       let score = 0;
       let correctCount = 0;
+      let wrongQuestions = [];
+      let sessionStampedStops = new Set();
+      let hintUsedThisQuestion = false;
+      let isReviewMistakesMode = false;
+
       const heroEl = document.querySelector(".hero-section");
       const modesEl = document.querySelector(".modes-section");
       const quizScreenEl = document.getElementById("quiz-screen");
       const modeBadgeEl = document.getElementById("quiz-mode-badge");
       const counterEl = document.getElementById("quiz-counter");
       const scoreEl = document.getElementById("quiz-score");
-      const progressFillEl = document.getElementById("quiz-progress-fill");
+      const routeMapBarEl = document.getElementById("route-map-bar");
       const quizCardEl = document.getElementById("quiz-card");
+
+      function loadUnlockedStamps() {
+        try {
+          const raw = localStorage.getItem(STAMPS_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveUnlockedStamps() {
+        try {
+          localStorage.setItem(
+            STAMPS_STORAGE_KEY,
+            JSON.stringify(unlockedStamps),
+          );
+        } catch (e) {
+          // Bỏ qua nếu trình duyệt chặn localStorage
+        }
+      }
+
+      function updateHomeStampBadges() {
+        const count = unlockedStamps.length;
+        const homePill = document.getElementById("home-stamp-counter");
+        const cardStatus = document.getElementById("card-stamp-status");
+        if (homePill) {
+          homePill.textContent = `${count}/${MILESTONE_STOPS.length} con dấu`;
+        }
+        if (cardStatus) {
+          cardStatus.textContent =
+            count === 0
+              ? "Chinh phục 6 chặng lịch sử"
+              : count === MILESTONE_STOPS.length
+                ? "Đã sưu tầm đủ 6/6 con dấu ★"
+                : `Đã mở ${count}/6 con dấu thông hành`;
+        }
+      }
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function prepareQuestionInstance(q) {
+        const mixedOpts = shuffle(
+          q.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.correct,
+          })),
+        );
+        return {
+          ...q,
+          options: mixedOpts.map((m) => m.text),
+          correct: mixedOpts.findIndex((m) => m.isCorrect),
+        };
+      }
+
+      // Rút 10 câu phủ đủ 6 chặng dừng chân và sắp xếp theo trình tự thời gian 1911 -> 1941
+      function buildChronologicalRun() {
+        const picked = [];
+        const usedQuestions = new Set();
+
+        // Đảm bảo mỗi trạm (0..5) có ít nhất 1 câu để người chơi có cơ hội mở đủ 6 con dấu trong 1 lượt
+        for (let s = 0; s < MILESTONE_STOPS.length; s++) {
+          const pool = QUESTION_BANK.filter((q) => q.stopIndex === s);
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          picked.push(chosen);
+          usedQuestions.add(chosen.question);
+        }
+
+        // Bổ sung ngẫu nhiên 4 câu nữa cho đủ 10 câu
+        const remaining = shuffle(
+          QUESTION_BANK.filter((q) => !usedQuestions.has(q.question)),
+        ).slice(0, 4);
+
+        const combined = [...picked, ...remaining]
+          .sort((a, b) => {
+            if (a.stopIndex !== b.stopIndex) return a.stopIndex - b.stopIndex;
+            return a.year - b.year;
+          })
+          .map(prepareQuestionInstance);
+
+        return combined;
+      }
 
       function selectMode(mode) {
         if (mode === "100cau") {
@@ -829,15 +1541,33 @@
           window.location.href = "pk.html?action=create";
           return;
         }
-        currentMode = mode;
+
+        isReviewMistakesMode = false;
+        currentQuestions = buildChronologicalRun();
+        startQuizSession();
+      }
+
+      function startReviewMistakes() {
+        if (!wrongQuestions.length) return;
+        isReviewMistakesMode = true;
+        currentQuestions = wrongQuestions.map(prepareQuestionInstance);
+        startQuizSession();
+      }
+
+      function startQuizSession() {
         currentIndex = 0;
         score = 0;
         correctCount = 0;
-        currentQuestions = BASIC_QUESTIONS;
+        wrongQuestions = [];
+        sessionStampedStops = new Set();
+
         heroEl.hidden = true;
         modesEl.hidden = true;
         quizScreenEl.hidden = false;
-        modeBadgeEl.textContent = MODE_LABELS[mode] || mode;
+        modeBadgeEl.textContent = isReviewMistakesMode
+          ? "Ôn lại câu sai"
+          : "Hành trình Cơ bản";
+
         window.scrollTo({ top: 0, behavior: "smooth" });
         renderQuestion();
       }
@@ -846,14 +1576,12 @@
         const inputEl = document.getElementById("pk-room-input");
         const errorEl = document.getElementById("pk-join-error");
         const code = inputEl.value.trim();
-
         if (!/^\d{6}$/.test(code)) {
           errorEl.textContent = "Vui lòng nhập đúng ID phòng gồm 6 chữ số.";
           errorEl.hidden = false;
           inputEl.focus();
           return;
         }
-
         errorEl.hidden = true;
         window.location.href = `pk.html?room=${code}`;
       }
@@ -862,17 +1590,92 @@
         quizScreenEl.hidden = true;
         heroEl.hidden = false;
         modesEl.hidden = false;
+        updateHomeStampBadges();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+
+      function openPassportModal() {
+        heroEl.hidden = true;
+        modesEl.hidden = true;
+        quizScreenEl.hidden = false;
+        modeBadgeEl.textContent = "Sổ thông hành";
+        counterEl.textContent = `${unlockedStamps.length}/6 chặng`;
+        scoreEl.textContent = "Bộ sưu tập";
+        routeMapBarEl.hidden = true;
+
+        quizCardEl.innerHTML = `
+          <div class="quiz-result">
+            <span class="quiz-tag">Hồ sơ hành trình cá nhân</span>
+            <h2 class="quiz-question" style="margin-bottom: 8px;">Sổ thông hành 30 năm tìm đường cứu nước</h2>
+            <p class="quiz-result-desc">
+              Trả lời đúng câu hỏi ở từng chặng trong chế độ <strong>Cơ bản</strong> để sưu tầm trọn bộ 6 con dấu lịch sử.
+            </p>
+            ${renderPassportGridHtml()}
+            <div class="quiz-actions" style="justify-content: center;">
+              <button type="button" class="quiz-primary-btn" onclick="selectMode('coban')">
+                Tiếp tục hành trình →
+              </button>
+              <button type="button" class="quiz-back-btn" onclick="goHome()">
+                ← Về trang chủ
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRouteMap(activeStopIndex) {
+        routeMapBarEl.hidden = false;
+        const activeStop =
+          MILESTONE_STOPS[activeStopIndex] || MILESTONE_STOPS[0];
+
+        const stopsHtml = MILESTONE_STOPS.map((stop, idx) => {
+          const isStamped =
+            sessionStampedStops.has(stop.id) ||
+            unlockedStamps.includes(stop.id);
+          const isActive = idx === activeStopIndex;
+          return `
+            <div class="route-stop ${isStamped ? "is-stamped" : ""} ${isActive ? "is-active" : ""}">
+              <div class="stop-dot">${isActive ? "🚢" : isStamped ? "✓" : idx + 1}</div>
+              <span class="stop-year">${stop.year}</span>
+              <span class="stop-name">${stop.place}</span>
+            </div>
+          `;
+        }).join("");
+
+        routeMapBarEl.innerHTML = `
+          <div class="route-map-header">
+            <span>Trạm hiện tại: <strong>${activeStop.year} • ${activeStop.place}</strong></span>
+            <span>Con dấu đã mở: <strong>${unlockedStamps.length}/6</strong></span>
+          </div>
+          <div class="route-stops-track">
+            ${stopsHtml}
+          </div>
+        `;
+      }
+
       function renderQuestion() {
         const total = currentQuestions.length;
         const item = currentQuestions[currentIndex];
         const letters = ["A", "B", "C", "D"];
+        hintUsedThisQuestion = false;
+
         counterEl.textContent = `Câu ${currentIndex + 1}/${total}`;
         scoreEl.textContent = `${score} điểm`;
-        progressFillEl.style.width = `${((currentIndex + 1) / total) * 100}%`;
+        renderRouteMap(item.stopIndex);
+
         quizCardEl.innerHTML = `
-          <span class="quiz-tag">${item.tag}</span>
+          <div class="quiz-card-top">
+            <span class="quiz-tag">${item.tag}</span>
+            <button
+              type="button"
+              id="hint-toggle-btn"
+              class="hint-toggle-btn"
+              onclick="revealHistoricalHint()"
+            >
+              💡 Mở tư liệu gợi ý (+5đ nếu đúng)
+            </button>
+          </div>
+          <div id="hint-container" class="hint-box" hidden></div>
           <h2 class="quiz-question">${item.question}</h2>
           <div class="quiz-options">
             ${item.options
@@ -889,9 +1692,29 @@
           <div id="quiz-feedback-area"></div>
         `;
       }
+
+      function revealHistoricalHint() {
+        if (hintUsedThisQuestion) return;
+        hintUsedThisQuestion = true;
+        const item = currentQuestions[currentIndex];
+        const btn = document.getElementById("hint-toggle-btn");
+        const box = document.getElementById("hint-container");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "💡 Đã mở tư liệu gợi ý";
+        }
+        if (box) {
+          box.innerHTML = `<strong>📜 Tư liệu gợi ý:</strong> ${item.hint}`;
+          box.hidden = false;
+        }
+      }
+
       function handleAnswer(selectedIndex) {
         const item = currentQuestions[currentIndex];
         const buttons = quizCardEl.querySelectorAll(".option-btn");
+        const hintBtn = document.getElementById("hint-toggle-btn");
+        if (hintBtn) hintBtn.disabled = true;
+
         buttons.forEach((btn, idx) => {
           btn.disabled = true;
           if (idx === item.correct) {
@@ -900,44 +1723,133 @@
             btn.classList.add("is-wrong");
           }
         });
-        if (selectedIndex === item.correct) {
-          score += 10;
+
+        const isCorrect = selectedIndex === item.correct;
+        let earnedPoints = 0;
+        let stampNoticeHtml = "";
+
+        if (isCorrect) {
+          earnedPoints = hintUsedThisQuestion ? 5 : 10;
+          score += earnedPoints;
           correctCount += 1;
           scoreEl.textContent = `${score} điểm`;
+
+          const stopObj = MILESTONE_STOPS[item.stopIndex];
+          if (stopObj) {
+            sessionStampedStops.add(stopObj.id);
+            const isBrandNewStamp = !unlockedStamps.includes(stopObj.id);
+            if (isBrandNewStamp) {
+              unlockedStamps.push(stopObj.id);
+              saveUnlockedStamps();
+            }
+            renderRouteMap(item.stopIndex);
+            stampNoticeHtml = `
+              <div class="stamp-unlocked-notice">
+                <span>🔖</span>
+                <span>
+                  ${
+                    isBrandNewStamp
+                      ? `Mở khóa con dấu mới: "${stopObj.sealName}" (${stopObj.year})!`
+                      : `Đã xác nhận dấu thông hành: "${stopObj.sealName}" (${stopObj.year})`
+                  }
+                </span>
+              </div>
+            `;
+          }
+        } else {
+          wrongQuestions.push(item);
         }
+
         const isLast = currentIndex === currentQuestions.length - 1;
         const feedbackArea = document.getElementById("quiz-feedback-area");
         feedbackArea.innerHTML = `
-          <div class="quiz-feedback">
-            <strong>${selectedIndex === item.correct ? "Chính xác!" : "Chưa chính xác."}</strong>
+          <div class="quiz-feedback" style="border-left-color: ${isCorrect ? "#1e8e5a" : "#c93b3b"};">
+            <strong>${
+              isCorrect
+                ? `Chính xác (+${earnedPoints} điểm)!`
+                : "Chưa chính xác."
+            }</strong>
             ${item.explain}
+            ${stampNoticeHtml}
           </div>
           <div class="quiz-actions">
             <button type="button" class="quiz-primary-btn" onclick="${
               isLast ? "renderResult()" : "nextQuestion()"
             }">
-              ${isLast ? "Xem kết quả" : "Câu tiếp theo →"}
+              ${isLast ? "Xem Sổ thông hành & Kết quả →" : "Chặng tiếp theo →"}
             </button>
           </div>
         `;
       }
+
       function nextQuestion() {
         currentIndex += 1;
         renderQuestion();
       }
+
+      function renderPassportGridHtml() {
+        const stampsHtml = MILESTONE_STOPS.map((stop) => {
+          const isUnlocked = unlockedStamps.includes(stop.id);
+          return `
+            <div class="stamp-card ${isUnlocked ? "is-unlocked" : ""}">
+              <div class="stamp-year-row">
+                <span>MỐC ${stop.year}</span>
+                <span>${isUnlocked ? "🔖 ĐÃ ĐÓNG DẤU" : "🔒 CHƯA MỞ"}</span>
+              </div>
+              <div class="stamp-seal-name">${stop.sealName}</div>
+              <div class="stamp-place">Trạm: ${stop.place}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="passport-box">
+            <div class="passport-header">
+              <span class="passport-title">📕 Sổ thông hành 6 chặng lịch sử</span>
+              <span class="passport-count">Đã sưu tầm: ${unlockedStamps.length}/${MILESTONE_STOPS.length} con dấu</span>
+            </div>
+            <div class="stamps-grid">
+              ${stampsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function getRankTitle(scoreVal, totalQuestions) {
+        const maxPossible = totalQuestions * 10;
+        const ratio = maxPossible > 0 ? scoreVal / maxPossible : 0;
+        if (ratio >= 0.85) return "🏅 Danh hiệu: Nhà biên niên sử Pác Bó";
+        if (ratio >= 0.55) return "🧭 Danh hiệu: Người đồng hành qua năm châu";
+        return "⚓ Danh hiệu: Người khởi hành từ Bến Nhà Rồng";
+      }
+
       function renderResult() {
         const total = currentQuestions.length;
+        routeMapBarEl.hidden = true;
+        const rankBadge = getRankTitle(score, total);
+
+        const reviewBtnHtml =
+          wrongQuestions.length > 0
+            ? `<button type="button" class="quiz-secondary-btn" onclick="startReviewMistakes()">
+                🔄 Ôn lại ${wrongQuestions.length} câu vừa sai
+              </button>`
+            : "";
+
         quizCardEl.innerHTML = `
           <div class="quiz-result">
             <span class="quiz-tag">Hoàn thành chặng đường</span>
-            <h2 class="quiz-question">Kết quả chế độ ${MODE_LABELS[currentMode]}</h2>
+            <div>
+              <span class="rank-title-badge">${rankBadge}</span>
+            </div>
             <div class="quiz-result-score">${score} điểm</div>
             <p class="quiz-result-desc">
-              Bạn đã trả lời đúng <strong>${correctCount}/${total}</strong> câu hỏi.
+              Bạn đã trả lời đúng <strong>${correctCount}/${total}</strong> câu hỏi trong lượt hành trình này.
             </p>
+            ${renderPassportGridHtml()}
             <div class="quiz-actions" style="justify-content: center;">
-              <button type="button" class="quiz-primary-btn" onclick="selectMode('${currentMode}')">
-                Chơi lại
+              ${reviewBtnHtml}
+              <button type="button" class="quiz-primary-btn" onclick="selectMode('coban')">
+                Hành trình mới (10 câu ngẫu nhiên)
               </button>
               <button type="button" class="quiz-back-btn" onclick="goHome()">
                 ← Về trang chủ
@@ -946,6 +1858,9 @@
           </div>
         `;
       }
+
+      // Khởi tạo bộ đếm con dấu ngoài trang chủ
+      updateHomeStampBadges();
     </script>
   </body>
 </html>
