@@ -28,7 +28,6 @@
         color: #162638;
         line-height: 1.55;
       }
-
       /* --- THANH TRẠNG THÁI TRÊN CÙNG --- */
       .sticky-header {
         position: sticky;
@@ -99,7 +98,6 @@
           transform: scale(1.05);
         }
       }
-
       .timer-track {
         width: 100%;
         height: 5px;
@@ -113,7 +111,6 @@
           width 0.25s linear,
           background-color 0.25s ease;
       }
-
       /* --- KHUNG CHÍNH --- */
       .page-container {
         max-width: 860px;
@@ -127,7 +124,6 @@
         padding: 30px;
         box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
       }
-
       /* --- PHÒNG CHỜ & MÃ QR --- */
       .lobby-header {
         text-align: center;
@@ -219,7 +215,6 @@
         font-size: 0.88rem;
         color: #5b6b7c;
       }
-
       .name-edit-row {
         display: flex;
         align-items: center;
@@ -237,7 +232,6 @@
         color: #152b3c;
         width: 220px;
       }
-
       /* --- DANH SÁCH TỐI ƯU CHO 50 NGƯỜI TRONG PHÒNG CHỜ --- */
       .players-section-title {
         font-family: "Merriweather", serif;
@@ -282,7 +276,6 @@
         border-color: #d97706;
         background: #fffbeb;
       }
-
       .lobby-footer {
         display: flex;
         flex-direction: column;
@@ -298,7 +291,6 @@
         font-weight: 600;
         text-align: center;
       }
-
       /* --- NÚT BẤM CHUNG --- */
       .primary-btn {
         background: #152b3c;
@@ -339,7 +331,6 @@
       .secondary-btn:hover {
         background: #e2e8f0;
       }
-
       /* --- THANH TRẠNG THÁI TRẬN ĐẤU GỌN CHO 50 NGƯỜI --- */
       .match-hud-bar {
         background: #ffffff;
@@ -382,7 +373,6 @@
         color: #1f5382;
         font-weight: 700;
       }
-
       /* --- THẺ CÂU HỎI PK --- */
       .q-meta-top {
         display: flex;
@@ -484,7 +474,6 @@
         background: #c93b3b;
         color: #fff;
       }
-
       .feedback-banner {
         margin-top: 18px;
         padding: 14px 16px;
@@ -494,7 +483,6 @@
         font-size: 0.93rem;
         color: #1e293b;
       }
-
       /* --- BẢNG XẾP HẠNG CUỐI TRẬN --- */
       .podium-list {
         display: flex;
@@ -539,7 +527,38 @@
         font-weight: 900;
         color: #1f5382;
       }
-
+      /* --- NÚT BẬT/TẮT ÂM THANH GÓC DƯỚI TRÁI --- */
+      .audio-fab {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 90;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background-color: #ffffff;
+        color: #152b3c;
+        border: 1.5px solid #152b3c;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(21, 43, 60, 0.14);
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+      .audio-fab:hover {
+        transform: translateY(-2px);
+        background-color: #f1f5f9;
+      }
+      .audio-fab.is-muted {
+        border-color: #94a3b8;
+        color: #64748b;
+      }
       @media (max-width: 640px) {
         .card-box {
           padding: 20px 14px;
@@ -548,10 +567,19 @@
           font-size: 1.65rem;
           letter-spacing: 2px;
         }
+        .audio-fab {
+          left: 12px;
+          bottom: 14px;
+          padding: 9px 13px;
+          font-size: 0.8rem;
+        }
       }
     </style>
   </head>
   <body>
+    <!-- Nhạc nền trang web (file nhac-nen.mp3 đặt cùng thư mục với pk.html) -->
+    <audio id="bg-music" src="nhac-nen.mp3" loop preload="auto"></audio>
+
     <header class="sticky-header">
       <div class="sticky-inner">
         <a href="index.html" class="back-link">← Trang chủ</a>
@@ -571,7 +599,232 @@
       <div id="main-card" class="card-box"></div>
     </main>
 
+    <!-- Nút Bật/Tắt âm thanh góc dưới bên trái -->
+    <button
+      type="button"
+      id="audio-toggle-btn"
+      class="audio-fab"
+      onclick="toggleMasterAudio()"
+      aria-label="Bật hoặc tắt nhạc nền và hiệu ứng âm thanh"
+    >
+      <span id="audio-toggle-icon">🔊</span>
+      <span id="audio-toggle-label">Âm thanh</span>
+    </button>
+
     <script>
+      const AUDIO_PREF_KEY = "hanh_trinh_30_nam_audio_enabled_v1";
+      const AUDIO_TIME_KEY = "hanh_trinh_30_nam_audio_time_v1";
+
+      // --- HỆ THỐNG NHẠC NỀN LIÊN TỤC & ÂM THANH CHỌN ĐÚNG / SAI ---
+      const bgMusicEl = document.getElementById("bg-music");
+      const audioToggleBtn = document.getElementById("audio-toggle-btn");
+      const audioToggleIcon = document.getElementById("audio-toggle-icon");
+      const audioToggleLabel = document.getElementById("audio-toggle-label");
+      let isAudioEnabled = loadAudioPreference();
+      let audioCtx = null;
+
+      if (bgMusicEl) {
+        bgMusicEl.volume = 0.15;
+
+        const savedTime = parseFloat(
+          sessionStorage.getItem(AUDIO_TIME_KEY) || "0",
+        );
+        if (!Number.isNaN(savedTime) && savedTime > 0) {
+          const restoreTime = () => {
+            if (bgMusicEl.duration && savedTime < bgMusicEl.duration) {
+              bgMusicEl.currentTime = savedTime;
+            }
+          };
+          if (bgMusicEl.readyState >= 1) {
+            restoreTime();
+          } else {
+            bgMusicEl.addEventListener("loadedmetadata", restoreTime, {
+              once: true,
+            });
+          }
+        }
+      }
+
+      function persistAudioTimestamp() {
+        if (bgMusicEl && !bgMusicEl.paused) {
+          try {
+            sessionStorage.setItem(
+              AUDIO_TIME_KEY,
+              String(bgMusicEl.currentTime),
+            );
+          } catch (e) {}
+        }
+      }
+
+      window.addEventListener("pagehide", persistAudioTimestamp);
+      window.addEventListener("beforeunload", persistAudioTimestamp);
+
+      function loadAudioPreference() {
+        try {
+          const saved = localStorage.getItem(AUDIO_PREF_KEY);
+          return saved === null ? true : saved === "true";
+        } catch (e) {
+          return true;
+        }
+      }
+
+      function saveAudioPreference() {
+        try {
+          localStorage.setItem(AUDIO_PREF_KEY, String(isAudioEnabled));
+        } catch (e) {}
+      }
+
+      function updateAudioButtonUI() {
+        if (!audioToggleBtn) return;
+        if (isAudioEnabled) {
+          audioToggleBtn.classList.remove("is-muted");
+          if (audioToggleIcon) audioToggleIcon.textContent = "🔊";
+          if (audioToggleLabel) audioToggleLabel.textContent = "Âm thanh";
+        } else {
+          audioToggleBtn.classList.add("is-muted");
+          if (audioToggleIcon) audioToggleIcon.textContent = "🔇";
+          if (audioToggleLabel) audioToggleLabel.textContent = "Đã tắt tiếng";
+        }
+      }
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioCtxClass =
+            window.AudioContext || window.webkitAudioContext;
+          if (AudioCtxClass) {
+            audioCtx = new AudioCtxClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      const UNLOCK_EVENTS = ["click", "touchend", "keydown"];
+
+      function removeUnlockListeners() {
+        UNLOCK_EVENTS.forEach((evt) => {
+          document.removeEventListener(evt, unlockAndPlayAudio, true);
+        });
+      }
+
+      function tryStartBgMusic() {
+        if (!isAudioEnabled || !bgMusicEl) return;
+        if (!bgMusicEl.paused) {
+          removeUnlockListeners();
+          return;
+        }
+        const playPromise = bgMusicEl.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              removeUnlockListeners();
+            })
+            .catch(() => {});
+        }
+      }
+
+      function unlockAndPlayAudio() {
+        if (!isAudioEnabled) return;
+        getAudioContext();
+        tryStartBgMusic();
+      }
+
+      function toggleMasterAudio() {
+        isAudioEnabled = !isAudioEnabled;
+        saveAudioPreference();
+        updateAudioButtonUI();
+        if (isAudioEnabled) {
+          getAudioContext();
+          tryStartBgMusic();
+        } else if (bgMusicEl) {
+          bgMusicEl.pause();
+        }
+      }
+
+      function playCorrectSound(isCelebration = false) {
+        if (!isAudioEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const runNotes = () => {
+          const now = ctx.currentTime;
+          const notes = isCelebration
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(
+              0.65,
+              now + idx * 0.08 + 0.02,
+            );
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              now + idx * 0.08 + 0.42,
+            );
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.45);
+          });
+        };
+        if (ctx.state === "suspended") {
+          ctx
+            .resume()
+            .then(runNotes)
+            .catch(() => {});
+        } else {
+          runNotes();
+        }
+      }
+
+      function playWrongSound() {
+        if (!isAudioEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const runNotes = () => {
+          const now = ctx.currentTime;
+          const notes = [329.63, 246.94];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(
+              0.35,
+              now + idx * 0.14 + 0.02,
+            );
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              now + idx * 0.14 + 0.34,
+            );
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.36);
+          });
+        };
+        if (ctx.state === "suspended") {
+          ctx
+            .resume()
+            .then(runNotes)
+            .catch(() => {});
+        } else {
+          runNotes();
+        }
+      }
+
+      UNLOCK_EVENTS.forEach((evt) => {
+        document.addEventListener(evt, unlockAndPlayAudio, true);
+      });
+      updateAudioButtonUI();
+      tryStartBgMusic();
+
       // DÁN CẤU HÌNH FIREBASE CỦA BẠN VÀO ĐÂY (Lấy ở Bước 1)
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyA1t6SmHQ3bGCrqC8agQBE1_Ube-GUjKng",
@@ -584,11 +837,9 @@
         appId: "1:778537406305:web:edd77178eb2a79848f3f20",
         measurementId: "G-VPT7HH56E1",
       };
-
       const MAX_PLAYERS = 60;
       const QUESTIONS_PER_MATCH = 20;
       const QUESTION_SECONDS = 15;
-
       // NGÂN HÀNG 30 CÂU HỎI LỊCH SỬ BÁC HỒ (CHỌN NGẪU NHIÊN 20 CÂU MỖI VÁN)
       const PK_QUESTION_BANK = [
         {
@@ -887,7 +1138,6 @@
           exp: "Lời hiệu triệu đanh thép trong Lời kêu gọi toàn quốc kháng chiến đêm 19/12/1946 của Chủ tịch Hồ Chí Minh.",
         },
       ];
-
       // BIẾN TRẠNG THÁI
       let db = null;
       let roomRef = null;
@@ -895,19 +1145,16 @@
       let roomId = "";
       let myId = "p_" + Math.random().toString(36).slice(2, 10);
       let myName = "";
-
       let roomData = null;
       let currentQIndex = -1;
       let lastRenderedStatus = "";
       let mySelectedAnswer = null;
       let answeredCountThisRound = 0;
-
       let timeLeft = QUESTION_SECONDS;
       let timerInterval = null;
       let graceTimeout = null;
       let revealTimeout = null;
       let isRevealingLock = false;
-
       const mainCardEl = document.getElementById("main-card");
       const hudRoomEl = document.getElementById("hud-room");
       const hudTimerEl = document.getElementById("hud-timer");
@@ -922,11 +1169,9 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
       }
-
       function generateSixDigitId() {
         return Math.floor(100000 + Math.random() * 900000).toString();
       }
-
       function shuffle(arr) {
         const copy = [...arr];
         for (let i = copy.length - 1; i > 0; i--) {
@@ -935,7 +1180,6 @@
         }
         return copy;
       }
-
       function pickRandomQuestions(count) {
         return shuffle(PK_QUESTION_BANK)
           .slice(0, count)
@@ -955,7 +1199,6 @@
             };
           });
       }
-
       function stopTimers() {
         if (timerInterval) {
           clearInterval(timerInterval);
@@ -970,13 +1213,11 @@
           revealTimeout = null;
         }
       }
-
       function showMessageScreen(badge, title, detail, isError = false) {
         stopTimers();
         matchHudEl.hidden = true;
         hudTimerEl.hidden = true;
         timerTrackEl.hidden = true;
-
         mainCardEl.innerHTML = `
           <div style="text-align: center; padding: 28px 12px;">
             <span class="lobby-badge" style="${isError ? "background:#fee2e2;color:#991b1b;" : ""}">${badge}</span>
@@ -993,14 +1234,12 @@
           </div>
         `;
       }
-
       function getPlayersList() {
         if (!roomData || !roomData.players) return [];
         return Object.values(roomData.players).sort(
           (a, b) => (a.joinedAt || 0) - (b.joinedAt || 0),
         );
       }
-
       // --- KHỞI TẠO PHÒNG (CHỦ PHÒNG) ---
       async function initAsHost() {
         isHost = true;
@@ -1010,16 +1249,13 @@
           "Đang tạo phòng chờ 60 người...",
           "Đang mở phòng trên máy chủ đám mây...",
         );
-
         const candidateRef = db.ref("rooms/" + roomId);
         const snap = await candidateRef.get();
         if (snap.exists()) {
           return initAsHost();
         }
-
         roomRef = candidateRef;
         myName = "Chủ phòng";
-
         const initialRoom = {
           hostId: myId,
           status: "lobby",
@@ -1036,12 +1272,10 @@
             },
           },
         };
-
         await roomRef.set(initialRoom);
         roomRef.onDisconnect().remove();
         attachRoomListeners();
       }
-
       // --- VÀO PHÒNG BẰNG MÃ 6 SỐ HOẶC QUÉT QR (THÀNH VIÊN) ---
       async function initAsGuest(targetRoomId) {
         isHost = false;
@@ -1051,10 +1285,8 @@
           `Đang vào phòng #${roomId}...`,
           "Hỗ trợ 4G, 5G và mọi mạng Wi-Fi...",
         );
-
         const candidateRef = db.ref("rooms/" + roomId);
         const snap = await candidateRef.get();
-
         if (!snap.exists()) {
           showMessageScreen(
             "Không tìm thấy phòng",
@@ -1064,7 +1296,6 @@
           );
           return;
         }
-
         const existingData = snap.val();
         if (existingData.status !== "lobby") {
           showMessageScreen(
@@ -1075,7 +1306,6 @@
           );
           return;
         }
-
         const currentCount = existingData.players
           ? Object.keys(existingData.players).length
           : 0;
@@ -1088,10 +1318,8 @@
           );
           return;
         }
-
         roomRef = candidateRef;
         myName = `Người chơi #${Math.floor(100 + Math.random() * 900)}`;
-
         const myPlayerRef = roomRef.child("players/" + myId);
         await myPlayerRef.set({
           id: myId,
@@ -1102,15 +1330,12 @@
           joinedAt: Date.now(),
         });
         myPlayerRef.onDisconnect().remove();
-
         attachRoomListeners();
       }
-
       // --- LẮNG NGHE DỮ LIỆU THỜI GIAN THỰC TỪ FIREBASE ---
       function attachRoomListeners() {
         hudRoomEl.textContent = `ID: ${roomId}`;
         hudRoomEl.hidden = false;
-
         roomRef.on("value", (snapshot) => {
           if (!snapshot.exists()) {
             showMessageScreen(
@@ -1121,11 +1346,9 @@
             );
             return;
           }
-
           roomData = snapshot.val();
           const status = roomData.status;
           const qIdx = roomData.currentQIndex || 0;
-
           if (status === "lobby") {
             lastRenderedStatus = "lobby";
             renderLobby();
@@ -1152,13 +1375,11 @@
             }
           }
         });
-
         // Lắng nghe số lượng người đã nộp bài ở câu hiện tại
         roomRef.child("answers").on("value", (ansSnap) => {
           const allAnswers = ansSnap.val() || {};
           const roundMap = allAnswers[currentQIndex] || {};
           answeredCountThisRound = Object.keys(roundMap).length;
-
           if (roomData && roomData.status === "playing") {
             renderMatchHud();
             if (isHost) {
@@ -1170,7 +1391,6 @@
           }
         });
       }
-
       // --- GIAO DIỆN PHÒNG CHỜ + MÃ QR ---
       function copyRoomId() {
         navigator.clipboard?.writeText(roomId);
@@ -1182,7 +1402,6 @@
           }, 1800);
         }
       }
-
       function updateMyDisplayName() {
         const input = document.getElementById("my-name-input");
         if (!input || !roomRef) return;
@@ -1191,18 +1410,15 @@
         myName = clean;
         roomRef.child(`players/${myId}/name`).set(myName);
       }
-
       function renderLobby() {
         stopTimers();
         matchHudEl.hidden = true;
         hudTimerEl.hidden = true;
         timerTrackEl.hidden = true;
-
         const playersList = getPlayersList();
         const joinUrl = new URL(`pk.html?room=${roomId}`, window.location.href)
           .href;
         const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(joinUrl)}`;
-
         const pillsHtml = playersList
           .map((p, idx) => {
             const isMe = p.id === myId;
@@ -1215,7 +1431,6 @@
             `;
           })
           .join("");
-
         const canStart = playersList.length >= 2;
         const footerHtml = isHost
           ? `
@@ -1233,18 +1448,15 @@
               ⏳ Đã vào phòng thành công! Đang chờ <strong>Chủ phòng</strong> bấm Bắt đầu...
             </div>
           `;
-
         mainCardEl.innerHTML = `
           <div class="lobby-header">
             <span class="lobby-badge">Phòng PK trực tuyến • Hỗ trợ 50+ người khác mạng</span>
             <h2 class="lobby-title">Quét mã QR hoặc nhập ID để vào phòng</h2>
-
             <div class="join-share-wrap">
               <div class="qr-card">
                 <img src="${qrImgUrl}" alt="Mã QR vào phòng ${roomId}" />
                 <div class="qr-caption">Quét bằng Camera / Zalo</div>
               </div>
-
               <div class="room-id-box">
                 <span class="room-id-label">MÃ PHÒNG 6 SỐ</span>
                 <span class="room-id-code">${roomId}</span>
@@ -1253,7 +1465,6 @@
                 </button>
               </div>
             </div>
-
             <div class="name-edit-row">
               <input
                 type="text"
@@ -1269,28 +1480,25 @@
               </button>
             </div>
           </div>
-
           <div class="players-section-title">
             <span>Người chơi đã vào phòng</span>
             <span style="color:#1f5382;">${playersList.length} / ${MAX_PLAYERS} người</span>
           </div>
-
           <div class="players-cloud">
             ${pillsHtml}
           </div>
-
           <div class="lobby-footer">
             ${footerHtml}
           </div>
         `;
       }
-
       // --- BẮT ĐẦU & ĐIỀU PHỐI TRẬN ĐẤU (CHỦ PHÒNG) ---
       async function hostStartGame() {
         if (!isHost || !roomRef) return;
+        getAudioContext();
+        tryStartBgMusic();
         const playersList = getPlayersList();
         if (playersList.length < 2) return;
-
         const questions = pickRandomQuestions(QUESTIONS_PER_MATCH);
         const resetPlayers = {};
         playersList.forEach((p) => {
@@ -1300,7 +1508,6 @@
             correct: 0,
           };
         });
-
         await roomRef.update({
           status: "playing",
           currentQIndex: 0,
@@ -1310,18 +1517,15 @@
           revealData: null,
         });
       }
-
       function renderMatchHud() {
         const playersList = getPlayersList();
         const ranked = [...playersList].sort((a, b) => {
           if (b.score !== a.score) return b.score - a.score;
           return b.correct - a.correct;
         });
-
         const myRankIdx = ranked.findIndex((p) => p.id === myId);
         const me =
           myRankIdx >= 0 ? ranked[myRankIdx] : { score: 0, correct: 0 };
-
         const top5Html = ranked
           .slice(0, 5)
           .map(
@@ -1332,7 +1536,6 @@
           `,
           )
           .join("");
-
         matchHudEl.hidden = false;
         matchHudEl.innerHTML = `
           <div class="match-hud-top">
@@ -1345,7 +1548,6 @@
           </div>
         `;
       }
-
       function updateTimerHud() {
         hudTimerEl.hidden = false;
         timerTrackEl.hidden = false;
@@ -1358,18 +1560,14 @@
         timerFillEl.style.backgroundColor =
           timeLeft > 8 ? "#1e8e5a" : timeLeft > 4 ? "#d97706" : "#c93b3b";
       }
-
       function startQuestionRound() {
         stopTimers();
         isRevealingLock = false;
         mySelectedAnswer = null;
         answeredCountThisRound = 0;
-
         renderMatchHud();
-
         const item = roomData.questions[currentQIndex];
         const letters = ["A", "B", "C", "D"];
-
         mainCardEl.innerHTML = `
           <div class="q-meta-top">
             <span class="q-num">Câu ${currentQIndex + 1} / ${QUESTIONS_PER_MATCH}</span>
@@ -1390,14 +1588,11 @@
           </div>
           <div id="pk-feedback-area"></div>
         `;
-
         timeLeft = QUESTION_SECONDS;
         updateTimerHud();
-
         timerInterval = setInterval(() => {
           timeLeft -= 1;
           updateTimerHud();
-
           if (timeLeft <= 0) {
             clearInterval(timerInterval);
             timerInterval = null;
@@ -1412,7 +1607,6 @@
           }
         }, 1000);
       }
-
       function selectPkOption(idx) {
         if (
           mySelectedAnswer !== null ||
@@ -1420,14 +1614,16 @@
           roomData.status !== "playing"
         )
           return;
+        if (idx >= 0) {
+          getAudioContext();
+          tryStartBgMusic();
+        }
         mySelectedAnswer = idx;
-
         const buttons = mainCardEl.querySelectorAll(".opt-btn");
         buttons.forEach((btn, bIdx) => {
           btn.disabled = true;
           if (idx >= 0 && bIdx === idx) btn.classList.add("is-selected");
         });
-
         const feedbackArea = document.getElementById("pk-feedback-area");
         if (feedbackArea) {
           feedbackArea.innerHTML =
@@ -1435,13 +1631,11 @@
               ? `<div class="feedback-banner">Đã ghi nhận đáp án! Đang chờ các người chơi khác hoặc hết giờ...</div>`
               : `<div class="feedback-banner" style="border-left-color:#c93b3b;">Hết thời gian! Bạn chưa chọn đáp án nào.</div>`;
         }
-
         roomRef.child(`answers/${currentQIndex}/${myId}`).set({
           answerIndex: idx,
           timeLeft: Math.max(0, timeLeft),
         });
       }
-
       async function hostRevealCurrentQuestion() {
         if (
           !isHost ||
@@ -1452,11 +1646,9 @@
           return;
         isRevealingLock = true;
         stopTimers();
-
         const item = roomData.questions[currentQIndex];
         const ansSnap = await roomRef.child(`answers/${currentQIndex}`).get();
         const roundMap = ansSnap.val() || {};
-
         const updatedPlayers = { ...(roomData.players || {}) };
         Object.keys(updatedPlayers).forEach((pid) => {
           const sub = roundMap[pid];
@@ -1473,7 +1665,6 @@
               (updatedPlayers[pid].correct || 0) + 1;
           }
         });
-
         await roomRef.update({
           status: "reveal",
           players: updatedPlayers,
@@ -1482,7 +1673,6 @@
             explain: item.exp,
           },
         });
-
         revealTimeout = setTimeout(async () => {
           if (currentQIndex < QUESTIONS_PER_MATCH - 1) {
             await roomRef.update({
@@ -1497,15 +1687,12 @@
           }
         }, 3500);
       }
-
       function renderRevealState() {
         stopTimers();
         if (mySelectedAnswer === null) mySelectedAnswer = -1;
         renderMatchHud();
-
         const reveal = roomData.revealData || { correctIndex: 0, explain: "" };
         const correctIndex = reveal.correctIndex;
-
         const buttons = mainCardEl.querySelectorAll(".opt-btn");
         buttons.forEach((btn, idx) => {
           btn.disabled = true;
@@ -1516,15 +1703,18 @@
             btn.classList.add("is-wrong");
           }
         });
-
         const isTimedOut = mySelectedAnswer < 0;
         const isCorrect = !isTimedOut && mySelectedAnswer === correctIndex;
+        if (isCorrect) {
+          playCorrectSound(false);
+        } else {
+          playWrongSound();
+        }
         const heading = isTimedOut
           ? "Hết thời gian! Bạn chưa chọn đáp án."
           : isCorrect
             ? "Chính xác!"
             : "Chưa chính xác.";
-
         const feedbackArea = document.getElementById("pk-feedback-area");
         if (feedbackArea) {
           feedbackArea.innerHTML = `
@@ -1537,28 +1727,27 @@
           `;
         }
       }
-
       // --- BẢNG XẾP HẠNG CHUNG CUỘC ---
       function renderLeaderboard() {
         stopTimers();
         matchHudEl.hidden = true;
         hudTimerEl.hidden = true;
         timerTrackEl.hidden = true;
-
         const ranked = getPlayersList().sort((a, b) => {
           if (b.score !== a.score) return b.score - a.score;
           return b.correct - a.correct;
         });
-
+        const myRankIdx = ranked.findIndex((p) => p.id === myId);
+        if (myRankIdx >= 0 && myRankIdx < 3) {
+          playCorrectSound(myRankIdx === 0);
+        }
         const medals = ["🥇", "🥈", "🥉"];
-
         mainCardEl.innerHTML = `
           <div style="text-align: center;">
             <span class="lobby-badge">Kết thúc trận đấu PK • Phòng #${roomId}</span>
             <h2 class="lobby-title" style="margin-top: 8px;">Bảng xếp hạng (${ranked.length} người chơi)</h2>
             <p class="lobby-hint">Tổng hợp kết quả sau ${QUESTIONS_PER_MATCH} câu hỏi ngẫu nhiên</p>
           </div>
-
           <div class="podium-list">
             ${ranked
               .map((p, idx) => {
@@ -1582,7 +1771,6 @@
               })
               .join("")}
           </div>
-
           <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
             ${
               isHost
@@ -1595,7 +1783,6 @@
           </div>
         `;
       }
-
       // --- KHỞI ĐỘNG ---
       (function bootstrapPkPage() {
         if (
@@ -1610,13 +1797,10 @@
           );
           return;
         }
-
         firebase.initializeApp(FIREBASE_CONFIG);
         db = firebase.database();
-
         const params = new URLSearchParams(window.location.search);
         const roomParam = params.get("room");
-
         if (roomParam && /^\d{6}$/.test(roomParam.trim())) {
           initAsGuest(roomParam.trim());
         } else {

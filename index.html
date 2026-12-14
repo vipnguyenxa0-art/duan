@@ -25,7 +25,6 @@
         color: #162638;
         line-height: 1.5;
       }
-
       /* --- PHẦN HERO (NỀN XANH ĐẬM) --- */
       .hero-section {
         background-color: #152b3c;
@@ -51,7 +50,6 @@
         line-height: 1.6;
         margin-bottom: 40px;
       }
-
       /* --- ĐỒ HỌA TIMELINE SVG --- */
       .timeline-wrapper {
         width: 100%;
@@ -97,7 +95,6 @@
         font-size: 0.82rem;
         color: #93a7b9;
       }
-
       /* --- PHẦN CHỌN CHẾ ĐỘ CHƠI --- */
       .modes-section {
         padding: 45px 24px 80px;
@@ -202,7 +199,6 @@
         font-weight: 600;
         color: #a83c2c;
       }
-
       /* --- Ô NHẬP ID PHÒNG TRONG THẺ PK --- */
       .pk-join-box {
         margin-top: auto;
@@ -261,7 +257,6 @@
         color: #c93b3b;
         font-weight: 500;
       }
-
       /* --- GIAO DIỆN MÀN HÌNH CÂU HỎI CƠ BẢN NÂNG CẤP --- */
       .quiz-section {
         min-height: 100vh;
@@ -324,7 +319,6 @@
         border-radius: 999px;
         font-weight: 700;
       }
-
       /* --- THANH BẢN ĐỒ LỘ TRÌNH 6 TRẠM THU NHỎ --- */
       .route-map-bar {
         background: #152b3c;
@@ -417,7 +411,6 @@
         color: #ffffff;
         font-weight: 700;
       }
-
       /* --- THẺ CÂU HỎI & NÚT GỢI Ý TƯ LIỆU --- */
       .quiz-card {
         background-color: #ffffff;
@@ -543,7 +536,6 @@
         background-color: #c93b3b;
         color: #ffffff;
       }
-
       .quiz-feedback {
         margin-top: 20px;
         padding: 16px 18px;
@@ -603,7 +595,6 @@
       .quiz-secondary-btn:hover {
         background-color: #f2dcd5;
       }
-
       /* --- SỔ THÔNG HÀNH & BỘ SƯU TẬP 6 CON DẤU --- */
       .quiz-result {
         text-align: center;
@@ -703,7 +694,6 @@
         font-size: 0.75rem;
         color: #5b6b7c;
       }
-
       /* --- NÚT BẬT/TẮT ÂM THANH GÓC DƯỚI TRÁI --- */
       .audio-fab {
         position: fixed;
@@ -736,7 +726,6 @@
         border-color: #94a3b8;
         color: #64748b;
       }
-
       /* --- NÚT NỔI & KHUNG BÁO CÁO PHẢN HỒI GÓC DƯỚI PHẢI --- */
       .feedback-fab {
         position: fixed;
@@ -902,7 +891,6 @@
       .feedback-mailto-btn:hover {
         background-color: #e2e8f0;
       }
-
       @media (max-width: 900px) {
         .cards-grid {
           grid-template-columns: repeat(2, 1fr);
@@ -952,7 +940,6 @@
   <body>
     <!-- Nhạc nền trang web (file nhac-nen.mp3 đặt cùng thư mục với index.html) -->
     <audio id="bg-music" src="nhac-nen.mp3" loop preload="auto"></audio>
-
     <!-- Phần Banner & Hành trình -->
     <header class="hero-section">
       <div class="container">
@@ -1058,7 +1045,6 @@
         <p class="timeline-hint">Vuốt ngang để xem toàn bộ các chặng đường →</p>
       </div>
     </header>
-
     <!-- Phần Chọn chế độ chơi -->
     <main class="modes-section">
       <div class="container">
@@ -1092,7 +1078,6 @@
               <span>Bắt đầu →</span>
             </div>
           </button>
-
           <!-- Thẻ 2: PK -->
           <div
             role="button"
@@ -1146,7 +1131,6 @@
               <div id="pk-join-error" class="pk-join-error" hidden></div>
             </div>
           </div>
-
           <!-- Thẻ 3: Thử thách -->
           <button
             type="button"
@@ -1160,7 +1144,6 @@
               15 giây mỗi câu, 3 mạng. Trả lời đúng liên tiếp để nhận thêm điểm.
             </span>
           </button>
-
           <!-- Thẻ 4: 100 câu hỏi -->
           <button
             type="button"
@@ -1178,7 +1161,6 @@
         </div>
       </div>
     </main>
-
     <!-- Màn hình chơi câu hỏi Cơ bản -->
     <section id="quiz-screen" class="quiz-section" hidden>
       <div class="quiz-container">
@@ -1200,7 +1182,6 @@
         <div id="quiz-card" class="quiz-card"></div>
       </div>
     </section>
-
     <!-- Nút Bật/Tắt âm thanh góc dưới bên trái -->
     <button
       type="button"
@@ -1212,7 +1193,6 @@
       <span id="audio-toggle-icon">🔊</span>
       <span id="audio-toggle-label">Âm thanh</span>
     </button>
-
     <!-- Nút nổi Báo cáo phản hồi góc dưới bên phải -->
     <button
       type="button"
@@ -1223,7 +1203,6 @@
       <span>💬</span>
       <span>Báo cáo phản hồi</span>
     </button>
-
     <!-- Cửa sổ nhập nội dung gửi email -->
     <div
       id="feedback-backdrop"
@@ -1250,7 +1229,6 @@
             ✕
           </button>
         </div>
-
         <div class="feedback-recipient">
           <span>Gửi tới: <strong>trong110878@st.vimaru.edu.vn</strong></span>
           <button
@@ -1262,7 +1240,6 @@
             Sao chép email
           </button>
         </div>
-
         <label for="feedback-subject" class="feedback-label">Tiêu đề</label>
         <input
           type="text"
@@ -1270,7 +1247,6 @@
           class="feedback-input"
           value="Phản hồi về web Hành trình 30 năm tìm đường cứu nước"
         />
-
         <label for="feedback-body" class="feedback-label"
           >Nội dung phản hồi của bạn</label
         >
@@ -1279,9 +1255,7 @@
           class="feedback-textarea"
           placeholder="Nhập góp ý, báo lỗi câu hỏi hoặc nhận xét của bạn tại đây..."
         ></textarea>
-
         <div id="feedback-error" class="feedback-error" hidden></div>
-
         <div class="feedback-actions">
           <button
             type="button"
@@ -1300,24 +1274,50 @@
         </div>
       </div>
     </div>
-
     <script>
       const STAMPS_STORAGE_KEY = "hanh_trinh_30_nam_stamps_v1";
       const AUDIO_PREF_KEY = "hanh_trinh_30_nam_audio_enabled_v1";
-
-      // --- HỆ THỐNG NHẠC NỀN & ÂM THANH CHỌN ĐÚNG / SAI ---
+      const AUDIO_TIME_KEY = "hanh_trinh_30_nam_audio_time_v1";
+      // --- HỆ THỐNG NHẠC NỀN LIÊN TỤC & ÂM THANH CHỌN ĐÚNG / SAI ---
       const bgMusicEl = document.getElementById("bg-music");
       const audioToggleBtn = document.getElementById("audio-toggle-btn");
       const audioToggleIcon = document.getElementById("audio-toggle-icon");
       const audioToggleLabel = document.getElementById("audio-toggle-label");
-
       let isAudioEnabled = loadAudioPreference();
       let audioCtx = null;
-
       if (bgMusicEl) {
-        bgMusicEl.volume = 0.25; // Âm lượng nhạc nền 25% dịu nhẹ
-      }
+        bgMusicEl.volume = 0.15; // Giảm âm lượng nhạc nền xuống 15% để nghe rõ tiếng chuông Đúng/Sai
 
+        const savedTime = parseFloat(
+          sessionStorage.getItem(AUDIO_TIME_KEY) || "0",
+        );
+        if (!Number.isNaN(savedTime) && savedTime > 0) {
+          const restoreTime = () => {
+            if (bgMusicEl.duration && savedTime < bgMusicEl.duration) {
+              bgMusicEl.currentTime = savedTime;
+            }
+          };
+          if (bgMusicEl.readyState >= 1) {
+            restoreTime();
+          } else {
+            bgMusicEl.addEventListener("loadedmetadata", restoreTime, {
+              once: true,
+            });
+          }
+        }
+      }
+      function persistAudioTimestamp() {
+        if (bgMusicEl && !bgMusicEl.paused) {
+          try {
+            sessionStorage.setItem(
+              AUDIO_TIME_KEY,
+              String(bgMusicEl.currentTime),
+            );
+          } catch (e) {}
+        }
+      }
+      window.addEventListener("pagehide", persistAudioTimestamp);
+      window.addEventListener("beforeunload", persistAudioTimestamp);
       function loadAudioPreference() {
         try {
           const saved = localStorage.getItem(AUDIO_PREF_KEY);
@@ -1326,13 +1326,11 @@
           return true;
         }
       }
-
       function saveAudioPreference() {
         try {
           localStorage.setItem(AUDIO_PREF_KEY, String(isAudioEnabled));
         } catch (e) {}
       }
-
       function updateAudioButtonUI() {
         if (!audioToggleBtn) return;
         if (isAudioEnabled) {
@@ -1345,7 +1343,6 @@
           if (audioToggleLabel) audioToggleLabel.textContent = "Đã tắt tiếng";
         }
       }
-
       function getAudioContext() {
         if (!audioCtx) {
           const AudioCtxClass =
@@ -1359,21 +1356,36 @@
         }
         return audioCtx;
       }
-
+      const UNLOCK_EVENTS = ["click", "touchend", "keydown"];
+      function removeUnlockListeners() {
+        UNLOCK_EVENTS.forEach((evt) => {
+          document.removeEventListener(evt, unlockAndPlayAudio, true);
+        });
+      }
       function tryStartBgMusic() {
         if (!isAudioEnabled || !bgMusicEl) return;
-        if (bgMusicEl.paused) {
-          bgMusicEl.play().catch(() => {
-            // Trình duyệt chờ tương tác đầu tiên của người dùng
-          });
+        if (!bgMusicEl.paused) {
+          removeUnlockListeners();
+          return;
+        }
+        const playPromise = bgMusicEl.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              removeUnlockListeners();
+            })
+            .catch(() => {});
         }
       }
-
+      function unlockAndPlayAudio() {
+        if (!isAudioEnabled) return;
+        getAudioContext();
+        tryStartBgMusic();
+      }
       function toggleMasterAudio() {
         isAudioEnabled = !isAudioEnabled;
         saveAudioPreference();
         updateAudioButtonUI();
-
         if (isAudioEnabled) {
           getAudioContext();
           tryStartBgMusic();
@@ -1381,86 +1393,88 @@
           bgMusicEl.pause();
         }
       }
-
-      // Âm thanh khi chọn ĐÚNG (hợp âm chuông sáng đi lên)
+      // Âm thanh khi chọn ĐÚNG (chuông hòa âm sáng, vang rõ)
       function playCorrectSound(isNewStamp = false) {
         if (!isAudioEnabled) return;
         const ctx = getAudioContext();
         if (!ctx) return;
-
-        const now = ctx.currentTime;
-        const notes = isNewStamp
-          ? [523.25, 659.25, 783.99, 1046.5] // C5 - E5 - G5 - C6 (mở dấu mới)
-          : [523.25, 659.25, 783.99]; // C5 - E5 - G5
-
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.085);
-
-          gain.gain.setValueAtTime(0.001, now + idx * 0.085);
-          gain.gain.exponentialRampToValueAtTime(
-            0.22,
-            now + idx * 0.085 + 0.02,
-          );
-          gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            now + idx * 0.085 + 0.36,
-          );
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.085);
-          osc.stop(now + idx * 0.085 + 0.38);
-        });
+        const runNotes = () => {
+          const now = ctx.currentTime;
+          const notes = isNewStamp
+            ? [523.25, 659.25, 783.99, 1046.5] // C5 - E5 - G5 - C6
+            : [523.25, 659.25, 783.99]; // C5 - E5 - G5
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(
+              0.65,
+              now + idx * 0.08 + 0.02,
+            );
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              now + idx * 0.08 + 0.42,
+            );
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.45);
+          });
+        };
+        if (ctx.state === "suspended") {
+          ctx
+            .resume()
+            .then(runNotes)
+            .catch(() => {});
+        } else {
+          runNotes();
+        }
       }
-
-      // Âm thanh khi chọn SAI (2 nốt trầm nhẹ nhàng, không chói tai)
+      // Âm thanh khi chọn SAI (2 nốt trầm rõ ràng)
       function playWrongSound() {
         if (!isAudioEnabled) return;
         const ctx = getAudioContext();
         if (!ctx) return;
-
-        const now = ctx.currentTime;
-        const notes = [329.63, 261.63]; // E4 -> C4
-
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
-          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.2, now + idx * 0.14 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            now + idx * 0.14 + 0.32,
-          );
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.14);
-          osc.stop(now + idx * 0.14 + 0.34);
-        });
+        const runNotes = () => {
+          const now = ctx.currentTime;
+          const notes = [329.63, 246.94]; // E4 -> B3
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(
+              0.35,
+              now + idx * 0.14 + 0.02,
+            );
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              now + idx * 0.14 + 0.34,
+            );
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.36);
+          });
+        };
+        if (ctx.state === "suspended") {
+          ctx
+            .resume()
+            .then(runNotes)
+            .catch(() => {});
+        } else {
+          runNotes();
+        }
       }
-
-      // Tự động phát nhạc nền ở lần chạm/bấm đầu tiên trên trang
-      ["pointerdown", "keydown"].forEach((evtName) => {
-        document.addEventListener(
-          evtName,
-          () => {
-            if (isAudioEnabled) {
-              getAudioContext();
-              tryStartBgMusic();
-            }
-          },
-          { once: true },
-        );
+      // Tự động kích hoạt âm thanh trên cả Chrome, Edge và Safari/iOS
+      UNLOCK_EVENTS.forEach((evt) => {
+        document.addEventListener(evt, unlockAndPlayAudio, true);
       });
-
       updateAudioButtonUI();
-
+      tryStartBgMusic();
       // 6 TRẠM DỪNG CHÂN TƯƠNG ỨNG VỚI TIMELINE TRANG CHỦ
       const MILESTONE_STOPS = [
         {
@@ -1500,7 +1514,6 @@
           sealName: "Cột mốc Trở về",
         },
       ];
-
       // NGÂN HÀNG 24 CÂU HỎI PHÂN BỔ ĐỀU QUA 6 TRẠM
       const QUESTION_BANK = [
         {
@@ -1875,7 +1888,6 @@
             "Khi trở về Pác Bó đầu năm 1941, đồng bào và cán bộ địa phương thân mật gọi Người với bí danh Già Thu.",
         },
       ];
-
       // BIẾN TRẠNG THÁI CHẾ ĐỘ CƠ BẢN
       let unlockedStamps = loadUnlockedStamps();
       let currentQuestions = [];
@@ -1886,7 +1898,6 @@
       let sessionStampedStops = new Set();
       let hintUsedThisQuestion = false;
       let isReviewMistakesMode = false;
-
       const heroEl = document.querySelector(".hero-section");
       const modesEl = document.querySelector(".modes-section");
       const quizScreenEl = document.getElementById("quiz-screen");
@@ -1895,7 +1906,6 @@
       const scoreEl = document.getElementById("quiz-score");
       const routeMapBarEl = document.getElementById("route-map-bar");
       const quizCardEl = document.getElementById("quiz-card");
-
       function loadUnlockedStamps() {
         try {
           const raw = localStorage.getItem(STAMPS_STORAGE_KEY);
@@ -1905,7 +1915,6 @@
           return [];
         }
       }
-
       function saveUnlockedStamps() {
         try {
           localStorage.setItem(
@@ -1914,7 +1923,6 @@
           );
         } catch (e) {}
       }
-
       function updateHomeStampBadges() {
         const count = unlockedStamps.length;
         const homePill = document.getElementById("home-stamp-counter");
@@ -1931,7 +1939,6 @@
                 : `Đã mở ${count}/6 con dấu thông hành`;
         }
       }
-
       function shuffle(arr) {
         const copy = [...arr];
         for (let i = copy.length - 1; i > 0; i--) {
@@ -1940,7 +1947,6 @@
         }
         return copy;
       }
-
       function prepareQuestionInstance(q) {
         const mixedOpts = shuffle(
           q.options.map((text, idx) => ({
@@ -1954,22 +1960,18 @@
           correct: mixedOpts.findIndex((m) => m.isCorrect),
         };
       }
-
       function buildChronologicalRun() {
         const picked = [];
         const usedQuestions = new Set();
-
         for (let s = 0; s < MILESTONE_STOPS.length; s++) {
           const pool = QUESTION_BANK.filter((q) => q.stopIndex === s);
           const chosen = pool[Math.floor(Math.random() * pool.length)];
           picked.push(chosen);
           usedQuestions.add(chosen.question);
         }
-
         const remaining = shuffle(
           QUESTION_BANK.filter((q) => !usedQuestions.has(q.question)),
         ).slice(0, 4);
-
         return [...picked, ...remaining]
           .sort((a, b) => {
             if (a.stopIndex !== b.stopIndex) return a.stopIndex - b.stopIndex;
@@ -1977,53 +1979,49 @@
           })
           .map(prepareQuestionInstance);
       }
-
       function selectMode(mode) {
+        getAudioContext();
         tryStartBgMusic();
-
         if (mode === "100cau") {
+          persistAudioTimestamp();
           window.location.href = "100cau.html";
           return;
         }
         if (mode === "thuthach") {
+          persistAudioTimestamp();
           window.location.href = "thuthach.html";
           return;
         }
         if (mode === "pk") {
+          persistAudioTimestamp();
           window.location.href = "pk.html?action=create";
           return;
         }
-
         isReviewMistakesMode = false;
         currentQuestions = buildChronologicalRun();
         startQuizSession();
       }
-
       function startReviewMistakes() {
         if (!wrongQuestions.length) return;
         isReviewMistakesMode = true;
         currentQuestions = wrongQuestions.map(prepareQuestionInstance);
         startQuizSession();
       }
-
       function startQuizSession() {
         currentIndex = 0;
         score = 0;
         correctCount = 0;
         wrongQuestions = [];
         sessionStampedStops = new Set();
-
         heroEl.hidden = true;
         modesEl.hidden = true;
         quizScreenEl.hidden = false;
         modeBadgeEl.textContent = isReviewMistakesMode
           ? "Ôn lại câu sai"
           : "Hành trình Cơ bản";
-
         window.scrollTo({ top: 0, behavior: "smooth" });
         renderQuestion();
       }
-
       function joinPkRoom() {
         const inputEl = document.getElementById("pk-room-input");
         const errorEl = document.getElementById("pk-join-error");
@@ -2035,9 +2033,9 @@
           return;
         }
         errorEl.hidden = true;
+        persistAudioTimestamp();
         window.location.href = `pk.html?room=${code}`;
       }
-
       function goHome() {
         quizScreenEl.hidden = true;
         heroEl.hidden = false;
@@ -2045,7 +2043,6 @@
         updateHomeStampBadges();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
-
       function openPassportModal() {
         heroEl.hidden = true;
         modesEl.hidden = true;
@@ -2054,7 +2051,6 @@
         counterEl.textContent = `${unlockedStamps.length}/6 chặng`;
         scoreEl.textContent = "Bộ sưu tập";
         routeMapBarEl.hidden = true;
-
         quizCardEl.innerHTML = `
           <div class="quiz-result">
             <span class="quiz-tag">Hồ sơ hành trình cá nhân</span>
@@ -2074,12 +2070,10 @@
           </div>
         `;
       }
-
       function renderRouteMap(activeStopIndex) {
         routeMapBarEl.hidden = false;
         const activeStop =
           MILESTONE_STOPS[activeStopIndex] || MILESTONE_STOPS[0];
-
         const stopsHtml = MILESTONE_STOPS.map((stop, idx) => {
           const isStamped =
             sessionStampedStops.has(stop.id) ||
@@ -2093,7 +2087,6 @@
             </div>
           `;
         }).join("");
-
         routeMapBarEl.innerHTML = `
           <div class="route-map-header">
             <span>Trạm hiện tại: <strong>${activeStop.year} • ${activeStop.place}</strong></span>
@@ -2104,17 +2097,14 @@
           </div>
         `;
       }
-
       function renderQuestion() {
         const total = currentQuestions.length;
         const item = currentQuestions[currentIndex];
         const letters = ["A", "B", "C", "D"];
         hintUsedThisQuestion = false;
-
         counterEl.textContent = `Câu ${currentIndex + 1}/${total}`;
         scoreEl.textContent = `${score} điểm`;
         renderRouteMap(item.stopIndex);
-
         quizCardEl.innerHTML = `
           <div class="quiz-card-top">
             <span class="quiz-tag">${item.tag}</span>
@@ -2144,7 +2134,6 @@
           <div id="quiz-feedback-area"></div>
         `;
       }
-
       function revealHistoricalHint() {
         if (hintUsedThisQuestion) return;
         hintUsedThisQuestion = true;
@@ -2160,13 +2149,11 @@
           box.hidden = false;
         }
       }
-
       function handleAnswer(selectedIndex) {
         const item = currentQuestions[currentIndex];
         const buttons = quizCardEl.querySelectorAll(".option-btn");
         const hintBtn = document.getElementById("hint-toggle-btn");
         if (hintBtn) hintBtn.disabled = true;
-
         buttons.forEach((btn, idx) => {
           btn.disabled = true;
           if (idx === item.correct) {
@@ -2175,17 +2162,14 @@
             btn.classList.add("is-wrong");
           }
         });
-
         const isCorrect = selectedIndex === item.correct;
         let earnedPoints = 0;
         let stampNoticeHtml = "";
-
         if (isCorrect) {
           earnedPoints = hintUsedThisQuestion ? 5 : 10;
           score += earnedPoints;
           correctCount += 1;
           scoreEl.textContent = `${score} điểm`;
-
           const stopObj = MILESTONE_STOPS[item.stopIndex];
           let isBrandNewStamp = false;
           if (stopObj) {
@@ -2214,7 +2198,6 @@
           wrongQuestions.push(item);
           playWrongSound();
         }
-
         const isLast = currentIndex === currentQuestions.length - 1;
         const feedbackArea = document.getElementById("quiz-feedback-area");
         feedbackArea.innerHTML = `
@@ -2236,12 +2219,10 @@
           </div>
         `;
       }
-
       function nextQuestion() {
         currentIndex += 1;
         renderQuestion();
       }
-
       function renderPassportGridHtml() {
         const stampsHtml = MILESTONE_STOPS.map((stop) => {
           const isUnlocked = unlockedStamps.includes(stop.id);
@@ -2256,7 +2237,6 @@
             </div>
           `;
         }).join("");
-
         return `
           <div class="passport-box">
             <div class="passport-header">
@@ -2269,7 +2249,6 @@
           </div>
         `;
       }
-
       function getRankTitle(scoreVal, totalQuestions) {
         const maxPossible = totalQuestions * 10;
         const ratio = maxPossible > 0 ? scoreVal / maxPossible : 0;
@@ -2277,19 +2256,16 @@
         if (ratio >= 0.55) return "🧭 Danh hiệu: Người đồng hành qua năm châu";
         return "⚓ Danh hiệu: Người khởi hành từ Bến Nhà Rồng";
       }
-
       function renderResult() {
         const total = currentQuestions.length;
         routeMapBarEl.hidden = true;
         const rankBadge = getRankTitle(score, total);
-
         const reviewBtnHtml =
           wrongQuestions.length > 0
             ? `<button type="button" class="quiz-secondary-btn" onclick="startReviewMistakes()">
                 🔄 Ôn lại ${wrongQuestions.length} câu vừa sai
               </button>`
             : "";
-
         quizCardEl.innerHTML = `
           <div class="quiz-result">
             <span class="quiz-tag">Hoàn thành chặng đường</span>
@@ -2313,13 +2289,10 @@
           </div>
         `;
       }
-
       // Khởi tạo bộ đếm con dấu ngoài trang chủ
       updateHomeStampBadges();
-
       // --- CHỨC NĂNG BÁO CÁO PHẢN HỒI ---
       const FEEDBACK_RECIPIENT = "trong110878@st.vimaru.edu.vn";
-
       function openFeedbackModal() {
         const backdrop = document.getElementById("feedback-backdrop");
         const errorEl = document.getElementById("feedback-error");
@@ -2330,12 +2303,10 @@
           setTimeout(() => bodyEl?.focus(), 50);
         }
       }
-
       function closeFeedbackModal() {
         const backdrop = document.getElementById("feedback-backdrop");
         if (backdrop) backdrop.hidden = true;
       }
-
       function copyFeedbackRecipient() {
         navigator.clipboard?.writeText(FEEDBACK_RECIPIENT);
         const btn = document.getElementById("copy-feedback-email-btn");
@@ -2346,18 +2317,15 @@
           }, 1800);
         }
       }
-
       function sendFeedbackEmail(channel) {
         const subjectInput = document.getElementById("feedback-subject");
         const bodyInput = document.getElementById("feedback-body");
         const errorEl = document.getElementById("feedback-error");
-
         const subject = (
           subjectInput?.value.trim() ||
           "Phản hồi về web Hành trình 30 năm tìm đường cứu nước"
         ).slice(0, 150);
         const body = (bodyInput?.value || "").trim();
-
         if (!body) {
           if (errorEl) {
             errorEl.textContent =
@@ -2367,9 +2335,7 @@
           bodyInput?.focus();
           return;
         }
-
         if (errorEl) errorEl.hidden = true;
-
         if (channel === "gmail") {
           const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
             FEEDBACK_RECIPIENT,
@@ -2381,10 +2347,8 @@
           )}&body=${encodeURIComponent(body)}`;
           window.location.href = mailtoUrl;
         }
-
         closeFeedbackModal();
       }
-
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeFeedbackModal();
       });
