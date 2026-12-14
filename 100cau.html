@@ -62,18 +62,28 @@
       .header-status {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 10px;
+        flex-wrap: wrap;
       }
       .mode-pill {
         background: #e1eef9;
         color: #1f5382;
         font-size: 0.84rem;
         font-weight: 700;
-        padding: 5px 13px;
+        padding: 5px 12px;
         border-radius: 999px;
       }
+      .timer-pill {
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 0.86rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+      }
       .answered-counter {
-        font-size: 0.92rem;
+        font-size: 0.9rem;
         font-weight: 600;
         color: #4a5d6e;
       }
@@ -164,6 +174,12 @@
       .result-subtitle {
         font-size: 0.94rem;
         color: #526374;
+      }
+      .result-time-text {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #92400e;
+        margin-top: 6px;
       }
       .result-score-box {
         background: #f4f8fc;
@@ -503,6 +519,7 @@
         <a href="index.html" class="back-link">← Trang chủ</a>
         <div class="header-status">
           <span class="mode-pill">100 câu hỏi</span>
+          <span id="timer-display" class="timer-pill">⏱ 00:00</span>
           <span id="answered-counter" class="answered-counter"
             >Đã chọn: 0/100</span
           >
@@ -530,9 +547,10 @@
           Thử thách 100 câu hỏi lịch sử &amp; tư tưởng
         </h1>
         <p class="intro-desc">
-          Cuộn trang để trả lời lần lượt 100 câu hỏi. Bạn có thể thay đổi đáp án
-          bất kỳ lúc nào trước khi nhấn <strong>Nộp bài</strong> để xem bảng
-          tổng kết 100 ô xanh/đỏ.
+          Thứ tự 100 câu hỏi và các đáp án A, B, C, D được đảo ngẫu nhiên mỗi
+          lượt làm bài. Nhấn
+          <strong>Nộp bài</strong> để dừng đồng hồ và xem bảng tổng kết 100 ô
+          xanh/đỏ.
         </p>
       </section>
 
@@ -543,6 +561,9 @@
             <p class="result-subtitle">
               Nhấn vào từng ô số bên dưới để di chuyển nhanh tới câu hỏi tương
               ứng.
+            </p>
+            <p id="result-time-text" class="result-time-text">
+              Thời gian hoàn thành: 00:00
             </p>
           </div>
           <div class="result-score-box">
@@ -571,7 +592,7 @@
 
         <div class="result-actions">
           <button type="button" class="submit-top-btn" onclick="resetQuiz()">
-            Làm lại từ đầu
+            Làm lại (đảo đề mới)
           </button>
           <a href="index.html" class="secondary-btn">← Quay về trang chủ</a>
         </div>
@@ -618,20 +639,15 @@
 
     <script src="questions100.js"></script>
     <script>
-      const QUESTIONS_100 = (window.RAW_QUESTIONS_100 || []).map(
-        ([era, q, opts, ans, exp]) => ({
-          era,
-          q,
-          opts,
-          ans,
-          exp,
-        }),
-      );
-      let userAnswers = new Array(QUESTIONS_100.length).fill(null);
+      let QUESTIONS_100 = [];
+      let userAnswers = [];
       let isSubmitted = false;
+      let elapsedSeconds = 0;
+      let timerInterval = null;
 
       const letters = ["A", "B", "C", "D"];
       const questionsListEl = document.getElementById("questions-list");
+      const timerDisplayEl = document.getElementById("timer-display");
       const answeredCounterEl = document.getElementById("answered-counter");
       const topProgressFillEl = document.getElementById("top-progress-fill");
       const bottomSubmitTextEl = document.getElementById("bottom-submit-text");
@@ -640,6 +656,61 @@
       const resultBoardEl = document.getElementById("result-board");
       const matrix100El = document.getElementById("matrix-100");
       const confirmModalEl = document.getElementById("confirm-modal");
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildShuffledQuiz() {
+        const raw = window.RAW_QUESTIONS_100 || [];
+        return shuffleArray(raw).map(([era, q, opts, ans, exp]) => {
+          const taggedOpts = opts.map((text, idx) => ({
+            text,
+            isCorrect: idx === ans,
+          }));
+          const shuffledOpts = shuffleArray(taggedOpts);
+          return {
+            era,
+            q,
+            opts: shuffledOpts.map((o) => o.text),
+            ans: shuffledOpts.findIndex((o) => o.isCorrect),
+            exp,
+          };
+        });
+      }
+
+      function formatTime(sec) {
+        const hrs = Math.floor(sec / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        const secs = sec % 60;
+        const mm = String(mins).padStart(2, "0");
+        const ss = String(secs).padStart(2, "0");
+        return hrs > 0
+          ? `${String(hrs).padStart(2, "0")}:${mm}:${ss}`
+          : `${mm}:${ss}`;
+      }
+
+      function startTimer() {
+        stopTimer();
+        elapsedSeconds = 0;
+        timerDisplayEl.textContent = `⏱ ${formatTime(elapsedSeconds)}`;
+        timerInterval = setInterval(() => {
+          elapsedSeconds += 1;
+          timerDisplayEl.textContent = `⏱ ${formatTime(elapsedSeconds)}`;
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
 
       function renderAllQuestions() {
         questionsListEl.innerHTML = QUESTIONS_100.map(
@@ -717,6 +788,7 @@
 
       function finalizeSubmit() {
         closeModal();
+        stopTimer();
         isSubmitted = true;
         let correctTotal = 0;
         const total = QUESTIONS_100.length;
@@ -766,10 +838,13 @@
 
         const wrongTotal = total - correctTotal;
         const percent = total ? Math.round((correctTotal / total) * 100) : 0;
+        const finalTime = formatTime(elapsedSeconds);
         document.getElementById("result-score-big").textContent =
           `${correctTotal}/${total}`;
         document.getElementById("result-score-note").textContent =
           `Tỉ lệ chính xác: ${percent}%`;
+        document.getElementById("result-time-text").textContent =
+          `Thời gian hoàn thành: ${finalTime}`;
         document.getElementById("legend-correct-text").textContent =
           `Câu đúng (${correctTotal})`;
         document.getElementById("legend-wrong-text").textContent =
@@ -785,17 +860,18 @@
 
       function resetQuiz() {
         isSubmitted = false;
+        QUESTIONS_100 = buildShuffledQuiz();
         userAnswers = new Array(QUESTIONS_100.length).fill(null);
         resultBoardEl.hidden = true;
         bottomSubmitBoxEl.hidden = false;
         topActionBtnEl.textContent = "Nộp bài";
         renderAllQuestions();
         updateProgress();
+        startTimer();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      renderAllQuestions();
-      updateProgress();
+      resetQuiz();
     </script>
   </body>
 </html>
