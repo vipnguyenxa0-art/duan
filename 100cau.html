@@ -873,5 +873,168 @@
 
       resetQuiz();
     </script>
+    <!-- === BẮT ĐẦU ĐOẠN MÃ NHẠC NỀN === -->
+    <style>
+      .audio-fab {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 90;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background-color: #ffffff;
+        color: #152b3c;
+        border: 1.5px solid #152b3c;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(21, 43, 60, 0.14);
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+      .audio-fab:hover {
+        transform: translateY(-2px);
+        background-color: #f1f5f9;
+      }
+      .audio-fab.is-muted {
+        border-color: #94a3b8;
+        color: #64748b;
+      }
+      @media (max-width: 520px) {
+        .audio-fab {
+          left: 12px;
+          bottom: 14px;
+          padding: 9px 13px;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+
+    <audio id="bg-music" src="nhac-nen.mp3" loop preload="auto"></audio>
+
+    <button
+      type="button"
+      id="audio-toggle-btn"
+      class="audio-fab"
+      onclick="toggleBgMusic()"
+      aria-label="Bật hoặc tắt nhạc nền"
+    >
+      <span id="audio-toggle-icon">🔊</span>
+      <span id="audio-toggle-label">Nhạc nền</span>
+    </button>
+
+    <script>
+      (function () {
+        const AUDIO_PREF_KEY = "hanh_trinh_30_nam_audio_enabled_v1";
+        const AUDIO_TIME_KEY = "hanh_trinh_30_nam_audio_time_v1";
+
+        const bgMusicEl = document.getElementById("bg-music");
+        const audioToggleBtn = document.getElementById("audio-toggle-btn");
+        const audioToggleIcon = document.getElementById("audio-toggle-icon");
+        const audioToggleLabel = document.getElementById("audio-toggle-label");
+
+        let isAudioEnabled = true;
+        try {
+          const saved = localStorage.getItem(AUDIO_PREF_KEY);
+          if (saved !== null) isAudioEnabled = saved === "true";
+        } catch (e) {}
+
+        if (bgMusicEl) {
+          bgMusicEl.volume = 0.25;
+          const savedTime = parseFloat(
+            sessionStorage.getItem(AUDIO_TIME_KEY) || "0",
+          );
+          if (!Number.isNaN(savedTime) && savedTime > 0) {
+            const restoreTime = () => {
+              if (bgMusicEl.duration && savedTime < bgMusicEl.duration) {
+                bgMusicEl.currentTime = savedTime;
+              }
+            };
+            if (bgMusicEl.readyState >= 1) {
+              restoreTime();
+            } else {
+              bgMusicEl.addEventListener("loadedmetadata", restoreTime, {
+                once: true,
+              });
+            }
+          }
+        }
+
+        function persistAudioTimestamp() {
+          if (bgMusicEl && !bgMusicEl.paused) {
+            try {
+              sessionStorage.setItem(
+                AUDIO_TIME_KEY,
+                String(bgMusicEl.currentTime),
+              );
+            } catch (e) {}
+          }
+        }
+        window.addEventListener("pagehide", persistAudioTimestamp);
+        window.addEventListener("beforeunload", persistAudioTimestamp);
+
+        function updateAudioButtonUI() {
+          if (!audioToggleBtn) return;
+          if (isAudioEnabled) {
+            audioToggleBtn.classList.remove("is-muted");
+            if (audioToggleIcon) audioToggleIcon.textContent = "🔊";
+            if (audioToggleLabel) audioToggleLabel.textContent = "Nhạc nền";
+          } else {
+            audioToggleBtn.classList.add("is-muted");
+            if (audioToggleIcon) audioToggleIcon.textContent = "🔇";
+            if (audioToggleLabel) audioToggleLabel.textContent = "Đã tắt nhạc";
+          }
+        }
+
+        const UNLOCK_EVENTS = ["click", "touchend", "keydown"];
+        function removeUnlockListeners() {
+          UNLOCK_EVENTS.forEach((evt) => {
+            document.removeEventListener(evt, tryStartBgMusic, true);
+          });
+        }
+
+        function tryStartBgMusic() {
+          if (!isAudioEnabled || !bgMusicEl) return;
+          if (!bgMusicEl.paused) {
+            removeUnlockListeners();
+            return;
+          }
+          const playPromise = bgMusicEl.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                removeUnlockListeners();
+              })
+              .catch(() => {});
+          }
+        }
+
+        window.toggleBgMusic = function () {
+          isAudioEnabled = !isAudioEnabled;
+          try {
+            localStorage.setItem(AUDIO_PREF_KEY, String(isAudioEnabled));
+          } catch (e) {}
+          updateAudioButtonUI();
+          if (isAudioEnabled) {
+            tryStartBgMusic();
+          } else if (bgMusicEl) {
+            bgMusicEl.pause();
+          }
+        };
+
+        UNLOCK_EVENTS.forEach((evt) => {
+          document.addEventListener(evt, tryStartBgMusic, true);
+        });
+        updateAudioButtonUI();
+        tryStartBgMusic();
+      })();
+    </script>
+    <!-- === KẾT THÚC ĐOẠN MÃ NHẠC NỀN === -->
   </body>
 </html>
