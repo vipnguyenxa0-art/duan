@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chế độ PK – Hành trình 30 năm tìm đường cứu nước</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Thư viện kết nối phòng trực tuyến P2P -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f5f8;
+        color: #162638;
+        line-height: 1.55;
+      }
+
+      /* --- THANH TRẠNG THÁI TRÊN CÙNG --- */
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      }
+      .sticky-inner {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .back-link {
+        text-decoration: none;
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: #152b3c;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .back-link:hover {
+        background: #edf2f7;
+      }
+      .header-stats {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+      }
+      .pill-mode {
+        background: #e1eef9;
+        color: #1f5382;
+      }
+      .pill-room {
+        background: #152b3c;
+        color: #e8b85b;
+        letter-spacing: 1px;
+      }
+      .pill-timer {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .pill-timer.is-danger {
+        background: #fee2e2;
+        color: #b91c1c;
+        animation: pulse 0.8s infinite alternate;
+      }
+      @keyframes pulse {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.05);
+        }
+      }
+
+      .timer-track {
+        width: 100%;
+        height: 5px;
+        background: #e2e8f0;
+      }
+      .timer-fill {
+        height: 100%;
+        width: 100%;
+        background: #1e8e5a;
+        transition:
+          width 0.25s linear,
+          background-color 0.25s ease;
+      }
+
+      /* --- KHUNG CHÍNH --- */
+      .page-container {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+      .card-box {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 32px;
+        box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+      }
+
+      /* --- PHÒNG CHỜ (WAITING ROOM) --- */
+      .lobby-header {
+        text-align: center;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #e2e8f0;
+        margin-bottom: 24px;
+      }
+      .lobby-badge {
+        display: inline-block;
+        background: #f8ebe4;
+        color: #a83c2c;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      .lobby-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.55rem;
+        font-weight: 900;
+        color: #152b3c;
+        margin-bottom: 14px;
+      }
+      .room-id-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background: #152b3c;
+        color: #ffffff;
+        padding: 12px 22px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+      .room-id-label {
+        font-size: 0.84rem;
+        color: #a9b8c6;
+        font-weight: 500;
+      }
+      .room-id-code {
+        font-family: "Merriweather", serif;
+        font-size: 1.9rem;
+        font-weight: 900;
+        color: #e8b85b;
+        letter-spacing: 4px;
+      }
+      .copy-btn {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+      .lobby-hint {
+        font-size: 0.9rem;
+        color: #5b6b7c;
+      }
+
+      .name-edit-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .name-input {
+        padding: 8px 12px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        color: #152b3c;
+        width: 210px;
+      }
+
+      .players-section-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #152b3c;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .players-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+      .player-slot {
+        border: 1.5px solid #dce3eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #ffffff;
+      }
+      .player-slot.is-empty {
+        border-style: dashed;
+        background: #f8fafc;
+        color: #94a3b8;
+      }
+      .player-slot.is-me {
+        border-color: #1f5382;
+        background: #f4f9ff;
+      }
+      .player-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .player-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #152b3c;
+        color: #e8b85b;
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .player-slot.is-empty .player-avatar {
+        background: #e2e8f0;
+        color: #94a3b8;
+      }
+      .player-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #162638;
+      }
+      .role-tag {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .role-host {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .role-guest {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .lobby-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding-top: 8px;
+      }
+      .waiting-banner {
+        background: #f1f5f9;
+        color: #334155;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 0.94rem;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      /* --- NÚT BẤM CHUNG --- */
+      .primary-btn {
+        background: #152b3c;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-family: inherit;
+        font-size: 0.96rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .primary-btn:hover:not(:disabled) {
+        background: #1f4059;
+      }
+      .primary-btn:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+      }
+      .secondary-btn {
+        background: #edf2f7;
+        color: #152b3c;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .secondary-btn:hover {
+        background: #e2e8f0;
+      }
+
+      /* --- THANH ĐIỂM TRỰC TIẾP TRONG TRẬN ĐẤU --- */
+      .live-scoreboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .score-chip {
+        background: #ffffff;
+        border: 1.5px solid #dce3eb;
+        border-radius: 10px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .score-chip.is-me {
+        border-color: #1f5382;
+        background: #f7fbff;
+      }
+      .score-chip-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #152b3c;
+      }
+      .score-chip-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+      }
+      .status-answered {
+        color: #166534;
+        font-weight: 600;
+      }
+      .status-thinking {
+        color: #92400e;
+      }
+
+      /* --- THẺ CÂU HỎI PK --- */
+      .q-meta-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .q-num {
+        background: #152b3c;
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 6px;
+      }
+      .q-tag {
+        background: #f8ebe4;
+        color: #a83c2c;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .q-question {
+        font-family: "Merriweather", serif;
+        font-size: clamp(1.15rem, 2.4vw, 1.42rem);
+        font-weight: 700;
+        color: #162638;
+        line-height: 1.48;
+        margin-bottom: 24px;
+      }
+      .q-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .opt-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        background: #ffffff;
+        border: 1.5px solid #dce3eb;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.97rem;
+        font-weight: 500;
+        color: #162638;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+      }
+      .opt-btn:hover:not(:disabled) {
+        border-color: #1f5382;
+        background-color: #f7fbff;
+      }
+      .opt-btn:disabled {
+        cursor: default;
+      }
+      .opt-letter {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background: #edf1f5;
+        color: #3b4d5e;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .opt-btn.is-selected {
+        border-color: #1f5382;
+        background: #eef6ff;
+      }
+      .opt-btn.is-selected .opt-letter {
+        background: #1f5382;
+        color: #fff;
+      }
+      .opt-btn.is-correct {
+        border-color: #1e8e5a;
+        background: #eefaf4;
+      }
+      .opt-btn.is-correct .opt-letter {
+        background: #1e8e5a;
+        color: #fff;
+      }
+      .opt-btn.is-wrong {
+        border-color: #c93b3b;
+        background: #fdf2f2;
+      }
+      .opt-btn.is-wrong .opt-letter {
+        background: #c93b3b;
+        color: #fff;
+      }
+
+      .feedback-banner {
+        margin-top: 20px;
+        padding: 15px 18px;
+        border-radius: 10px;
+        background: #f4f7fa;
+        border-left: 4px solid #1f5382;
+        font-size: 0.94rem;
+        color: #1e293b;
+      }
+
+      /* --- BẢNG XẾP HẠNG CUỐI TRẬN --- */
+      .podium-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 22px 0 28px;
+      }
+      .podium-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-radius: 12px;
+        border: 1.5px solid #dce3eb;
+        background: #ffffff;
+      }
+      .podium-item.rank-1 {
+        border-color: #e8b85b;
+        background: #fffdf5;
+      }
+      .podium-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .rank-medal {
+        font-size: 1.4rem;
+        font-weight: 900;
+        min-width: 36px;
+        text-align: center;
+      }
+      .podium-score {
+        font-family: "Merriweather", serif;
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: #1f5382;
+      }
+
+      @media (max-width: 640px) {
+        .players-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-box {
+          padding: 22px 16px;
+        }
+        .room-id-code {
+          font-size: 1.5rem;
+          letter-spacing: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <div class="sticky-inner">
+        <a href="index.html" class="back-link">← Trang chủ</a>
+        <div class="header-stats">
+          <span class="pill pill-mode">Chế độ PK</span>
+          <span id="hud-room" class="pill pill-room" hidden>ID: ------</span>
+          <span id="hud-timer" class="pill pill-timer" hidden>⏱ 15s</span>
+        </div>
+      </div>
+      <div id="timer-track" class="timer-track" hidden>
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <div id="live-scoreboard" class="live-scoreboard" hidden></div>
+      <div id="main-card" class="card-box"></div>
+    </main>
+
+    <script>
+      const PEER_PREFIX = "hanhtrinh-pk-room-";
+      const MAX_PLAYERS = 4;
+      const QUESTIONS_PER_MATCH = 5;
+      const QUESTION_SECONDS = 15;
+
+      // NGÂN HÀNG CÂU HỎI LỊCH SỬ BÁC HỒ CHO CHẾ ĐỘ PK
+      const PK_QUESTION_BANK = [
+        {
+          tag: "1911 • Bến Nhà Rồng",
+          q: "Ngày 5/6/1911, Nguyễn Tất Thành rời bến Nhà Rồng ra đi tìm đường cứu nước trên con tàu nào?",
+          opts: [
+            "Amiral Latouche-Tréville",
+            "Amiral Charner",
+            "Paul Bert",
+            "L'Espérance",
+          ],
+          ans: 0,
+          exp: "Với tên gọi Văn Ba, Người làm phụ bếp trên tàu buôn Pháp Amiral Latouche-Tréville rời bến Nhà Rồng ngày 5/6/1911.",
+        },
+        {
+          tag: "1911 • Sài Gòn",
+          q: "Tên gọi Nguyễn Tất Thành đăng ký khi làm phụ bếp trên tàu rời bến Nhà Rồng năm 1911 là gì?",
+          opts: ["Văn Ba", "Lý Thụy", "Thầu Chín", "Già Thu"],
+          ans: 0,
+          exp: "Trong sổ lương của tàu Amiral Latouche-Tréville, Người mang tên Văn Ba.",
+        },
+        {
+          tag: "1919 • Véc-xây",
+          q: "Tên gọi 'Nguyễn Ái Quốc' lần đầu tiên xuất hiện gắn với sự kiện lịch sử nào năm 1919?",
+          opts: [
+            "Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Véc-xây",
+            "Tham dự Đại hội Tua ở Pháp",
+            "Sáng lập báo Người cùng khổ",
+            "Thành lập Đảng Cộng sản Việt Nam",
+          ],
+          ans: 0,
+          exp: "Ngày 18/6/1919, thay mặt nhóm Người Việt Nam yêu nước tại Pháp, Người gửi Bản yêu sách 8 điểm ký tên Nguyễn Ái Quốc.",
+        },
+        {
+          tag: "1920 • Paris",
+          q: "Tháng 7/1920, Nguyễn Ái Quốc đọc Sơ thảo luận cương về vấn đề dân tộc và thuộc địa của Lênin trên tờ báo nào?",
+          opts: [
+            "Báo Nhân Đạo (L'Humanité)",
+            "Báo Người cùng khổ (Le Paria)",
+            "Báo Thanh Niên",
+            "Báo Đời sống công nhân",
+          ],
+          ans: 0,
+          exp: "Bản Sơ thảo luận cương của V.I. Lênin đăng trên báo Nhân Đạo các số ngày 16 và 17/7/1920.",
+        },
+        {
+          tag: "1920 • Đại hội Tua",
+          q: "Tại Đại hội lần thứ XVIII của Đảng Xã hội Pháp ở thành phố Tua (12/1920), Nguyễn Ái Quốc đã bỏ phiếu tán thành điều gì?",
+          opts: [
+            "Gia nhập Quốc tế Cộng sản (Quốc tế III) và thành lập Đảng Cộng sản Pháp",
+            "Ở lại Quốc tế II",
+            "Thành lập Hội Liên hiệp thuộc địa",
+            "Thành lập Mặt trận Việt Minh",
+          ],
+          ans: 0,
+          exp: "Với lá phiếu tán thành Quốc tế III tại Đại hội Tua (12/1920), Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên.",
+        },
+        {
+          tag: "1922 • Paris",
+          q: "Tờ báo 'Người cùng khổ' (Le Paria) do Nguyễn Ái Quốc đồng sáng lập tại Paris ra số đầu tiên vào ngày nào?",
+          opts: ["1/4/1922", "18/6/1919", "21/6/1925", "3/2/1930"],
+          ans: 0,
+          exp: "Báo Le Paria ra số đầu tiên ngày 1/4/1922 tại Paris, do Nguyễn Ái Quốc làm chủ nhiệm kiêm chủ bút.",
+        },
+        {
+          tag: "1925 • Quảng Châu",
+          q: "Tháng 6/1925, Nguyễn Ái Quốc thành lập tổ chức cách mạng nào tại Quảng Châu (Trung Quốc)?",
+          opts: [
+            "Hội Việt Nam Cách mạng Thanh niên",
+            "Đông Dương Cộng sản Đảng",
+            "Tâm tâm xã",
+            "Hội Liên hiệp thuộc địa",
+          ],
+          ans: 0,
+          exp: "Hội Việt Nam Cách mạng Thanh niên được thành lập tháng 6/1925 nhằm đào tạo cán bộ và truyền bá lý luận cách mạng về nước.",
+        },
+        {
+          tag: "1925 • Báo chí cách mạng",
+          q: "Tờ báo nào do Nguyễn Ái Quốc sáng lập ra số đầu tiên ngày 21/6/1925 tại Quảng Châu?",
+          opts: [
+            "Báo Thanh Niên",
+            "Báo Việt Nam Độc Lập",
+            "Báo Cứu Quốc",
+            "Báo Nhân Dân",
+          ],
+          ans: 0,
+          exp: "Báo Thanh Niên ra số đầu tiên ngày 21/6/1925, mở đầu cho nền báo chí cách mạng Việt Nam.",
+        },
+        {
+          tag: "1927 • Lý luận",
+          q: "Tác phẩm 'Đường Kách mệnh' tập hợp các bài giảng của Nguyễn Ái Quốc được xuất bản năm nào?",
+          opts: ["1927", "1922", "1930", "1941"],
+          ans: 0,
+          exp: "Tác phẩm Đường Kách mệnh được ấn hành năm 1927 tại Quảng Châu.",
+        },
+        {
+          tag: "1930 • Hương Cảng",
+          q: "Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam tại đâu?",
+          opts: [
+            "Hương Cảng (Hồng Kông)",
+            "Quảng Châu (Trung Quốc)",
+            "Matxcơva (Liên Xô)",
+            "Pác Bó (Cao Bằng)",
+          ],
+          ans: 0,
+          exp: "Hội nghị diễn ra đầu năm 1930 tại bán đảo Cửu Long, Hương Cảng (Hồng Kông).",
+        },
+        {
+          tag: "1930 • Cương lĩnh",
+          q: "Hai văn kiện chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo đầu năm 1930 là gì?",
+          opts: [
+            "Chánh cương vắn tắt và Sách lược vắn tắt",
+            "Luận cương chính trị và Điều lệ Đảng",
+            "Đường Kách mệnh và Chương trình tóm tắt",
+            "Tuyên ngôn Độc lập và Sách lược vắn tắt",
+          ],
+          ans: 0,
+          exp: "Chánh cương vắn tắt và Sách lược vắn tắt hợp thành Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam.",
+        },
+        {
+          tag: "1941 • Pác Bó",
+          q: "Ngày 28/1/1941, Nguyễn Ái Quốc trở về Tổ quốc sau 30 năm bôn ba qua cột mốc biên giới số bao nhiêu?",
+          opts: [
+            "Cột mốc 108 (Hà Quảng, Cao Bằng)",
+            "Cột mốc 111 (Lạng Sơn)",
+            "Cột mốc 102 (Lào Cai)",
+            "Cột mốc 120 (Quảng Ninh)",
+          ],
+          ans: 0,
+          exp: "Ngày 28/1/1941, Người vượt qua cột mốc 108 biên giới Việt - Trung trở về Pác Bó, Cao Bằng.",
+        },
+        {
+          tag: "1941 • Việt Minh",
+          q: "Hội nghị Trung ương 8 (5/1941) do Nguyễn Ái Quốc chủ trì tại Pác Bó đã quyết định thành lập mặt trận nào?",
+          opts: [
+            "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)",
+            "Mặt trận Dân chủ Đông Dương",
+            "Mặt trận Liên Việt",
+            "Hội Phản đế Đồng minh",
+          ],
+          ans: 0,
+          exp: "Ngày 19/5/1941, Mặt trận Việt Minh chính thức ra đời nhằm đoàn kết toàn dân giải phóng dân tộc.",
+        },
+        {
+          tag: "1942–1943 • Văn học",
+          q: "Tập thơ chữ Hán 'Nhật ký trong tù' được Hồ Chí Minh sáng tác trong thời gian bị giam giữ ở Quảng Tây gồm bao nhiêu bài?",
+          opts: ["133 bài", "108 bài", "120 bài", "145 bài"],
+          ans: 0,
+          exp: "Tập thơ Nhật ký trong tù gồm 133 bài thơ chữ Hán sáng tác từ tháng 8/1942 đến tháng 9/1943.",
+        },
+        {
+          tag: "1944 • Quân đội",
+          q: "Cuối năm 1944, Hồ Chí Minh ra Chỉ thị thành lập Đội Việt Nam Tuyên truyền Giải phóng quân và giao cho ai chỉ huy?",
+          opts: [
+            "Võ Nguyên Giáp",
+            "Phạm Văn Đồng",
+            "Trường Chinh",
+            "Hoàng Văn Thụ",
+          ],
+          ans: 0,
+          exp: "Ngày 22/12/1944, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập dưới sự chỉ huy của đồng chí Võ Nguyên Giáp.",
+        },
+        {
+          tag: "1945 • Ba Đình",
+          q: "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa tại đâu?",
+          opts: [
+            "Quảng trường Ba Đình (Hà Nội)",
+            "Nhà hát Lớn Hà Nội",
+            "Đình Tân Trào (Tuyên Quang)",
+            "Bến Nhà Rồng (Sài Gòn)",
+          ],
+          ans: 0,
+          exp: "Chiều 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.",
+        },
+      ];
+
+      // TRẠNG THÁI PHÒNG & TRẬN ĐẤU
+      let peer = null;
+      let isHost = false;
+      let roomId = "";
+      let myId = "";
+      let myName = "";
+      let players = []; // [{ id, name, isHost, score, correct, answered }]
+      let hostConn = null; // Dành cho khách kết nối tới chủ phòng
+      let guestConns = {}; // Dành cho chủ phòng lưu kết nối các khách: { peerId: DataConnection }
+
+      let gameState = "init"; // init | lobby | playing | reveal | finished
+      let matchQuestions = [];
+      let currentQIndex = 0;
+      let mySelectedAnswer = null;
+      let roundAnswers = {}; // Chủ phòng lưu: { playerId: { answerIndex, timeLeft } }
+      let timeLeft = QUESTION_SECONDS;
+      let timerInterval = null;
+      let revealTimeout = null;
+
+      const mainCardEl = document.getElementById("main-card");
+      const hudRoomEl = document.getElementById("hud-room");
+      const hudTimerEl = document.getElementById("hud-timer");
+      const timerTrackEl = document.getElementById("timer-track");
+      const timerFillEl = document.getElementById("timer-fill");
+      const liveScoreboardEl = document.getElementById("live-scoreboard");
+
+      function generateSixDigitId() {
+        return Math.floor(100000 + Math.random() * 900000).toString();
+      }
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function pickRandomQuestions(count) {
+        return shuffle(PK_QUESTION_BANK)
+          .slice(0, count)
+          .map((item) => {
+            const mixed = shuffle(
+              item.opts.map((text, idx) => ({
+                text,
+                isCorrect: idx === item.ans,
+              })),
+            );
+            return {
+              tag: item.tag,
+              q: item.q,
+              opts: mixed.map((m) => m.text),
+              ans: mixed.findIndex((m) => m.isCorrect),
+              exp: item.exp,
+            };
+          });
+      }
+
+      function showLoading(title, subtitle) {
+        mainCardEl.innerHTML = `
+          <div style="text-align: center; padding: 36px 12px;">
+            <span class="lobby-badge">Kết nối phòng PK</span>
+            <h2 class="lobby-title" style="margin-top: 8px;">${title}</h2>
+            <p class="lobby-hint">${subtitle}</p>
+          </div>
+        `;
+      }
+
+      function showErrorScreen(title, reason) {
+        stopTimers();
+        liveScoreboardEl.hidden = true;
+        hudTimerEl.hidden = true;
+        timerTrackEl.hidden = true;
+
+        mainCardEl.innerHTML = `
+          <div style="text-align: center; padding: 28px 12px;">
+            <span class="lobby-badge" style="background:#fee2e2;color:#991b1b;">Thông báo phòng PK</span>
+            <h2 class="lobby-title" style="margin-top: 8px;">${title}</h2>
+            <p class="lobby-hint" style="margin-bottom: 24px;">${reason}</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="primary-btn" onclick="window.location.href='pk.html?action=create'">
+                Tạo phòng mới
+              </button>
+              <a href="index.html" class="secondary-btn">← Về trang chủ</a>
+            </div>
+          </div>
+        `;
+      }
+
+      // --- KHỞI TẠO CHỦ PHÒNG (NGƯỜI NHẤP VÀO THẺ PK) ---
+      function initAsHost() {
+        isHost = true;
+        roomId = generateSixDigitId();
+        showLoading(
+          "Đang khởi tạo phòng chờ...",
+          "Đang tạo mã phòng 6 số ngẫu nhiên...",
+        );
+
+        peer = new Peer(PEER_PREFIX + roomId);
+
+        peer.on("open", (id) => {
+          myId = id;
+          myName = "Người chơi 1";
+          players = [
+            {
+              id: myId,
+              name: myName,
+              isHost: true,
+              score: 0,
+              correct: 0,
+              answered: false,
+            },
+          ];
+          gameState = "lobby";
+          hudRoomEl.textContent = `ID: ${roomId}`;
+          hudRoomEl.hidden = false;
+          renderLobby();
+        });
+
+        peer.on("error", (err) => {
+          if (err.type === "unavailable-id") {
+            peer.destroy();
+            initAsHost();
+          } else {
+            showErrorScreen(
+              "Không thể tạo phòng trực tuyến",
+              "Vui lòng kiểm tra kết nối mạng và thử tải lại trang.",
+            );
+          }
+        });
+
+        peer.on("connection", (conn) => {
+          conn.on("data", (data) => handleHostReceiveData(conn, data));
+          conn.on("close", () => handleGuestDisconnect(conn.peer));
+        });
+      }
+
+      // --- KHỞI TẠO KHÁCH VÀO PHÒNG BẰNG ID 6 SỐ ---
+      function initAsGuest(targetRoomId) {
+        isHost = false;
+        roomId = targetRoomId;
+        showLoading(
+          `Đang vào phòng #${roomId}...`,
+          "Đang kết nối tới chủ phòng, vui lòng đợi giây lát...",
+        );
+
+        peer = new Peer();
+
+        let connectTimeout = setTimeout(() => {
+          if (gameState === "init") {
+            showErrorScreen(
+              `Không tìm thấy phòng #${roomId}`,
+              "Mã phòng không tồn tại hoặc chủ phòng đã đóng phòng.",
+            );
+          }
+        }, 9000);
+
+        peer.on("open", (id) => {
+          myId = id;
+          hostConn = peer.connect(PEER_PREFIX + roomId, { reliable: true });
+
+          hostConn.on("open", () => {
+            hostConn.send({ type: "JOIN_REQUEST" });
+          });
+
+          hostConn.on("data", (data) => {
+            clearTimeout(connectTimeout);
+            handleGuestReceiveData(data);
+          });
+
+          hostConn.on("close", () => {
+            clearTimeout(connectTimeout);
+            if (gameState !== "init") {
+              showErrorScreen(
+                "Mất kết nối với phòng",
+                "Chủ phòng đã thoát hoặc đường truyền bị gián đoạn.",
+              );
+            }
+          });
+        });
+
+        peer.on("error", () => {
+          clearTimeout(connectTimeout);
+          showErrorScreen(
+            `Không thể vào phòng #${roomId}`,
+            "Vui lòng kiểm tra lại mã phòng 6 số từ chủ phòng.",
+          );
+        });
+      }
+
+      // --- XỬ LÝ DỮ LIỆU PHÍA CHỦ PHÒNG ---
+      function broadcastToGuests(payload) {
+        Object.values(guestConns).forEach((conn) => {
+          if (conn && conn.open) {
+            conn.send(payload);
+          }
+        });
+      }
+
+      function handleHostReceiveData(conn, data) {
+        if (!data || !data.type) return;
+
+        if (data.type === "JOIN_REQUEST") {
+          if (gameState !== "lobby") {
+            conn.send({
+              type: "JOIN_REJECTED",
+              reason: "Trận đấu đã bắt đầu, bạn không thể vào phòng lúc này.",
+            });
+            setTimeout(() => conn.close(), 300);
+            return;
+          }
+          if (players.length >= MAX_PLAYERS) {
+            conn.send({
+              type: "JOIN_REJECTED",
+              reason: `Phòng #${roomId} đã đủ tối đa ${MAX_PLAYERS} người chơi.`,
+            });
+            setTimeout(() => conn.close(), 300);
+            return;
+          }
+
+          guestConns[conn.peer] = conn;
+          const slotNumber = players.length + 1;
+          const guestPlayer = {
+            id: conn.peer,
+            name: `Người chơi ${slotNumber}`,
+            isHost: false,
+            score: 0,
+            correct: 0,
+            answered: false,
+          };
+          players.push(guestPlayer);
+
+          conn.send({
+            type: "JOIN_ACCEPTED",
+            roomId,
+            yourId: conn.peer,
+            players,
+          });
+          broadcastToGuests({ type: "ROOM_UPDATE", players });
+          renderLobby();
+        }
+
+        if (data.type === "UPDATE_NAME") {
+          const p = players.find((item) => item.id === conn.peer);
+          if (p && data.name) {
+            p.name = data.name.slice(0, 20);
+            broadcastToGuests({ type: "ROOM_UPDATE", players });
+            if (gameState === "lobby") renderLobby();
+          }
+        }
+
+        if (data.type === "SUBMIT_ANSWER") {
+          if (gameState !== "playing" || data.qIndex !== currentQIndex) return;
+          if (roundAnswers[conn.peer] !== undefined) return;
+
+          roundAnswers[conn.peer] = {
+            answerIndex: data.answerIndex,
+            timeLeft: data.timeLeft,
+          };
+          const p = players.find((item) => item.id === conn.peer);
+          if (p) p.answered = true;
+
+          broadcastToGuests({ type: "ROOM_UPDATE", players });
+          renderLiveScoreboard();
+          checkAllPlayersAnswered();
+        }
+      }
+
+      function handleGuestDisconnect(guestPeerId) {
+        delete guestConns[guestPeerId];
+        delete roundAnswers[guestPeerId];
+        players = players.filter((p) => p.id !== guestPeerId);
+
+        broadcastToGuests({ type: "ROOM_UPDATE", players });
+
+        if (gameState === "lobby") {
+          renderLobby();
+        } else if (gameState === "playing") {
+          renderLiveScoreboard();
+          checkAllPlayersAnswered();
+        }
+      }
+
+      // --- XỬ LÝ DỮ LIỆU PHÍA KHÁCH ---
+      function handleGuestReceiveData(data) {
+        if (!data || !data.type) return;
+
+        if (data.type === "JOIN_REJECTED") {
+          showErrorScreen("Không thể tham gia phòng", data.reason);
+          return;
+        }
+
+        if (data.type === "JOIN_ACCEPTED") {
+          roomId = data.roomId;
+          myId = data.yourId;
+          players = data.players;
+          const me = players.find((p) => p.id === myId);
+          myName = me ? me.name : "Người chơi";
+          gameState = "lobby";
+
+          hudRoomEl.textContent = `ID: ${roomId}`;
+          hudRoomEl.hidden = false;
+          renderLobby();
+          return;
+        }
+
+        if (data.type === "ROOM_UPDATE") {
+          players = data.players;
+          if (gameState === "lobby") {
+            renderLobby();
+          } else if (gameState === "playing" || gameState === "reveal") {
+            renderLiveScoreboard();
+          }
+          return;
+        }
+
+        if (data.type === "GAME_START") {
+          matchQuestions = data.questions;
+          players = data.players;
+          currentQIndex = 0;
+          gameState = "playing";
+          startQuestionRound();
+          return;
+        }
+
+        if (data.type === "REVEAL_ANSWER") {
+          players = data.players;
+          gameState = "reveal";
+          renderRevealState(data.correctIndex, data.explain);
+          return;
+        }
+
+        if (data.type === "NEXT_QUESTION") {
+          currentQIndex = data.qIndex;
+          players = data.players;
+          gameState = "playing";
+          startQuestionRound();
+          return;
+        }
+
+        if (data.type === "GAME_OVER") {
+          players = data.players;
+          gameState = "finished";
+          renderLeaderboard();
+        }
+      }
+
+      // --- GIAO DIỆN PHÒNG CHỜ ---
+      function copyRoomId() {
+        navigator.clipboard?.writeText(roomId);
+        const btn = document.getElementById("copy-room-btn");
+        if (btn) {
+          btn.textContent = "Đã chép ✓";
+          setTimeout(() => {
+            btn.textContent = "Sao chép ID";
+          }, 1800);
+        }
+      }
+
+      function updateMyDisplayName() {
+        const input = document.getElementById("my-name-input");
+        if (!input) return;
+        const cleanName = input.value.trim().slice(0, 20);
+        if (!cleanName) return;
+
+        myName = cleanName;
+        const me = players.find((p) => p.id === myId);
+        if (me) me.name = myName;
+
+        if (isHost) {
+          broadcastToGuests({ type: "ROOM_UPDATE", players });
+          renderLobby();
+        } else if (hostConn && hostConn.open) {
+          hostConn.send({ type: "UPDATE_NAME", name: myName });
+          renderLobby();
+        }
+      }
+
+      function renderLobby() {
+        stopTimers();
+        liveScoreboardEl.hidden = true;
+        hudTimerEl.hidden = true;
+        timerTrackEl.hidden = true;
+
+        const slotsHtml = [];
+        for (let i = 0; i < MAX_PLAYERS; i++) {
+          const p = players[i];
+          if (p) {
+            const isMe = p.id === myId;
+            slotsHtml.push(`
+              <div class="player-slot ${isMe ? "is-me" : ""}">
+                <div class="player-info">
+                  <span class="player-avatar">${i + 1}</span>
+                  <div>
+                    <div class="player-name">${p.name} ${isMe ? "(Bạn)" : ""}</div>
+                    <div style="font-size:0.78rem;color:#64748b;">Đã sẵn sàng</div>
+                  </div>
+                </div>
+                <span class="role-tag ${p.isHost ? "role-host" : "role-guest"}">
+                  ${p.isHost ? "Chủ phòng" : "Thành viên"}
+                </span>
+              </div>
+            `);
+          } else {
+            slotsHtml.push(`
+              <div class="player-slot is-empty">
+                <div class="player-info">
+                  <span class="player-avatar">${i + 1}</span>
+                  <div class="player-name">Đang chờ người chơi ${i + 1}...</div>
+                </div>
+              </div>
+            `);
+          }
+        }
+
+        const canStart = players.length >= 2;
+        const actionFooterHtml = isHost
+          ? `
+            <button
+              type="button"
+              class="primary-btn"
+              ${canStart ? "" : "disabled"}
+              onclick="hostStartGame()"
+            >
+              ${
+                canStart
+                  ? `Bắt đầu trò chơi (${players.length}/${MAX_PLAYERS} người) →`
+                  : "Đang chờ người chơi khác vào phòng (tối thiểu 2 người)..."
+              }
+            </button>
+            <p class="lobby-hint">Chỉ bạn (Chủ phòng) mới có quyền nhấn Bắt đầu trò chơi • Đề gồm ${QUESTIONS_PER_MATCH} câu ngẫu nhiên.</p>
+          `
+          : `
+            <div class="waiting-banner">
+              ⏳ Đã vào phòng thành công! Đang chờ <strong>Chủ phòng</strong> nhấn Bắt đầu trò chơi...
+            </div>
+          `;
+
+        mainCardEl.innerHTML = `
+          <div class="lobby-header">
+            <span class="lobby-badge">Phòng chờ PK • Tối đa 4 người</span>
+            <h2 class="lobby-title">Chia sẻ mã phòng để mời bạn bè</h2>
+            <div class="room-id-box">
+              <span class="room-id-label">ID PHÒNG:</span>
+              <span class="room-id-code">${roomId}</span>
+              <button type="button" id="copy-room-btn" class="copy-btn" onclick="copyRoomId()">
+                Sao chép ID
+              </button>
+            </div>
+            <p class="lobby-hint">Người chơi khác nhập mã <strong>${roomId}</strong> ở ô PK trên Trang chủ để tham gia.</p>
+            <div class="name-edit-row">
+              <input
+                type="text"
+                id="my-name-input"
+                class="name-input"
+                maxlength="20"
+                value="${myName}"
+                placeholder="Nhập tên hiển thị..."
+                onkeydown="if(event.key==='Enter'){updateMyDisplayName();}"
+              />
+              <button type="button" class="secondary-btn" onclick="updateMyDisplayName()">
+                Đổi tên
+              </button>
+            </div>
+          </div>
+
+          <div class="players-section-title">
+            <span>Danh sách người chơi trong phòng</span>
+            <span style="color:#1f5382;">${players.length} / ${MAX_PLAYERS} người</span>
+          </div>
+
+          <div class="players-grid">
+            ${slotsHtml.join("")}
+          </div>
+
+          <div class="lobby-footer">
+            ${actionFooterHtml}
+          </div>
+        `;
+      }
+
+      // --- LOGIC BẮT ĐẦU & ĐIỀU PHỐI TRẬN ĐẤU (CHỦ PHÒNG) ---
+      function hostStartGame() {
+        if (!isHost || players.length < 2) return;
+
+        matchQuestions = pickRandomQuestions(QUESTIONS_PER_MATCH);
+        currentQIndex = 0;
+        players.forEach((p) => {
+          p.score = 0;
+          p.correct = 0;
+          p.answered = false;
+        });
+
+        gameState = "playing";
+        broadcastToGuests({
+          type: "GAME_START",
+          questions: matchQuestions,
+          players,
+        });
+        startQuestionRound();
+      }
+
+      function stopTimers() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        if (revealTimeout) {
+          clearTimeout(revealTimeout);
+          revealTimeout = null;
+        }
+      }
+
+      function renderLiveScoreboard() {
+        liveScoreboardEl.hidden = false;
+        liveScoreboardEl.innerHTML = players
+          .map((p) => {
+            const isMe = p.id === myId;
+            return `
+              <div class="score-chip ${isMe ? "is-me" : ""}">
+                <div class="score-chip-top">
+                  <span>${p.name} ${isMe ? "(Bạn)" : ""}</span>
+                  <span style="color:#1f5382;">${p.score}đ</span>
+                </div>
+                <div class="score-chip-bottom">
+                  <span style="color:#64748b;">Đúng ${p.correct}/${QUESTIONS_PER_MATCH}</span>
+                  <span class="${p.answered ? "status-answered" : "status-thinking"}">
+                    ${p.answered ? "✓ Đã chọn" : "⏳ Đang chọn"}
+                  </span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function updateTimerHud() {
+        hudTimerEl.hidden = false;
+        timerTrackEl.hidden = false;
+        hudTimerEl.textContent = `⏱ ${timeLeft}s`;
+        hudTimerEl.classList.toggle(
+          "is-danger",
+          timeLeft <= 5 && mySelectedAnswer === null,
+        );
+        timerFillEl.style.width = `${(timeLeft / QUESTION_SECONDS) * 100}%`;
+        timerFillEl.style.backgroundColor =
+          timeLeft > 8 ? "#1e8e5a" : timeLeft > 4 ? "#d97706" : "#c93b3b";
+      }
+
+      function startQuestionRound() {
+        stopTimers();
+        mySelectedAnswer = null;
+        roundAnswers = {};
+        players.forEach((p) => (p.answered = false));
+
+        renderLiveScoreboard();
+
+        const item = matchQuestions[currentQIndex];
+        const letters = ["A", "B", "C", "D"];
+
+        mainCardEl.innerHTML = `
+          <div class="q-meta-top">
+            <span class="q-num">Câu ${currentQIndex + 1} / ${QUESTIONS_PER_MATCH}</span>
+            <span class="q-tag">${item.tag}</span>
+          </div>
+          <h2 class="q-question">${item.q}</h2>
+          <div class="q-options">
+            ${item.opts
+              .map(
+                (opt, idx) => `
+              <button type="button" class="opt-btn" onclick="selectPkOption(${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+          <div id="pk-feedback-area"></div>
+        `;
+
+        timeLeft = QUESTION_SECONDS;
+        updateTimerHud();
+
+        timerInterval = setInterval(() => {
+          timeLeft -= 1;
+          updateTimerHud();
+
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            if (mySelectedAnswer === null) {
+              selectPkOption(-1);
+            }
+            if (isHost) {
+              hostRevealCurrentQuestion();
+            }
+          }
+        }, 1000);
+      }
+
+      function selectPkOption(idx) {
+        if (mySelectedAnswer !== null || gameState !== "playing") return;
+        mySelectedAnswer = idx;
+
+        const buttons = mainCardEl.querySelectorAll(".opt-btn");
+        buttons.forEach((btn, bIdx) => {
+          btn.disabled = true;
+          if (bIdx === idx) btn.classList.add("is-selected");
+        });
+
+        const feedbackArea = document.getElementById("pk-feedback-area");
+        if (feedbackArea && idx >= 0) {
+          feedbackArea.innerHTML = `
+            <div class="feedback-banner">
+              Đã ghi nhận đáp án của bạn! Đang chờ các người chơi khác trong phòng hoàn tất...
+            </div>
+          `;
+        }
+
+        if (isHost) {
+          roundAnswers[myId] = { answerIndex: idx, timeLeft };
+          const me = players.find((p) => p.id === myId);
+          if (me) me.answered = true;
+          broadcastToGuests({ type: "ROOM_UPDATE", players });
+          renderLiveScoreboard();
+          checkAllPlayersAnswered();
+        } else if (hostConn && hostConn.open) {
+          hostConn.send({
+            type: "SUBMIT_ANSWER",
+            qIndex: currentQIndex,
+            answerIndex: idx,
+            timeLeft,
+          });
+        }
+      }
+
+      function checkAllPlayersAnswered() {
+        if (!isHost || gameState !== "playing") return;
+        const allDone = players.every((p) => roundAnswers[p.id] !== undefined);
+        if (allDone) {
+          hostRevealCurrentQuestion();
+        }
+      }
+
+      function hostRevealCurrentQuestion() {
+        if (!isHost || gameState !== "playing") return;
+        stopTimers();
+        gameState = "reveal";
+
+        const item = matchQuestions[currentQIndex];
+
+        players.forEach((p) => {
+          const sub = roundAnswers[p.id];
+          if (sub && sub.answerIndex === item.ans) {
+            const speedBonus = Math.max(0, sub.timeLeft) * 3;
+            p.score += 100 + speedBonus;
+            p.correct += 1;
+          }
+        });
+
+        broadcastToGuests({
+          type: "REVEAL_ANSWER",
+          correctIndex: item.ans,
+          explain: item.exp,
+          players,
+        });
+
+        renderRevealState(item.ans, item.exp);
+
+        revealTimeout = setTimeout(() => {
+          if (currentQIndex < QUESTIONS_PER_MATCH - 1) {
+            currentQIndex += 1;
+            players.forEach((p) => (p.answered = false));
+            gameState = "playing";
+            broadcastToGuests({
+              type: "NEXT_QUESTION",
+              qIndex: currentQIndex,
+              players,
+            });
+            startQuestionRound();
+          } else {
+            gameState = "finished";
+            broadcastToGuests({
+              type: "GAME_OVER",
+              players,
+            });
+            renderLeaderboard();
+          }
+        }, 3500);
+      }
+
+      function renderRevealState(correctIndex, explain) {
+        stopTimers();
+        renderLiveScoreboard();
+
+        const buttons = mainCardEl.querySelectorAll(".opt-btn");
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("is-selected");
+          if (idx === correctIndex) {
+            btn.classList.add("is-correct");
+          } else if (idx === mySelectedAnswer) {
+            btn.classList.add("is-wrong");
+          }
+        });
+
+        const isCorrect = mySelectedAnswer === correctIndex;
+        const feedbackArea = document.getElementById("pk-feedback-area");
+        if (feedbackArea) {
+          feedbackArea.innerHTML = `
+            <div class="feedback-banner" style="border-left-color: ${isCorrect ? "#1e8e5a" : "#c93b3b"};">
+              <strong>${isCorrect ? "Chính xác!" : "Chưa chính xác."}</strong> ${explain}
+              <div style="margin-top:6px;font-size:0.84rem;color:#64748b;">
+                ${currentQIndex < QUESTIONS_PER_MATCH - 1 ? "Đang chuyển sang câu tiếp theo..." : "Đang tổng kết bảng xếp hạng..."}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // --- BẢNG XẾP HẠNG CUỐI TRẬN ---
+      function renderLeaderboard() {
+        stopTimers();
+        liveScoreboardEl.hidden = true;
+        hudTimerEl.hidden = true;
+        timerTrackEl.hidden = true;
+
+        const ranked = [...players].sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return b.correct - a.correct;
+        });
+
+        const medals = ["🥇", "🥈", "🥉", "#4"];
+
+        mainCardEl.innerHTML = `
+          <div style="text-align: center;">
+            <span class="lobby-badge">Kết thúc trận đấu PK • Phòng #${roomId}</span>
+            <h2 class="lobby-title" style="margin-top: 8px;">Bảng xếp hạng chung cuộc</h2>
+            <p class="lobby-hint">Tổng hợp kết quả sau ${QUESTIONS_PER_MATCH} câu hỏi ngẫu nhiên</p>
+          </div>
+
+          <div class="podium-list">
+            ${ranked
+              .map((p, idx) => {
+                const isMe = p.id === myId;
+                return `
+                <div class="podium-item ${idx === 0 ? "rank-1" : ""}">
+                  <div class="podium-left">
+                    <span class="rank-medal">${medals[idx] || `#${idx + 1}`}</span>
+                    <div>
+                      <div class="player-name">
+                        ${p.name} ${isMe ? "(Bạn)" : ""}
+                      </div>
+                      <div style="font-size:0.84rem;color:#5b6b7c;">
+                        Trả lời đúng <strong>${p.correct}/${QUESTIONS_PER_MATCH}</strong> câu
+                      </div>
+                    </div>
+                  </div>
+                  <div class="podium-score">${p.score} điểm</div>
+                </div>
+              `;
+              })
+              .join("")}
+          </div>
+
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            ${
+              isHost
+                ? `<button type="button" class="primary-btn" onclick="hostStartGame()">
+                    Chơi ván mới (5 câu ngẫu nhiên khác)
+                  </button>`
+                : `<div class="waiting-banner">Đang chờ chủ phòng mở ván mới hoặc bấm Về trang chủ để thoát.</div>`
+            }
+            <a href="index.html" class="secondary-btn">← Về trang chủ</a>
+          </div>
+        `;
+      }
+
+      // --- ĐIỀU HƯỚNG KHI MỞ TRANG PK.HTML ---
+      (function bootstrapPkPage() {
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = params.get("room");
+
+        if (roomParam && /^\d{6}$/.test(roomParam.trim())) {
+          initAsGuest(roomParam.trim());
+        } else {
+          initAsHost();
+        }
+      })();
+    </script>
+  </body>
+</html>

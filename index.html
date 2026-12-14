@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hành trình 30 năm tìm đường cứu nước</title>
-    <!-- Nhúng font chữ từ Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -151,7 +150,67 @@
         color: #5b6b7c;
         line-height: 1.55;
       }
-      /* --- GIAO DIỆN MÀN HÌNH CÂU HỎI --- */
+
+      /* --- Ô NHẬP ID PHÒNG TRONG THẺ PK --- */
+      .pk-join-box {
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px dashed #dce3eb;
+        width: 100%;
+      }
+      .pk-join-label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #4f6272;
+        margin-bottom: 6px;
+      }
+      .pk-join-row {
+        display: flex;
+        gap: 6px;
+      }
+      .pk-room-input {
+        width: 100%;
+        min-width: 0;
+        padding: 8px 10px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #152b3c;
+        background: #f8fafc;
+      }
+      .pk-room-input:focus {
+        outline: none;
+        border-color: #1f5382;
+        background: #ffffff;
+      }
+      .pk-join-btn {
+        padding: 8px 12px;
+        background-color: #152b3c;
+        color: #ffffff;
+        border: none;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .pk-join-btn:hover {
+        background-color: #1f5382;
+      }
+      .pk-join-error {
+        margin-top: 5px;
+        font-size: 0.76rem;
+        color: #c93b3b;
+        font-weight: 500;
+      }
+
+      /* --- GIAO DIỆN MÀN HÌNH CÂU HỎI CƠ BẢN --- */
       .quiz-section {
         min-height: 100vh;
         padding: 36px 20px 80px;
@@ -352,7 +411,6 @@
         color: #5b6b7c;
         margin-bottom: 24px;
       }
-      /* Responsive cho Tablet & Điện thoại */
       @media (max-width: 900px) {
         .cards-grid {
           grid-template-columns: repeat(2, 1fr);
@@ -392,7 +450,6 @@
           Từ bến Nhà Rồng năm 1911 đến cột mốc 108 Pác Bó năm 1941. Trả lời câu
           hỏi, đi theo từng chặng đường của Nguyễn Ái Quốc.
         </p>
-        <!-- Bản đồ đường cong các cột mốc -->
         <div class="timeline-wrapper">
           <svg
             class="timeline-svg"
@@ -402,7 +459,6 @@
             role="img"
             aria-label="Bản đồ các mốc thời gian hành trình 30 năm tìm đường cứu nước từ Nhà Rồng 1911 đến Pác Bó 1941"
           >
-            <!-- Đường nét đứt uốn lượn -->
             <path
               d="M 45 95 C 100 55, 155 45, 200 50 C 245 55, 290 105, 345 105 C 400 105, 445 55, 490 48 C 545 40, 610 42, 665 68 C 720 94, 830 102, 935 60"
               stroke="#E8B85B"
@@ -410,7 +466,6 @@
               stroke-dasharray="6 8"
               stroke-linecap="round"
             />
-            <!-- Mốc 1: 1911 - Nhà Rồng -->
             <g>
               <text x="45" y="68" class="year-label">1911</text>
               <circle
@@ -423,7 +478,6 @@
               />
               <text x="45" y="128" class="place-label">Nhà Rồng</text>
             </g>
-            <!-- Mốc 2: 1919 - Véc-xây -->
             <g>
               <text x="200" y="26" class="year-label">1919</text>
               <circle
@@ -436,7 +490,6 @@
               />
               <text x="200" y="82" class="place-label">Véc-xây</text>
             </g>
-            <!-- Mốc 3: 1920 - Tours -->
             <g>
               <text x="345" y="80" class="year-label">1920</text>
               <circle
@@ -449,7 +502,6 @@
               />
               <text x="345" y="136" class="place-label">Tours</text>
             </g>
-            <!-- Mốc 4: 1925 - Quảng Châu -->
             <g>
               <text x="490" y="24" class="year-label">1925</text>
               <circle
@@ -462,7 +514,6 @@
               />
               <text x="490" y="80" class="place-label">Quảng Châu</text>
             </g>
-            <!-- Mốc 5: 1930 - Hương Cảng -->
             <g>
               <text x="665" y="42" class="year-label">1930</text>
               <circle
@@ -475,7 +526,6 @@
               />
               <text x="665" y="112" class="place-label">Hương Cảng</text>
             </g>
-            <!-- Mốc 6: 1941 - Pác Bó -->
             <g>
               <text x="935" y="34" class="year-label">1941</text>
               <circle
@@ -507,14 +557,54 @@
               chơi vừa học.
             </span>
           </button>
-          <!-- Thẻ 2 -->
-          <button type="button" class="mode-card" onclick="selectMode('pk')">
+
+          <!-- Thẻ 2: PK (Nhấp để tạo phòng chờ + Ô nhập ID 6 số để vào phòng) -->
+          <div
+            role="button"
+            tabindex="0"
+            class="mode-card"
+            onclick="selectMode('pk')"
+            onkeydown="
+              if (event.key === 'Enter' || event.key === ' ') {
+                selectMode('pk');
+              }
+            "
+          >
             <span class="card-title">PK</span>
-            <span class="card-desc">
-              Hai người chơi trên cùng một thiết bị, thay phiên trả lời. Mỗi
-              người 5 câu.
+            <span class="card-desc" style="margin-bottom: 14px">
+              Nhấp để tạo phòng chờ (tối đa 4 người, 5 câu ngẫu nhiên) hoặc nhập
+              ID bên dưới để tham gia.
             </span>
-          </button>
+            <div class="pk-join-box" onclick="event.stopPropagation()">
+              <label for="pk-room-input" class="pk-join-label"
+                >Đã có mã phòng?</label
+              >
+              <div class="pk-join-row">
+                <input
+                  type="text"
+                  id="pk-room-input"
+                  class="pk-room-input"
+                  maxlength="6"
+                  inputmode="numeric"
+                  placeholder="ID 6 số"
+                  onkeydown="
+                    if (event.key === 'Enter') {
+                      joinPkRoom();
+                    }
+                  "
+                />
+                <button
+                  type="button"
+                  class="pk-join-btn"
+                  onclick="joinPkRoom()"
+                >
+                  Vào phòng
+                </button>
+              </div>
+              <div id="pk-join-error" class="pk-join-error" hidden></div>
+            </div>
+          </div>
+
           <!-- Thẻ 3 -->
           <button
             type="button"
@@ -526,7 +616,8 @@
               15 giây mỗi câu, 3 mạng. Trả lời đúng liên tiếp để nhận thêm điểm.
             </span>
           </button>
-          <!-- Thẻ 4: Chuyển sang trang 100cau.html -->
+
+          <!-- Thẻ 4 -->
           <button
             type="button"
             class="mode-card"
@@ -542,7 +633,7 @@
       </div>
     </main>
 
-    <!-- Màn hình chơi câu hỏi (mặc định ẩn) -->
+    <!-- Màn hình chơi câu hỏi Cơ bản -->
     <section id="quiz-screen" class="quiz-section" hidden>
       <div class="quiz-container">
         <div class="quiz-topbar">
@@ -565,11 +656,10 @@
     <script>
       const MODE_LABELS = {
         coban: "Cơ bản",
-        pk: "PK (2 người chơi)",
+        pk: "PK",
         thuthach: "Thử thách",
         "100cau": "100 câu hỏi",
       };
-
       const BASIC_QUESTIONS = [
         {
           tag: "1911 • Sài Gòn",
@@ -712,13 +802,11 @@
             "Ngày 19/5/1941, Mặt trận Việt Minh ra đời nhằm đoàn kết toàn dân thực hiện nhiệm vụ hàng đầu là giải phóng dân tộc.",
         },
       ];
-
       let currentMode = "coban";
       let currentQuestions = [];
       let currentIndex = 0;
       let score = 0;
       let correctCount = 0;
-
       const heroEl = document.querySelector(".hero-section");
       const modesEl = document.querySelector(".modes-section");
       const quizScreenEl = document.getElementById("quiz-screen");
@@ -737,12 +825,15 @@
           window.location.href = "thuthach.html";
           return;
         }
+        if (mode === "pk") {
+          window.location.href = "pk.html?action=create";
+          return;
+        }
         currentMode = mode;
         currentIndex = 0;
         score = 0;
         correctCount = 0;
         currentQuestions = BASIC_QUESTIONS;
-
         heroEl.hidden = true;
         modesEl.hidden = true;
         quizScreenEl.hidden = false;
@@ -751,13 +842,28 @@
         renderQuestion();
       }
 
+      function joinPkRoom() {
+        const inputEl = document.getElementById("pk-room-input");
+        const errorEl = document.getElementById("pk-join-error");
+        const code = inputEl.value.trim();
+
+        if (!/^\d{6}$/.test(code)) {
+          errorEl.textContent = "Vui lòng nhập đúng ID phòng gồm 6 chữ số.";
+          errorEl.hidden = false;
+          inputEl.focus();
+          return;
+        }
+
+        errorEl.hidden = true;
+        window.location.href = `pk.html?room=${code}`;
+      }
+
       function goHome() {
         quizScreenEl.hidden = true;
         heroEl.hidden = false;
         modesEl.hidden = false;
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
-
       function renderQuestion() {
         const total = currentQuestions.length;
         const item = currentQuestions[currentIndex];
@@ -783,7 +889,6 @@
           <div id="quiz-feedback-area"></div>
         `;
       }
-
       function handleAnswer(selectedIndex) {
         const item = currentQuestions[currentIndex];
         const buttons = quizCardEl.querySelectorAll(".option-btn");
@@ -816,12 +921,10 @@
           </div>
         `;
       }
-
       function nextQuestion() {
         currentIndex += 1;
         renderQuestion();
       }
-
       function renderResult() {
         const total = currentQuestions.length;
         quizCardEl.innerHTML = `
